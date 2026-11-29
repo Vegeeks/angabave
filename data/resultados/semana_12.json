@@ -17,9 +17,9 @@
       "local": "Colts",
       "marcador_visitante": 34,
       "marcador_local": 30,
-      "ganador": null,
-      "finalizado": false,
-      "estado": "In Progress",
+      "ganador": "Giants",
+      "finalizado": true,
+      "estado": "Final",
       "inicio": "2026-11-29T18:00:00+00:00",
       "hora_definida": true
     },
@@ -39,9 +39,9 @@
       "local": "Jaguars",
       "marcador_visitante": 20,
       "marcador_local": 37,
-      "ganador": null,
-      "finalizado": false,
-      "estado": "In Progress",
+      "ganador": "Jaguars",
+      "finalizado": true,
+      "estado": "Final",
       "inicio": "2026-11-29T18:00:00+00:00",
       "hora_definida": true
     },
@@ -52,7 +52,7 @@
       "marcador_local": 23,
       "ganador": null,
       "finalizado": false,
-      "estado": "End of Period",
+      "estado": "In Progress",
       "inicio": "2026-11-29T18:00:00+00:00",
       "hora_definida": true
     },
@@ -74,7 +74,7 @@
       "marcador_local": 0,
       "ganador": null,
       "finalizado": false,
-      "estado": "Scheduled",
+      "estado": "In Progress",
       "inicio": "2026-11-29T21:05:00+00:00",
       "hora_definida": true
     },
