@@ -2,6 +2,39 @@
   "semana": 12,
   "partidos": [
     {
+      "visitante": "Jets",
+      "local": "Dolphins",
+      "marcador_visitante": 23,
+      "marcador_local": 12,
+      "ganador": "Jets",
+      "finalizado": true,
+      "estado": "Final",
+      "inicio": "2026-11-29T18:00:00+00:00",
+      "hora_definida": true
+    },
+    {
+      "visitante": "Ravens",
+      "local": "Texans",
+      "marcador_visitante": 23,
+      "marcador_local": 26,
+      "ganador": "Texans",
+      "finalizado": true,
+      "estado": "Final",
+      "inicio": "2026-11-29T18:00:00+00:00",
+      "hora_definida": true
+    },
+    {
+      "visitante": "Patriots",
+      "local": "Chargers",
+      "marcador_visitante": 0,
+      "marcador_local": 0,
+      "ganador": null,
+      "finalizado": false,
+      "estado": "In Progress",
+      "inicio": "2026-11-29T21:05:00+00:00",
+      "hora_definida": true
+    },
+    {
       "visitante": "Saints",
       "local": "Bengals",
       "marcador_visitante": 9,
@@ -24,13 +57,13 @@
       "hora_definida": true
     },
     {
-      "visitante": "Jets",
-      "local": "Dolphins",
-      "marcador_visitante": 23,
-      "marcador_local": 6,
-      "ganador": null,
-      "finalizado": false,
-      "estado": "In Progress",
+      "visitante": "Falcons",
+      "local": "Vikings",
+      "marcador_visitante": 14,
+      "marcador_local": 28,
+      "ganador": "Vikings",
+      "finalizado": true,
+      "estado": "Final",
       "inicio": "2026-11-29T18:00:00+00:00",
       "hora_definida": true
     },
@@ -43,39 +76,6 @@
       "finalizado": true,
       "estado": "Final",
       "inicio": "2026-11-29T18:00:00+00:00",
-      "hora_definida": true
-    },
-    {
-      "visitante": "Ravens",
-      "local": "Texans",
-      "marcador_visitante": 23,
-      "marcador_local": 23,
-      "ganador": null,
-      "finalizado": false,
-      "estado": "In Progress",
-      "inicio": "2026-11-29T18:00:00+00:00",
-      "hora_definida": true
-    },
-    {
-      "visitante": "Falcons",
-      "local": "Vikings",
-      "marcador_visitante": 14,
-      "marcador_local": 28,
-      "ganador": "Vikings",
-      "finalizado": true,
-      "estado": "Final",
-      "inicio": "2026-11-29T18:00:00+00:00",
-      "hora_definida": true
-    },
-    {
-      "visitante": "Patriots",
-      "local": "Chargers",
-      "marcador_visitante": 0,
-      "marcador_local": 0,
-      "ganador": null,
-      "finalizado": false,
-      "estado": "In Progress",
-      "inicio": "2026-11-29T21:05:00+00:00",
       "hora_definida": true
     },
     {
