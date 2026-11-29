@@ -6,9 +6,9 @@
       "local": "Bengals",
       "marcador_visitante": 9,
       "marcador_local": 19,
-      "ganador": null,
-      "finalizado": false,
-      "estado": "In Progress",
+      "ganador": "Bengals",
+      "finalizado": true,
+      "estado": "Final",
       "inicio": "2026-11-29T18:00:00+00:00",
       "hora_definida": true
     },
@@ -35,17 +35,6 @@
       "hora_definida": true
     },
     {
-      "visitante": "Falcons",
-      "local": "Vikings",
-      "marcador_visitante": 14,
-      "marcador_local": 28,
-      "ganador": "Vikings",
-      "finalizado": true,
-      "estado": "Final",
-      "inicio": "2026-11-29T18:00:00+00:00",
-      "hora_definida": true
-    },
-    {
       "visitante": "Titans",
       "local": "Jaguars",
       "marcador_visitante": 20,
@@ -63,7 +52,18 @@
       "marcador_local": 23,
       "ganador": null,
       "finalizado": false,
-      "estado": "In Progress",
+      "estado": "End of Period",
+      "inicio": "2026-11-29T18:00:00+00:00",
+      "hora_definida": true
+    },
+    {
+      "visitante": "Falcons",
+      "local": "Vikings",
+      "marcador_visitante": 14,
+      "marcador_local": 28,
+      "ganador": "Vikings",
+      "finalizado": true,
+      "estado": "Final",
       "inicio": "2026-11-29T18:00:00+00:00",
       "hora_definida": true
     },
