@@ -2,24 +2,13 @@
   "semana": 12,
   "partidos": [
     {
-      "visitante": "Patriots",
-      "local": "Chargers",
-      "marcador_visitante": 35,
-      "marcador_local": 10,
-      "ganador": "Patriots",
-      "finalizado": true,
-      "estado": "Final",
-      "inicio": "2026-11-29T21:05:00+00:00",
-      "hora_definida": true
-    },
-    {
       "visitante": "Washington",
       "local": "Cardinals",
       "marcador_visitante": 27,
-      "marcador_local": 10,
-      "ganador": null,
-      "finalizado": false,
-      "estado": "In Progress",
+      "marcador_local": 17,
+      "ganador": "Washington",
+      "finalizado": true,
+      "estado": "Final",
       "inicio": "2026-11-29T21:25:00+00:00",
       "hora_definida": true
     },
@@ -27,7 +16,7 @@
       "visitante": "Seahawks",
       "local": "49ers",
       "marcador_visitante": 17,
-      "marcador_local": 17,
+      "marcador_local": 20,
       "ganador": null,
       "finalizado": false,
       "estado": "In Progress",
@@ -98,6 +87,17 @@
       "finalizado": true,
       "estado": "Final",
       "inicio": "2026-11-29T18:00:00+00:00",
+      "hora_definida": true
+    },
+    {
+      "visitante": "Patriots",
+      "local": "Chargers",
+      "marcador_visitante": 35,
+      "marcador_local": 10,
+      "ganador": "Patriots",
+      "finalizado": true,
+      "estado": "Final",
+      "inicio": "2026-11-29T21:05:00+00:00",
       "hora_definida": true
     },
     {
