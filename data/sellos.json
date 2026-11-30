@@ -230,7 +230,7 @@
   },
   "12": {
     "archivo": "Semana_12.xlsx",
-    "sellado": "2026-11-29T21:25:23+00:00",
+    "sellado": "2026-11-30T01:21:06+00:00",
     "partidos": {
       "Bears@Lions": "467d43fa92184bbb79d06d2f43893cf4cfaedeb537b7fa34e5c0cce63a736ad3",
       "Broncos@Steelers": "c803af49745a4afabc7220e80ae89683594f49e58dec1cad169df6865d90e954",
@@ -241,6 +241,7 @@
       "Jets@Dolphins": "84641d136d93675812cb0dcb2b55fe4772b6bbe41024ee375fdb4decc8857ad1",
       "Packers@Rams": "9fa2ab7f57fb74c04df8cff86ccba9539a4187cb810b762669cfd5c494e0e109",
       "Patriots@Chargers": "3f56f71631b16a0797ff92794d1dea8f45b181f2e896c9eb4b1b3ac6177a4910",
+      "Raiders@Browns": "5dc4aaeacb01cdca33cbd4899ccf13775bc911f8219f44b69b75d33380339297",
       "Ravens@Texans": "72ea0bdd8978f1ff58f62744618c31d01080642a723a04b188aa489a30d55642",
       "Saints@Bengals": "060007fdad12ae0d297d116167ad4694cec6617d9b5f983e8c7ffb84f1ead1da",
       "Seahawks@49ers": "22d466b484fe5c1195dd4ca6a2e5bd76dbf4c1657b05f9d160ceef6e32118237",
