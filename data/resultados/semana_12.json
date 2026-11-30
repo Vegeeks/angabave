@@ -2,36 +2,36 @@
   "semana": 12,
   "partidos": [
     {
-      "visitante": "Jets",
-      "local": "Dolphins",
-      "marcador_visitante": 23,
-      "marcador_local": 12,
-      "ganador": "Jets",
-      "finalizado": true,
-      "estado": "Final",
-      "inicio": "2026-11-29T18:00:00+00:00",
-      "hora_definida": true
-    },
-    {
-      "visitante": "Ravens",
-      "local": "Texans",
-      "marcador_visitante": 23,
-      "marcador_local": 26,
-      "ganador": "Texans",
-      "finalizado": true,
-      "estado": "Final",
-      "inicio": "2026-11-29T18:00:00+00:00",
-      "hora_definida": true
-    },
-    {
       "visitante": "Patriots",
       "local": "Chargers",
-      "marcador_visitante": 0,
-      "marcador_local": 0,
+      "marcador_visitante": 35,
+      "marcador_local": 10,
+      "ganador": "Patriots",
+      "finalizado": true,
+      "estado": "Final",
+      "inicio": "2026-11-29T21:05:00+00:00",
+      "hora_definida": true
+    },
+    {
+      "visitante": "Washington",
+      "local": "Cardinals",
+      "marcador_visitante": 27,
+      "marcador_local": 10,
       "ganador": null,
       "finalizado": false,
       "estado": "In Progress",
-      "inicio": "2026-11-29T21:05:00+00:00",
+      "inicio": "2026-11-29T21:25:00+00:00",
+      "hora_definida": true
+    },
+    {
+      "visitante": "Seahawks",
+      "local": "49ers",
+      "marcador_visitante": 17,
+      "marcador_local": 17,
+      "ganador": null,
+      "finalizado": false,
+      "estado": "In Progress",
+      "inicio": "2026-11-29T21:25:00+00:00",
       "hora_definida": true
     },
     {
@@ -51,6 +51,17 @@
       "marcador_visitante": 34,
       "marcador_local": 30,
       "ganador": "Giants",
+      "finalizado": true,
+      "estado": "Final",
+      "inicio": "2026-11-29T18:00:00+00:00",
+      "hora_definida": true
+    },
+    {
+      "visitante": "Jets",
+      "local": "Dolphins",
+      "marcador_visitante": 23,
+      "marcador_local": 12,
+      "ganador": "Jets",
       "finalizado": true,
       "estado": "Final",
       "inicio": "2026-11-29T18:00:00+00:00",
@@ -79,25 +90,14 @@
       "hora_definida": true
     },
     {
-      "visitante": "Washington",
-      "local": "Cardinals",
-      "marcador_visitante": 0,
-      "marcador_local": 0,
-      "ganador": null,
-      "finalizado": false,
-      "estado": "Scheduled",
-      "inicio": "2026-11-29T21:25:00+00:00",
-      "hora_definida": true
-    },
-    {
-      "visitante": "Seahawks",
-      "local": "49ers",
-      "marcador_visitante": 0,
-      "marcador_local": 0,
-      "ganador": null,
-      "finalizado": false,
-      "estado": "Scheduled",
-      "inicio": "2026-11-29T21:25:00+00:00",
+      "visitante": "Ravens",
+      "local": "Texans",
+      "marcador_visitante": 23,
+      "marcador_local": 26,
+      "ganador": "Texans",
+      "finalizado": true,
+      "estado": "Final",
+      "inicio": "2026-11-29T18:00:00+00:00",
       "hora_definida": true
     },
     {
