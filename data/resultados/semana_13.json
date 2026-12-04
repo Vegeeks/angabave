@@ -4,11 +4,11 @@
     {
       "visitante": "Chiefs",
       "local": "Rams",
-      "marcador_visitante": 0,
-      "marcador_local": 0,
-      "ganador": null,
-      "finalizado": false,
-      "estado": "Scheduled",
+      "marcador_visitante": 17,
+      "marcador_local": 10,
+      "ganador": "Chiefs",
+      "finalizado": true,
+      "estado": "Final",
       "inicio": "2026-12-04T01:15:00+00:00",
       "hora_definida": true
     },
