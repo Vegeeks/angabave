@@ -1,0 +1,170 @@
+{
+  "semana": 14,
+  "partidos": [
+    {
+      "visitante": "Vikings",
+      "local": "Patriots",
+      "marcador_visitante": 0,
+      "marcador_local": 0,
+      "ganador": null,
+      "finalizado": false,
+      "estado": "Scheduled",
+      "inicio": "2026-12-11T01:15:00+00:00",
+      "hora_definida": true
+    },
+    {
+      "visitante": "Chiefs",
+      "local": "Bengals",
+      "marcador_visitante": 0,
+      "marcador_local": 0,
+      "ganador": null,
+      "finalizado": false,
+      "estado": "Scheduled",
+      "inicio": "2026-12-13T18:00:00+00:00",
+      "hora_definida": true
+    },
+    {
+      "visitante": "Falcons",
+      "local": "Browns",
+      "marcador_visitante": 0,
+      "marcador_local": 0,
+      "ganador": null,
+      "finalizado": false,
+      "estado": "Scheduled",
+      "inicio": "2026-12-13T18:00:00+00:00",
+      "hora_definida": true
+    },
+    {
+      "visitante": "Titans",
+      "local": "Lions",
+      "marcador_visitante": 0,
+      "marcador_local": 0,
+      "ganador": null,
+      "finalizado": false,
+      "estado": "Scheduled",
+      "inicio": "2026-12-13T18:00:00+00:00",
+      "hora_definida": true
+    },
+    {
+      "visitante": "Bears",
+      "local": "Dolphins",
+      "marcador_visitante": 0,
+      "marcador_local": 0,
+      "ganador": null,
+      "finalizado": false,
+      "estado": "Scheduled",
+      "inicio": "2026-12-13T18:00:00+00:00",
+      "hora_definida": true
+    },
+    {
+      "visitante": "Broncos",
+      "local": "Jets",
+      "marcador_visitante": 0,
+      "marcador_local": 0,
+      "ganador": null,
+      "finalizado": false,
+      "estado": "Scheduled",
+      "inicio": "2026-12-13T18:00:00+00:00",
+      "hora_definida": true
+    },
+    {
+      "visitante": "Colts",
+      "local": "Eagles",
+      "marcador_visitante": 0,
+      "marcador_local": 0,
+      "ganador": null,
+      "finalizado": false,
+      "estado": "Scheduled",
+      "inicio": "2026-12-13T18:00:00+00:00",
+      "hora_definida": true
+    },
+    {
+      "visitante": "Texans",
+      "local": "Washington",
+      "marcador_visitante": 0,
+      "marcador_local": 0,
+      "ganador": null,
+      "finalizado": false,
+      "estado": "Scheduled",
+      "inicio": "2026-12-13T18:00:00+00:00",
+      "hora_definida": true
+    },
+    {
+      "visitante": "Saints",
+      "local": "Panthers",
+      "marcador_visitante": 0,
+      "marcador_local": 0,
+      "ganador": null,
+      "finalizado": false,
+      "estado": "Scheduled",
+      "inicio": "2026-12-13T18:00:00+00:00",
+      "hora_definida": true
+    },
+    {
+      "visitante": "Buccaneers",
+      "local": "Ravens",
+      "marcador_visitante": 0,
+      "marcador_local": 0,
+      "ganador": null,
+      "finalizado": false,
+      "estado": "Scheduled",
+      "inicio": "2026-12-13T18:00:00+00:00",
+      "hora_definida": true
+    },
+    {
+      "visitante": "Chargers",
+      "local": "Raiders",
+      "marcador_visitante": 0,
+      "marcador_local": 0,
+      "ganador": null,
+      "finalizado": false,
+      "estado": "Scheduled",
+      "inicio": "2026-12-13T21:05:00+00:00",
+      "hora_definida": true
+    },
+    {
+      "visitante": "Rams",
+      "local": "49ers",
+      "marcador_visitante": 0,
+      "marcador_local": 0,
+      "ganador": null,
+      "finalizado": false,
+      "estado": "Scheduled",
+      "inicio": "2026-12-13T21:25:00+00:00",
+      "hora_definida": true
+    },
+    {
+      "visitante": "Giants",
+      "local": "Seahawks",
+      "marcador_visitante": 0,
+      "marcador_local": 0,
+      "ganador": null,
+      "finalizado": false,
+      "estado": "Scheduled",
+      "inicio": "2026-12-13T21:25:00+00:00",
+      "hora_definida": true
+    },
+    {
+      "visitante": "Bills",
+      "local": "Packers",
+      "marcador_visitante": 0,
+      "marcador_local": 0,
+      "ganador": null,
+      "finalizado": false,
+      "estado": "Scheduled",
+      "inicio": "2026-12-14T01:20:00+00:00",
+      "hora_definida": true
+    },
+    {
+      "visitante": "Steelers",
+      "local": "Jaguars",
+      "marcador_visitante": 0,
+      "marcador_local": 0,
+      "ganador": null,
+      "finalizado": false,
+      "estado": "Scheduled",
+      "inicio": "2026-12-15T01:15:00+00:00",
+      "hora_definida": true
+    }
+  ]
+}

@@ -249,5 +249,12 @@
       "Titans@Jaguars": "02f5e8cb6e9a68a2bc80729fda268f368f8b1b70b3955c609970929b3bb88588",
       "Washington@Cardinals": "734452d0bbe6d491d027d3e77b4fb01a6a5652676749aa68e17a89f9f04975f7"
     }
+  },
+  "13": {
+    "archivo": "Semana_13.xlsx",
+    "sellado": "2026-12-04T01:19:26+00:00",
+    "partidos": {
+      "Chiefs@Rams": "79a2076421c5931e30d38fd60d244b6651d4cabdc7b355450ccc7f6e2661d1c2"
+    }
   }
 }
