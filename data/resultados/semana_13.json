@@ -6,9 +6,9 @@
       "local": "Falcons",
       "marcador_visitante": 20,
       "marcador_local": 12,
-      "ganador": null,
-      "finalizado": false,
-      "estado": "In Progress",
+      "ganador": "Lions",
+      "finalizado": true,
+      "estado": "Final",
       "inicio": "2026-12-06T18:00:00+00:00",
       "hora_definida": true
     },
@@ -17,9 +17,9 @@
       "local": "Bears",
       "marcador_visitante": 9,
       "marcador_local": 27,
-      "ganador": null,
-      "finalizado": false,
-      "estado": "In Progress",
+      "ganador": "Bears",
+      "finalizado": true,
+      "estado": "Final",
       "inicio": "2026-12-06T18:00:00+00:00",
       "hora_definida": true
     },
@@ -27,21 +27,10 @@
       "visitante": "Bengals",
       "local": "Browns",
       "marcador_visitante": 10,
-      "marcador_local": 24,
+      "marcador_local": 27,
       "ganador": null,
       "finalizado": false,
       "estado": "In Progress",
-      "inicio": "2026-12-06T18:00:00+00:00",
-      "hora_definida": true
-    },
-    {
-      "visitante": "Washington",
-      "local": "Titans",
-      "marcador_visitante": 20,
-      "marcador_local": 27,
-      "ganador": "Titans",
-      "finalizado": true,
-      "estado": "Final",
       "inicio": "2026-12-06T18:00:00+00:00",
       "hora_definida": true
     },
@@ -53,6 +42,39 @@
       "ganador": null,
       "finalizado": false,
       "estado": "In Progress",
+      "inicio": "2026-12-06T18:00:00+00:00",
+      "hora_definida": true
+    },
+    {
+      "visitante": "Dolphins",
+      "local": "Broncos",
+      "marcador_visitante": 0,
+      "marcador_local": 3,
+      "ganador": null,
+      "finalizado": false,
+      "estado": "In Progress",
+      "inicio": "2026-12-06T21:05:00+00:00",
+      "hora_definida": true
+    },
+    {
+      "visitante": "Eagles",
+      "local": "Cardinals",
+      "marcador_visitante": 0,
+      "marcador_local": 6,
+      "ganador": null,
+      "finalizado": false,
+      "estado": "In Progress",
+      "inicio": "2026-12-06T21:05:00+00:00",
+      "hora_definida": true
+    },
+    {
+      "visitante": "Washington",
+      "local": "Titans",
+      "marcador_visitante": 20,
+      "marcador_local": 27,
+      "ganador": "Titans",
+      "finalizado": true,
+      "estado": "Final",
       "inicio": "2026-12-06T18:00:00+00:00",
       "hora_definida": true
     },
@@ -76,28 +98,6 @@
       "finalizado": true,
       "estado": "Final",
       "inicio": "2026-12-06T18:00:00+00:00",
-      "hora_definida": true
-    },
-    {
-      "visitante": "Dolphins",
-      "local": "Broncos",
-      "marcador_visitante": 0,
-      "marcador_local": 0,
-      "ganador": null,
-      "finalizado": false,
-      "estado": "In Progress",
-      "inicio": "2026-12-06T21:05:00+00:00",
-      "hora_definida": true
-    },
-    {
-      "visitante": "Eagles",
-      "local": "Cardinals",
-      "marcador_visitante": 0,
-      "marcador_local": 0,
-      "ganador": null,
-      "finalizado": false,
-      "estado": "In Progress",
-      "inicio": "2026-12-06T21:05:00+00:00",
       "hora_definida": true
     },
     {
