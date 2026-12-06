@@ -252,9 +252,16 @@
   },
   "13": {
     "archivo": "Semana_13.xlsx",
-    "sellado": "2026-12-04T01:19:26+00:00",
+    "sellado": "2026-12-06T18:01:06+00:00",
     "partidos": {
-      "Chiefs@Rams": "79a2076421c5931e30d38fd60d244b6651d4cabdc7b355450ccc7f6e2661d1c2"
+      "49ers@Giants": "c890bb90433811c5d5bef9012e26cad74e40c919c608eb936ba6c06d8561a4de",
+      "Bengals@Browns": "4d4d3ac79a68f6d5b99c3719f8256edea7f8c6f3d8d51171a161f5c54fd01519",
+      "Chargers@Buccaneers": "7ed43807218dcc54e384381002494d37d60e226fd0901c7ae48ff65a7c80a692",
+      "Chiefs@Rams": "79a2076421c5931e30d38fd60d244b6651d4cabdc7b355450ccc7f6e2661d1c2",
+      "Jaguars@Bears": "c731ebc73711ffb846614b2a93aca28a6d9d25b3a3f6fdcd7d130c065424e595",
+      "Lions@Falcons": "fe858d795eb8bb8fad7dd7086586e75ed2391982d48014d51b4504db900b6005",
+      "Packers@Saints": "5ae1d323cd1e9a2ab1c229b3da78f1dbc230da9548ef411564c7cb6f027bda79",
+      "Washington@Titans": "f3248e9ed9adc01019bce2da8c5ddff3a16d532d14af019a44f8d5eca6b45f1c"
     }
   }
 }
