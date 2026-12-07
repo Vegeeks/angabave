@@ -6,18 +6,7 @@
       "local": "Vikings",
       "marcador_visitante": 17,
       "marcador_local": 30,
-      "ganador": null,
-      "finalizado": false,
-      "estado": "End of Period",
-      "inicio": "2026-12-06T21:25:00+00:00",
-      "hora_definida": true
-    },
-    {
-      "visitante": "Bills",
-      "local": "Patriots",
-      "marcador_visitante": 24,
-      "marcador_local": 26,
-      "ganador": "Patriots",
+      "ganador": "Vikings",
       "finalizado": true,
       "estado": "Final",
       "inicio": "2026-12-06T21:25:00+00:00",
@@ -120,6 +109,17 @@
       "finalizado": true,
       "estado": "Final",
       "inicio": "2026-12-06T21:05:00+00:00",
+      "hora_definida": true
+    },
+    {
+      "visitante": "Bills",
+      "local": "Patriots",
+      "marcador_visitante": 24,
+      "marcador_local": 26,
+      "ganador": "Patriots",
+      "finalizado": true,
+      "estado": "Final",
+      "inicio": "2026-12-06T21:25:00+00:00",
       "hora_definida": true
     },
     {
