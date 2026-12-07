@@ -2,31 +2,20 @@
   "semana": 13,
   "partidos": [
     {
-      "visitante": "Dolphins",
-      "local": "Broncos",
-      "marcador_visitante": 10,
-      "marcador_local": 41,
-      "ganador": "Broncos",
+      "visitante": "Eagles",
+      "local": "Cardinals",
+      "marcador_visitante": 38,
+      "marcador_local": 39,
+      "ganador": "Cardinals",
       "finalizado": true,
       "estado": "Final",
       "inicio": "2026-12-06T21:05:00+00:00",
       "hora_definida": true
     },
     {
-      "visitante": "Eagles",
-      "local": "Cardinals",
-      "marcador_visitante": 38,
-      "marcador_local": 36,
-      "ganador": null,
-      "finalizado": false,
-      "estado": "In Progress",
-      "inicio": "2026-12-06T21:05:00+00:00",
-      "hora_definida": true
-    },
-    {
       "visitante": "Panthers",
       "local": "Vikings",
-      "marcador_visitante": 11,
+      "marcador_visitante": 17,
       "marcador_local": 30,
       "ganador": null,
       "finalizado": false,
@@ -38,7 +27,7 @@
       "visitante": "Bills",
       "local": "Patriots",
       "marcador_visitante": 24,
-      "marcador_local": 23,
+      "marcador_local": 26,
       "ganador": null,
       "finalizado": false,
       "estado": "In Progress",
@@ -120,6 +109,17 @@
       "finalizado": true,
       "estado": "Final",
       "inicio": "2026-12-06T18:00:00+00:00",
+      "hora_definida": true
+    },
+    {
+      "visitante": "Dolphins",
+      "local": "Broncos",
+      "marcador_visitante": 10,
+      "marcador_local": 41,
+      "ganador": "Broncos",
+      "finalizado": true,
+      "estado": "Final",
+      "inicio": "2026-12-06T21:05:00+00:00",
       "hora_definida": true
     },
     {
