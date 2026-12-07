@@ -252,7 +252,7 @@
   },
   "13": {
     "archivo": "Semana_13.xlsx",
-    "sellado": "2026-12-06T21:27:00+00:00",
+    "sellado": "2026-12-07T01:21:06+00:00",
     "partidos": {
       "49ers@Giants": "c890bb90433811c5d5bef9012e26cad74e40c919c608eb936ba6c06d8561a4de",
       "Bengals@Browns": "4d4d3ac79a68f6d5b99c3719f8256edea7f8c6f3d8d51171a161f5c54fd01519",
@@ -265,6 +265,7 @@
       "Lions@Falcons": "fe858d795eb8bb8fad7dd7086586e75ed2391982d48014d51b4504db900b6005",
       "Packers@Saints": "5ae1d323cd1e9a2ab1c229b3da78f1dbc230da9548ef411564c7cb6f027bda79",
       "Panthers@Vikings": "a49969375c1270514ddaff2738df112a5d8db27bd34953db3ae08f2fc6111a8d",
+      "Texans@Steelers": "42754233f7f91629a05396e628743a8a50e03d4e6129fb7f607111590d7388a3",
       "Washington@Titans": "f3248e9ed9adc01019bce2da8c5ddff3a16d532d14af019a44f8d5eca6b45f1c"
     }
   }
