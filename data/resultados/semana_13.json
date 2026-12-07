@@ -2,14 +2,14 @@
   "semana": 13,
   "partidos": [
     {
-      "visitante": "Panthers",
-      "local": "Vikings",
-      "marcador_visitante": 17,
-      "marcador_local": 30,
-      "ganador": "Vikings",
+      "visitante": "Texans",
+      "local": "Steelers",
+      "marcador_visitante": 10,
+      "marcador_local": 13,
+      "ganador": "Steelers",
       "finalizado": true,
       "estado": "Final",
-      "inicio": "2026-12-06T21:25:00+00:00",
+      "inicio": "2026-12-07T01:20:00+00:00",
       "hora_definida": true
     },
     {
@@ -112,6 +112,17 @@
       "hora_definida": true
     },
     {
+      "visitante": "Panthers",
+      "local": "Vikings",
+      "marcador_visitante": 17,
+      "marcador_local": 30,
+      "ganador": "Vikings",
+      "finalizado": true,
+      "estado": "Final",
+      "inicio": "2026-12-06T21:25:00+00:00",
+      "hora_definida": true
+    },
+    {
       "visitante": "Bills",
       "local": "Patriots",
       "marcador_visitante": 24,
@@ -120,17 +131,6 @@
       "finalizado": true,
       "estado": "Final",
       "inicio": "2026-12-06T21:25:00+00:00",
-      "hora_definida": true
-    },
-    {
-      "visitante": "Texans",
-      "local": "Steelers",
-      "marcador_visitante": 0,
-      "marcador_local": 0,
-      "ganador": null,
-      "finalizado": false,
-      "estado": "Scheduled",
-      "inicio": "2026-12-07T01:20:00+00:00",
       "hora_definida": true
     },
     {
