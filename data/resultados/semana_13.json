@@ -2,24 +2,13 @@
   "semana": 13,
   "partidos": [
     {
-      "visitante": "Eagles",
-      "local": "Cardinals",
-      "marcador_visitante": 38,
-      "marcador_local": 39,
-      "ganador": "Cardinals",
-      "finalizado": true,
-      "estado": "Final",
-      "inicio": "2026-12-06T21:05:00+00:00",
-      "hora_definida": true
-    },
-    {
       "visitante": "Panthers",
       "local": "Vikings",
       "marcador_visitante": 17,
       "marcador_local": 30,
       "ganador": null,
       "finalizado": false,
-      "estado": "In Progress",
+      "estado": "End of Period",
       "inicio": "2026-12-06T21:25:00+00:00",
       "hora_definida": true
     },
@@ -28,9 +17,9 @@
       "local": "Patriots",
       "marcador_visitante": 24,
       "marcador_local": 26,
-      "ganador": null,
-      "finalizado": false,
-      "estado": "In Progress",
+      "ganador": "Patriots",
+      "finalizado": true,
+      "estado": "Final",
       "inicio": "2026-12-06T21:25:00+00:00",
       "hora_definida": true
     },
@@ -117,6 +106,17 @@
       "marcador_visitante": 10,
       "marcador_local": 41,
       "ganador": "Broncos",
+      "finalizado": true,
+      "estado": "Final",
+      "inicio": "2026-12-06T21:05:00+00:00",
+      "hora_definida": true
+    },
+    {
+      "visitante": "Eagles",
+      "local": "Cardinals",
+      "marcador_visitante": 38,
+      "marcador_local": 39,
+      "ganador": "Cardinals",
       "finalizado": true,
       "estado": "Final",
       "inicio": "2026-12-06T21:05:00+00:00",
