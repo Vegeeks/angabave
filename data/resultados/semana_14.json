@@ -4,11 +4,11 @@
     {
       "visitante": "Vikings",
       "local": "Patriots",
-      "marcador_visitante": 0,
-      "marcador_local": 0,
-      "ganador": null,
-      "finalizado": false,
-      "estado": "Scheduled",
+      "marcador_visitante": 10,
+      "marcador_local": 9,
+      "ganador": "Vikings",
+      "finalizado": true,
+      "estado": "Final",
       "inicio": "2026-12-11T01:15:00+00:00",
       "hora_definida": true
     },
