@@ -269,5 +269,12 @@
       "Texans@Steelers": "42754233f7f91629a05396e628743a8a50e03d4e6129fb7f607111590d7388a3",
       "Washington@Titans": "f3248e9ed9adc01019bce2da8c5ddff3a16d532d14af019a44f8d5eca6b45f1c"
     }
+  },
+  "14": {
+    "archivo": "Semana_14.xlsx",
+    "sellado": "2026-12-11T01:20:29+00:00",
+    "partidos": {
+      "Vikings@Patriots": "3f6dfd335b800e01fd023527b46b4c1fedaa63113ec2fd1ef580e147cac2bbed"
+    }
   }
 }
