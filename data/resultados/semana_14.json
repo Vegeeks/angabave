@@ -17,16 +17,16 @@
       "local": "Browns",
       "marcador_visitante": 13,
       "marcador_local": 27,
-      "ganador": null,
-      "finalizado": false,
-      "estado": "In Progress",
+      "ganador": "Browns",
+      "finalizado": true,
+      "estado": "Final",
       "inicio": "2026-12-13T18:00:00+00:00",
       "hora_definida": true
     },
     {
       "visitante": "Titans",
       "local": "Lions",
-      "marcador_visitante": 17,
+      "marcador_visitante": 24,
       "marcador_local": 31,
       "ganador": null,
       "finalizado": false,
@@ -57,17 +57,6 @@
       "hora_definida": true
     },
     {
-      "visitante": "Colts",
-      "local": "Eagles",
-      "marcador_visitante": 27,
-      "marcador_local": 0,
-      "ganador": "Colts",
-      "finalizado": true,
-      "estado": "Final",
-      "inicio": "2026-12-13T18:00:00+00:00",
-      "hora_definida": true
-    },
-    {
       "visitante": "Texans",
       "local": "Washington",
       "marcador_visitante": 19,
@@ -82,7 +71,7 @@
       "visitante": "Saints",
       "local": "Panthers",
       "marcador_visitante": 35,
-      "marcador_local": 45,
+      "marcador_local": 52,
       "ganador": null,
       "finalizado": false,
       "estado": "In Progress",
@@ -92,11 +81,22 @@
     {
       "visitante": "Buccaneers",
       "local": "Ravens",
-      "marcador_visitante": 21,
-      "marcador_local": 30,
+      "marcador_visitante": 27,
+      "marcador_local": 32,
       "ganador": null,
       "finalizado": false,
       "estado": "In Progress",
+      "inicio": "2026-12-13T18:00:00+00:00",
+      "hora_definida": true
+    },
+    {
+      "visitante": "Colts",
+      "local": "Eagles",
+      "marcador_visitante": 27,
+      "marcador_local": 0,
+      "ganador": "Colts",
+      "finalizado": true,
+      "estado": "Final",
       "inicio": "2026-12-13T18:00:00+00:00",
       "hora_definida": true
     },
