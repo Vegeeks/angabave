@@ -15,11 +15,11 @@
     {
       "visitante": "Broncos",
       "local": "Jets",
-      "marcador_visitante": 21,
-      "marcador_local": 15,
-      "ganador": null,
-      "finalizado": false,
-      "estado": "In Progress",
+      "marcador_visitante": 24,
+      "marcador_local": 22,
+      "ganador": "Broncos",
+      "finalizado": true,
+      "estado": "Final",
       "inicio": "2026-12-13T18:00:00+00:00",
       "hora_definida": true
     },
@@ -37,11 +37,11 @@
     {
       "visitante": "Buccaneers",
       "local": "Ravens",
-      "marcador_visitante": 27,
+      "marcador_visitante": 33,
       "marcador_local": 32,
-      "ganador": null,
-      "finalizado": false,
-      "estado": "In Progress",
+      "ganador": "Buccaneers",
+      "finalizado": true,
+      "estado": "Final",
       "inicio": "2026-12-13T18:00:00+00:00",
       "hora_definida": true
     },

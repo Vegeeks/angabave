@@ -272,7 +272,7 @@
   },
   "14": {
     "archivo": "Semana_14.xlsx",
-    "sellado": "2026-12-13T21:05:36+00:00",
+    "sellado": "2026-12-13T21:26:08+00:00",
     "partidos": {
       "Bears@Dolphins": "bd385c4ce2ad71290dcd8ec1c25d3f771d1faa8eef187c92e4d7fdc05c3cff0f",
       "Broncos@Jets": "ab39e0689dab598e222823b63eedd5702a76f37e05cec430068da2c327e0dbc7",
@@ -281,6 +281,8 @@
       "Chiefs@Bengals": "ee7bd80de6a18b3d1ef48c3f219b4856f552dc6879b65a37b78f3f6958f9a6cf",
       "Colts@Eagles": "97f60111fd7d537717597ae76c913144fc30293d73f1f0337f58757a2d173c4f",
       "Falcons@Browns": "d4e24f16f643503a480bc8ce14f8654730aa80215ee73879fe6c109782f810b1",
+      "Giants@Seahawks": "f30946280338ca182dacf4f33f0803f441f127d7d5d5fc05f60a5dcec1042c4a",
+      "Rams@49ers": "88f498fb00d59038781dff92af8b2355a003fcb0e16daedfd5ea1335f824c999",
       "Saints@Panthers": "c518ce25d8b6b2e8d75d84c3065178522a22fc1b2c47244cb0eb944a093b6a5f",
       "Texans@Washington": "4aa44296f94e72a1338d283099dfed10fd8bb72bac60b6c83830964613483c66",
       "Titans@Lions": "787a0f1ab76c096c2494d99cca6c1658b1f4ce490c8f9b0597d4f5d443cc79b0",
