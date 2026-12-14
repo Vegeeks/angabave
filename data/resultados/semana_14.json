@@ -2,24 +2,13 @@
   "semana": 14,
   "partidos": [
     {
-      "visitante": "Rams",
-      "local": "49ers",
-      "marcador_visitante": 12,
-      "marcador_local": 27,
-      "ganador": "49ers",
-      "finalizado": true,
-      "estado": "Final",
-      "inicio": "2026-12-13T21:25:00+00:00",
-      "hora_definida": true
-    },
-    {
       "visitante": "Giants",
       "local": "Seahawks",
       "marcador_visitante": 10,
       "marcador_local": 38,
-      "ganador": null,
-      "finalizado": false,
-      "estado": "In Progress",
+      "ganador": "Seahawks",
+      "finalizado": true,
+      "estado": "Final",
       "inicio": "2026-12-13T21:25:00+00:00",
       "hora_definida": true
     },
@@ -131,6 +120,17 @@
       "finalizado": true,
       "estado": "Final",
       "inicio": "2026-12-13T21:05:00+00:00",
+      "hora_definida": true
+    },
+    {
+      "visitante": "Rams",
+      "local": "49ers",
+      "marcador_visitante": 12,
+      "marcador_local": 27,
+      "ganador": "49ers",
+      "finalizado": true,
+      "estado": "Final",
+      "inicio": "2026-12-13T21:25:00+00:00",
       "hora_definida": true
     },
     {
