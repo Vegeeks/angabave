@@ -2,14 +2,14 @@
   "semana": 14,
   "partidos": [
     {
-      "visitante": "Giants",
-      "local": "Seahawks",
-      "marcador_visitante": 10,
-      "marcador_local": 38,
-      "ganador": "Seahawks",
+      "visitante": "Bills",
+      "local": "Packers",
+      "marcador_visitante": 40,
+      "marcador_local": 37,
+      "ganador": "Bills",
       "finalizado": true,
       "estado": "Final",
-      "inicio": "2026-12-13T21:25:00+00:00",
+      "inicio": "2026-12-14T01:20:00+00:00",
       "hora_definida": true
     },
     {
@@ -134,14 +134,14 @@
       "hora_definida": true
     },
     {
-      "visitante": "Bills",
-      "local": "Packers",
-      "marcador_visitante": 0,
-      "marcador_local": 0,
-      "ganador": null,
-      "finalizado": false,
-      "estado": "Scheduled",
-      "inicio": "2026-12-14T01:20:00+00:00",
+      "visitante": "Giants",
+      "local": "Seahawks",
+      "marcador_visitante": 10,
+      "marcador_local": 38,
+      "ganador": "Seahawks",
+      "finalizado": true,
+      "estado": "Final",
+      "inicio": "2026-12-13T21:25:00+00:00",
       "hora_definida": true
     },
     {
