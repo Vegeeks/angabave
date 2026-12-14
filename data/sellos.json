@@ -272,9 +272,10 @@
   },
   "14": {
     "archivo": "Semana_14.xlsx",
-    "sellado": "2026-12-13T21:26:08+00:00",
+    "sellado": "2026-12-14T01:21:08+00:00",
     "partidos": {
       "Bears@Dolphins": "bd385c4ce2ad71290dcd8ec1c25d3f771d1faa8eef187c92e4d7fdc05c3cff0f",
+      "Bills@Packers": "5be6ef3272f8f3a0132cf32cca16f18c788c75b80ab83a0c8327ded2278b33a6",
       "Broncos@Jets": "ab39e0689dab598e222823b63eedd5702a76f37e05cec430068da2c327e0dbc7",
       "Buccaneers@Ravens": "4b08aed368a2b71d6fc037b4a58292914dc1774d78220ff7b64319761a0ea1d3",
       "Chargers@Raiders": "35fa4bcf52fc896d559eded125bb53f1141eaa40e2c0d30a7984399998e0edaf",
