@@ -2,58 +2,25 @@
   "semana": 14,
   "partidos": [
     {
-      "visitante": "Bears",
-      "local": "Dolphins",
-      "marcador_visitante": 29,
-      "marcador_local": 23,
-      "ganador": "Bears",
-      "finalizado": true,
-      "estado": "Final",
-      "inicio": "2026-12-13T18:00:00+00:00",
-      "hora_definida": true
-    },
-    {
-      "visitante": "Broncos",
-      "local": "Jets",
-      "marcador_visitante": 24,
-      "marcador_local": 22,
-      "ganador": "Broncos",
-      "finalizado": true,
-      "estado": "Final",
-      "inicio": "2026-12-13T18:00:00+00:00",
-      "hora_definida": true
-    },
-    {
-      "visitante": "Saints",
-      "local": "Panthers",
-      "marcador_visitante": 35,
-      "marcador_local": 52,
-      "ganador": "Panthers",
-      "finalizado": true,
-      "estado": "Final",
-      "inicio": "2026-12-13T18:00:00+00:00",
-      "hora_definida": true
-    },
-    {
-      "visitante": "Buccaneers",
-      "local": "Ravens",
-      "marcador_visitante": 33,
-      "marcador_local": 32,
-      "ganador": "Buccaneers",
-      "finalizado": true,
-      "estado": "Final",
-      "inicio": "2026-12-13T18:00:00+00:00",
-      "hora_definida": true
-    },
-    {
-      "visitante": "Chargers",
-      "local": "Raiders",
-      "marcador_visitante": 7,
-      "marcador_local": 0,
+      "visitante": "Rams",
+      "local": "49ers",
+      "marcador_visitante": 12,
+      "marcador_local": 27,
       "ganador": null,
       "finalizado": false,
       "estado": "In Progress",
-      "inicio": "2026-12-13T21:05:00+00:00",
+      "inicio": "2026-12-13T21:25:00+00:00",
+      "hora_definida": true
+    },
+    {
+      "visitante": "Giants",
+      "local": "Seahawks",
+      "marcador_visitante": 10,
+      "marcador_local": 38,
+      "ganador": null,
+      "finalizado": false,
+      "estado": "In Progress",
+      "inicio": "2026-12-13T21:25:00+00:00",
       "hora_definida": true
     },
     {
@@ -90,6 +57,28 @@
       "hora_definida": true
     },
     {
+      "visitante": "Bears",
+      "local": "Dolphins",
+      "marcador_visitante": 29,
+      "marcador_local": 23,
+      "ganador": "Bears",
+      "finalizado": true,
+      "estado": "Final",
+      "inicio": "2026-12-13T18:00:00+00:00",
+      "hora_definida": true
+    },
+    {
+      "visitante": "Broncos",
+      "local": "Jets",
+      "marcador_visitante": 24,
+      "marcador_local": 22,
+      "ganador": "Broncos",
+      "finalizado": true,
+      "estado": "Final",
+      "inicio": "2026-12-13T18:00:00+00:00",
+      "hora_definida": true
+    },
+    {
       "visitante": "Colts",
       "local": "Eagles",
       "marcador_visitante": 27,
@@ -112,25 +101,36 @@
       "hora_definida": true
     },
     {
-      "visitante": "Rams",
-      "local": "49ers",
-      "marcador_visitante": 0,
-      "marcador_local": 0,
-      "ganador": null,
-      "finalizado": false,
-      "estado": "Scheduled",
-      "inicio": "2026-12-13T21:25:00+00:00",
+      "visitante": "Saints",
+      "local": "Panthers",
+      "marcador_visitante": 35,
+      "marcador_local": 52,
+      "ganador": "Panthers",
+      "finalizado": true,
+      "estado": "Final",
+      "inicio": "2026-12-13T18:00:00+00:00",
       "hora_definida": true
     },
     {
-      "visitante": "Giants",
-      "local": "Seahawks",
-      "marcador_visitante": 0,
-      "marcador_local": 0,
-      "ganador": null,
-      "finalizado": false,
-      "estado": "Scheduled",
-      "inicio": "2026-12-13T21:25:00+00:00",
+      "visitante": "Buccaneers",
+      "local": "Ravens",
+      "marcador_visitante": 33,
+      "marcador_local": 32,
+      "ganador": "Buccaneers",
+      "finalizado": true,
+      "estado": "Final",
+      "inicio": "2026-12-13T18:00:00+00:00",
+      "hora_definida": true
+    },
+    {
+      "visitante": "Chargers",
+      "local": "Raiders",
+      "marcador_visitante": 41,
+      "marcador_local": 18,
+      "ganador": "Chargers",
+      "finalizado": true,
+      "estado": "Final",
+      "inicio": "2026-12-13T21:05:00+00:00",
       "hora_definida": true
     },
     {
