@@ -272,7 +272,7 @@
   },
   "14": {
     "archivo": "Semana_14.xlsx",
-    "sellado": "2026-12-14T01:21:08+00:00",
+    "sellado": "2026-12-15T10:02:43+00:00",
     "partidos": {
       "Bears@Dolphins": "bd385c4ce2ad71290dcd8ec1c25d3f771d1faa8eef187c92e4d7fdc05c3cff0f",
       "Bills@Packers": "5be6ef3272f8f3a0132cf32cca16f18c788c75b80ab83a0c8327ded2278b33a6",
@@ -285,6 +285,7 @@
       "Giants@Seahawks": "f30946280338ca182dacf4f33f0803f441f127d7d5d5fc05f60a5dcec1042c4a",
       "Rams@49ers": "88f498fb00d59038781dff92af8b2355a003fcb0e16daedfd5ea1335f824c999",
       "Saints@Panthers": "c518ce25d8b6b2e8d75d84c3065178522a22fc1b2c47244cb0eb944a093b6a5f",
+      "Steelers@Jaguars": "13c55f7979a814642b5ab17885a35d9d9b07e4f6729ad6e18aa22dda5415dc81",
       "Texans@Washington": "4aa44296f94e72a1338d283099dfed10fd8bb72bac60b6c83830964613483c66",
       "Titans@Lions": "787a0f1ab76c096c2494d99cca6c1658b1f4ce490c8f9b0597d4f5d443cc79b0",
       "Vikings@Patriots": "3f6dfd335b800e01fd023527b46b4c1fedaa63113ec2fd1ef580e147cac2bbed"
