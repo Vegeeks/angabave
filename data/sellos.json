@@ -290,5 +290,10 @@
       "Titans@Lions": "787a0f1ab76c096c2494d99cca6c1658b1f4ce490c8f9b0597d4f5d443cc79b0",
       "Vikings@Patriots": "3f6dfd335b800e01fd023527b46b4c1fedaa63113ec2fd1ef580e147cac2bbed"
     }
+  },
+  "15": {
+    "archivo": "Semana_15.xlsx",
+    "sellado": "2026-12-18T00:04:04+00:00",
+    "partidos": {}
   }
 }
