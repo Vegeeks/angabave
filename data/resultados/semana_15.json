@@ -7,17 +7,6 @@
       "marcador_visitante": 13,
       "marcador_local": 13,
       "ganador": null,
-      "finalizado": false,
-      "estado": "In Progress",
-      "inicio": "2026-12-20T18:00:00+00:00",
-      "hora_definida": true
-    },
-    {
-      "visitante": "Saints",
-      "local": "Buccaneers",
-      "marcador_visitante": 32,
-      "marcador_local": 20,
-      "ganador": "Saints",
       "finalizado": true,
       "estado": "Final",
       "inicio": "2026-12-20T18:00:00+00:00",
@@ -26,12 +15,34 @@
     {
       "visitante": "Jets",
       "local": "Cardinals",
-      "marcador_visitante": 0,
+      "marcador_visitante": 7,
       "marcador_local": 0,
       "ganador": null,
       "finalizado": false,
       "estado": "In Progress",
       "inicio": "2026-12-20T21:05:00+00:00",
+      "hora_definida": true
+    },
+    {
+      "visitante": "Broncos",
+      "local": "Raiders",
+      "marcador_visitante": 3,
+      "marcador_local": 0,
+      "ganador": null,
+      "finalizado": false,
+      "estado": "In Progress",
+      "inicio": "2026-12-20T21:25:00+00:00",
+      "hora_definida": true
+    },
+    {
+      "visitante": "Cowboys",
+      "local": "Rams",
+      "marcador_visitante": 0,
+      "marcador_local": 0,
+      "ganador": null,
+      "finalizado": false,
+      "estado": "In Progress",
+      "inicio": "2026-12-20T21:25:00+00:00",
       "hora_definida": true
     },
     {
@@ -68,6 +79,17 @@
       "hora_definida": true
     },
     {
+      "visitante": "Saints",
+      "local": "Buccaneers",
+      "marcador_visitante": 32,
+      "marcador_local": 20,
+      "ganador": "Saints",
+      "finalizado": true,
+      "estado": "Final",
+      "inicio": "2026-12-20T18:00:00+00:00",
+      "hora_definida": true
+    },
+    {
       "visitante": "Falcons",
       "local": "Washington",
       "marcador_visitante": 22,
@@ -98,28 +120,6 @@
       "finalizado": true,
       "estado": "Final",
       "inicio": "2026-12-20T18:00:00+00:00",
-      "hora_definida": true
-    },
-    {
-      "visitante": "Broncos",
-      "local": "Raiders",
-      "marcador_visitante": 0,
-      "marcador_local": 0,
-      "ganador": null,
-      "finalizado": false,
-      "estado": "Scheduled",
-      "inicio": "2026-12-20T21:25:00+00:00",
-      "hora_definida": true
-    },
-    {
-      "visitante": "Cowboys",
-      "local": "Rams",
-      "marcador_visitante": 0,
-      "marcador_local": 0,
-      "ganador": null,
-      "finalizado": false,
-      "estado": "Scheduled",
-      "inicio": "2026-12-20T21:25:00+00:00",
       "hora_definida": true
     },
     {
