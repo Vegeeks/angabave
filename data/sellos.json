@@ -293,9 +293,10 @@
   },
   "15": {
     "archivo": "Semana_15.xlsx",
-    "sellado": "2026-12-19T22:02:18+00:00",
+    "sellado": "2026-12-20T01:21:07+00:00",
     "partidos": {
       "49ers@Chargers": "cd84087f482b49c3a6209ff9ffbf3dda7195f4a6940b7ed5ebdffd52a1174497",
+      "Bears@Bills": "594362a63cb0977a41509575a7b5b682dc567de6bd0c95c7e0bd449527802256",
       "Seahawks@Eagles": "5013946eb159f83ed0f625f1f16b2295767fe34bae37f4bc160066600ab86370"
     }
   }
