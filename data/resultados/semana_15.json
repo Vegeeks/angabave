@@ -2,24 +2,13 @@
   "semana": 15,
   "partidos": [
     {
-      "visitante": "49ers",
-      "local": "Chargers",
-      "marcador_visitante": 31,
-      "marcador_local": 21,
-      "ganador": "49ers",
-      "finalizado": true,
-      "estado": "Final",
-      "inicio": "2026-12-18T01:15:00+00:00",
-      "hora_definida": true
-    },
-    {
       "visitante": "Seahawks",
       "local": "Eagles",
-      "marcador_visitante": 0,
-      "marcador_local": 0,
-      "ganador": null,
-      "finalizado": false,
-      "estado": "Scheduled",
+      "marcador_visitante": 25,
+      "marcador_local": 17,
+      "ganador": "Seahawks",
+      "finalizado": true,
+      "estado": "Final",
       "inicio": "2026-12-19T22:00:00+00:00",
       "hora_definida": true
     },
@@ -32,6 +21,17 @@
       "finalizado": false,
       "estado": "Scheduled",
       "inicio": "2026-12-20T01:20:00+00:00",
+      "hora_definida": true
+    },
+    {
+      "visitante": "49ers",
+      "local": "Chargers",
+      "marcador_visitante": 31,
+      "marcador_local": 21,
+      "ganador": "49ers",
+      "finalizado": true,
+      "estado": "Final",
+      "inicio": "2026-12-18T01:15:00+00:00",
       "hora_definida": true
     },
     {
