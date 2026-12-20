@@ -2,6 +2,17 @@
   "semana": 15,
   "partidos": [
     {
+      "visitante": "Bears",
+      "local": "Bills",
+      "marcador_visitante": 28,
+      "marcador_local": 34,
+      "ganador": "Bills",
+      "finalizado": true,
+      "estado": "Final",
+      "inicio": "2026-12-20T01:20:00+00:00",
+      "hora_definida": true
+    },
+    {
       "visitante": "Seahawks",
       "local": "Eagles",
       "marcador_visitante": 25,
@@ -10,17 +21,6 @@
       "finalizado": true,
       "estado": "Final",
       "inicio": "2026-12-19T22:00:00+00:00",
-      "hora_definida": true
-    },
-    {
-      "visitante": "Bears",
-      "local": "Bills",
-      "marcador_visitante": 0,
-      "marcador_local": 0,
-      "ganador": null,
-      "finalizado": false,
-      "estado": "Scheduled",
-      "inicio": "2026-12-20T01:20:00+00:00",
       "hora_definida": true
     },
     {
