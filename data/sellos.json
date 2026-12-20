@@ -293,13 +293,15 @@
   },
   "15": {
     "archivo": "Semana_15.xlsx",
-    "sellado": "2026-12-20T21:05:43+00:00",
+    "sellado": "2026-12-20T21:26:07+00:00",
     "partidos": {
       "49ers@Chargers": "cd84087f482b49c3a6209ff9ffbf3dda7195f4a6940b7ed5ebdffd52a1174497",
       "Bears@Bills": "594362a63cb0977a41509575a7b5b682dc567de6bd0c95c7e0bd449527802256",
       "Bengals@Panthers": "c20455a22d21e25f26cabe1daeb52d8565d3db20fbe44de2018c84cf4811ffcb",
+      "Broncos@Raiders": "9633171f115d6676ee65de94490a58927e3e87b153ed686e74ce9285c209e492",
       "Browns@Giants": "cc6266c2bd4c486b220ee95f789babaa2c5ef1a083bc378788dc18176e0583cb",
       "Colts@Titans": "6bf738cc73997d2c5b1886f19410a7afb4eb9bef020a916ba52d39c85df00193",
+      "Cowboys@Rams": "ff3bcf243acd8a746583f9a0417f1a6ce5c05e60c5f34a9a8ee8ee71a50e19e8",
       "Dolphins@Packers": "a3ce6d977a910cc28d4f4b21c37bce5320769db3cb2c7b994941c40e14dbb507",
       "Falcons@Washington": "43919e9e8bdf8de69c42f7184239f8d2f292377a38d5bdb889de54d8e130ce6e",
       "Jaguars@Texans": "897d7a127d6d21c009f4c0133e51bf584ae648eff6cbe45f328bbe288948c7fb",
