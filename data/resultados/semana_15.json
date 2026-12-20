@@ -2,17 +2,6 @@
   "semana": 15,
   "partidos": [
     {
-      "visitante": "Dolphins",
-      "local": "Packers",
-      "marcador_visitante": 7,
-      "marcador_local": 28,
-      "ganador": "Packers",
-      "finalizado": true,
-      "estado": "Final",
-      "inicio": "2026-12-20T18:00:00+00:00",
-      "hora_definida": true
-    },
-    {
       "visitante": "Colts",
       "local": "Titans",
       "marcador_visitante": 14,
@@ -26,11 +15,11 @@
     {
       "visitante": "Browns",
       "local": "Giants",
-      "marcador_visitante": 10,
+      "marcador_visitante": 13,
       "marcador_local": 21,
-      "ganador": null,
-      "finalizado": false,
-      "estado": "In Progress",
+      "ganador": "Giants",
+      "finalizado": true,
+      "estado": "Final",
       "inicio": "2026-12-20T18:00:00+00:00",
       "hora_definida": true
     },
@@ -38,7 +27,7 @@
       "visitante": "Ravens",
       "local": "Steelers",
       "marcador_visitante": 10,
-      "marcador_local": 10,
+      "marcador_local": 13,
       "ganador": null,
       "finalizado": false,
       "estado": "In Progress",
@@ -59,11 +48,11 @@
     {
       "visitante": "Falcons",
       "local": "Washington",
-      "marcador_visitante": 14,
+      "marcador_visitante": 22,
       "marcador_local": 21,
-      "ganador": null,
-      "finalizado": false,
-      "estado": "In Progress",
+      "ganador": "Falcons",
+      "finalizado": true,
+      "estado": "Final",
       "inicio": "2026-12-20T18:00:00+00:00",
       "hora_definida": true
     },
@@ -86,6 +75,17 @@
       "ganador": null,
       "finalizado": false,
       "estado": "In Progress",
+      "inicio": "2026-12-20T18:00:00+00:00",
+      "hora_definida": true
+    },
+    {
+      "visitante": "Dolphins",
+      "local": "Packers",
+      "marcador_visitante": 7,
+      "marcador_local": 28,
+      "ganador": "Packers",
+      "finalizado": true,
+      "estado": "Final",
       "inicio": "2026-12-20T18:00:00+00:00",
       "hora_definida": true
     },
