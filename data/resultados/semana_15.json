@@ -2,14 +2,14 @@
   "semana": 15,
   "partidos": [
     {
-      "visitante": "Broncos",
-      "local": "Raiders",
-      "marcador_visitante": 31,
-      "marcador_local": 30,
-      "ganador": "Broncos",
+      "visitante": "Lions",
+      "local": "Vikings",
+      "marcador_visitante": 27,
+      "marcador_local": 24,
+      "ganador": "Lions",
       "finalizado": true,
       "estado": "Final",
-      "inicio": "2026-12-20T21:25:00+00:00",
+      "inicio": "2026-12-21T01:20:00+00:00",
       "hora_definida": true
     },
     {
@@ -112,6 +112,17 @@
       "hora_definida": true
     },
     {
+      "visitante": "Broncos",
+      "local": "Raiders",
+      "marcador_visitante": 31,
+      "marcador_local": 30,
+      "ganador": "Broncos",
+      "finalizado": true,
+      "estado": "Final",
+      "inicio": "2026-12-20T21:25:00+00:00",
+      "hora_definida": true
+    },
+    {
       "visitante": "Cowboys",
       "local": "Rams",
       "marcador_visitante": 23,
@@ -120,17 +131,6 @@
       "finalizado": true,
       "estado": "Final",
       "inicio": "2026-12-20T21:25:00+00:00",
-      "hora_definida": true
-    },
-    {
-      "visitante": "Lions",
-      "local": "Vikings",
-      "marcador_visitante": 0,
-      "marcador_local": 0,
-      "ganador": null,
-      "finalizado": false,
-      "estado": "Scheduled",
-      "inicio": "2026-12-21T01:20:00+00:00",
       "hora_definida": true
     },
     {
