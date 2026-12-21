@@ -2,33 +2,11 @@
   "semana": 15,
   "partidos": [
     {
-      "visitante": "Jets",
-      "local": "Cardinals",
-      "marcador_visitante": 35,
-      "marcador_local": 14,
-      "ganador": "Jets",
-      "finalizado": true,
-      "estado": "Final",
-      "inicio": "2026-12-20T21:05:00+00:00",
-      "hora_definida": true
-    },
-    {
       "visitante": "Broncos",
       "local": "Raiders",
-      "marcador_visitante": 30,
+      "marcador_visitante": 31,
       "marcador_local": 30,
-      "ganador": null,
-      "finalizado": false,
-      "estado": "In Progress",
-      "inicio": "2026-12-20T21:25:00+00:00",
-      "hora_definida": true
-    },
-    {
-      "visitante": "Cowboys",
-      "local": "Rams",
-      "marcador_visitante": 23,
-      "marcador_local": 30,
-      "ganador": "Rams",
+      "ganador": "Broncos",
       "finalizado": true,
       "estado": "Final",
       "inicio": "2026-12-20T21:25:00+00:00",
@@ -120,6 +98,28 @@
       "finalizado": true,
       "estado": "Final",
       "inicio": "2026-12-20T18:00:00+00:00",
+      "hora_definida": true
+    },
+    {
+      "visitante": "Jets",
+      "local": "Cardinals",
+      "marcador_visitante": 35,
+      "marcador_local": 14,
+      "ganador": "Jets",
+      "finalizado": true,
+      "estado": "Final",
+      "inicio": "2026-12-20T21:05:00+00:00",
+      "hora_definida": true
+    },
+    {
+      "visitante": "Cowboys",
+      "local": "Rams",
+      "marcador_visitante": 23,
+      "marcador_local": 30,
+      "ganador": "Rams",
+      "finalizado": true,
+      "estado": "Final",
+      "inicio": "2026-12-20T21:25:00+00:00",
       "hora_definida": true
     },
     {
