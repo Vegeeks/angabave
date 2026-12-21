@@ -15,7 +15,7 @@
     {
       "visitante": "Broncos",
       "local": "Raiders",
-      "marcador_visitante": 24,
+      "marcador_visitante": 30,
       "marcador_local": 30,
       "ganador": null,
       "finalizado": false,
@@ -28,9 +28,9 @@
       "local": "Rams",
       "marcador_visitante": 23,
       "marcador_local": 30,
-      "ganador": null,
-      "finalizado": false,
-      "estado": "In Progress",
+      "ganador": "Rams",
+      "finalizado": true,
+      "estado": "Final",
       "inicio": "2026-12-20T21:25:00+00:00",
       "hora_definida": true
     },
