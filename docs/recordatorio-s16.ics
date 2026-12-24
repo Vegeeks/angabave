@@ -4,26 +4,6 @@ PRODID:-//ANGABAVE//Quiniela NFL//ES
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
-UID:angabave-s16-t1@vegeeks.github.io
-DTSTAMP:20261224T055900Z
-DTSTART:20261224T045900Z
-DTEND:20261224T055900Z
-SUMMARY:Cierran los picks · semana 16 (6 partidos)
-DESCRIPTION:Manda tu imagen a quinielanfl@hotmail.com antes de las 23:59. h
- ttps://vegeeks.github.io/angabave/#picks
-URL:https://vegeeks.github.io/angabave/#picks
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Cierran los picks · semana 16 (6 partidos)
-TRIGGER:-PT2H
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Cierran los picks · semana 16 (6 partidos)
-TRIGGER:PT0M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:angabave-s16-t2@vegeeks.github.io
 DTSTAMP:20261227T055900Z
 DTSTART:20261227T045900Z
