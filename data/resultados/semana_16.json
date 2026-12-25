@@ -2,24 +2,13 @@
   "semana": 16,
   "partidos": [
     {
-      "visitante": "Texans",
-      "local": "Eagles",
-      "marcador_visitante": 17,
-      "marcador_local": 13,
-      "ganador": "Texans",
-      "finalizado": true,
-      "estado": "Final",
-      "inicio": "2026-12-25T01:15:00+00:00",
-      "hora_definida": true
-    },
-    {
       "visitante": "Packers",
       "local": "Bears",
-      "marcador_visitante": 0,
-      "marcador_local": 0,
-      "ganador": null,
-      "finalizado": false,
-      "estado": "Scheduled",
+      "marcador_visitante": 19,
+      "marcador_local": 21,
+      "ganador": "Bears",
+      "finalizado": true,
+      "estado": "Final",
       "inicio": "2026-12-25T18:00:00+00:00",
       "hora_definida": true
     },
@@ -43,6 +32,17 @@
       "finalizado": false,
       "estado": "Scheduled",
       "inicio": "2026-12-26T01:15:00+00:00",
+      "hora_definida": true
+    },
+    {
+      "visitante": "Texans",
+      "local": "Eagles",
+      "marcador_visitante": 17,
+      "marcador_local": 13,
+      "ganador": "Texans",
+      "finalizado": true,
+      "estado": "Final",
+      "inicio": "2026-12-25T01:15:00+00:00",
       "hora_definida": true
     },
     {
