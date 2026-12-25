@@ -312,5 +312,12 @@
       "Saints@Buccaneers": "b40eb37d705d5e6f292def737778c4b47ea0b7a910fbe83e606e584bfbc36357",
       "Seahawks@Eagles": "5013946eb159f83ed0f625f1f16b2295767fe34bae37f4bc160066600ab86370"
     }
+  },
+  "16": {
+    "archivo": "Semana_16.xlsx",
+    "sellado": "2026-12-25T01:25:19+00:00",
+    "partidos": {
+      "Texans@Eagles": "14b58c398386ebc18e17640b63d5dab244edd32c2b6fd7e71205ed2f61eae829"
+    }
   }
 }
