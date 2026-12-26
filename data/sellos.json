@@ -315,8 +315,9 @@
   },
   "16": {
     "archivo": "Semana_16.xlsx",
-    "sellado": "2026-12-26T01:16:06+00:00",
+    "sellado": "2026-12-26T21:31:05+00:00",
     "partidos": {
+      "Bengals@Colts": "9181a883e761e66b8f45a678c2c9f35030b9c8c306e8d7ad41ffaa28778289e3",
       "Bills@Broncos": "b5c9d6113a0a8427f93b38fc66f548fd16beea44023b49c8b97ef89635a3f7b3",
       "Packers@Bears": "48faf2f5c07f7a3d675616403e577f82d937eb812e96176118c70b0eb8c5d15b",
       "Rams@Seahawks": "15895a5cbf65885d740ede0d594fba13e0433b5a4d0ce94ef55ff66a36bc1d6d",
