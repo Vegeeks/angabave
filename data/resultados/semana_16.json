@@ -2,6 +2,17 @@
   "semana": 16,
   "partidos": [
     {
+      "visitante": "Bills",
+      "local": "Broncos",
+      "marcador_visitante": 24,
+      "marcador_local": 20,
+      "ganador": "Bills",
+      "finalizado": true,
+      "estado": "Final",
+      "inicio": "2026-12-25T21:30:00+00:00",
+      "hora_definida": true
+    },
+    {
       "visitante": "Packers",
       "local": "Bears",
       "marcador_visitante": 19,
@@ -10,17 +21,6 @@
       "finalizado": true,
       "estado": "Final",
       "inicio": "2026-12-25T18:00:00+00:00",
-      "hora_definida": true
-    },
-    {
-      "visitante": "Bills",
-      "local": "Broncos",
-      "marcador_visitante": 0,
-      "marcador_local": 0,
-      "ganador": null,
-      "finalizado": false,
-      "estado": "Scheduled",
-      "inicio": "2026-12-25T21:30:00+00:00",
       "hora_definida": true
     },
     {
