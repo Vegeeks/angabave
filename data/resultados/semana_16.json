@@ -2,6 +2,39 @@
   "semana": 16,
   "partidos": [
     {
+      "visitante": "Browns",
+      "local": "Ravens",
+      "marcador_visitante": 20,
+      "marcador_local": 23,
+      "ganador": "Ravens",
+      "finalizado": true,
+      "estado": "Final",
+      "inicio": "2026-12-27T18:00:00+00:00",
+      "hora_definida": true
+    },
+    {
+      "visitante": "Titans",
+      "local": "Raiders",
+      "marcador_visitante": 0,
+      "marcador_local": 3,
+      "ganador": null,
+      "finalizado": false,
+      "estado": "In Progress",
+      "inicio": "2026-12-27T21:05:00+00:00",
+      "hora_definida": true
+    },
+    {
+      "visitante": "49ers",
+      "local": "Chiefs",
+      "marcador_visitante": 0,
+      "marcador_local": 0,
+      "ganador": null,
+      "finalizado": false,
+      "estado": "In Progress",
+      "inicio": "2026-12-27T21:25:00+00:00",
+      "hora_definida": true
+    },
+    {
       "visitante": "Buccaneers",
       "local": "Falcons",
       "marcador_visitante": 26,
@@ -35,28 +68,6 @@
       "hora_definida": true
     },
     {
-      "visitante": "Panthers",
-      "local": "Steelers",
-      "marcador_visitante": 16,
-      "marcador_local": 6,
-      "ganador": "Panthers",
-      "finalizado": true,
-      "estado": "Final",
-      "inicio": "2026-12-27T18:00:00+00:00",
-      "hora_definida": true
-    },
-    {
-      "visitante": "Browns",
-      "local": "Ravens",
-      "marcador_visitante": 20,
-      "marcador_local": 20,
-      "ganador": null,
-      "finalizado": false,
-      "estado": "In Progress",
-      "inicio": "2026-12-27T18:00:00+00:00",
-      "hora_definida": true
-    },
-    {
       "visitante": "Patriots",
       "local": "Jets",
       "marcador_visitante": 0,
@@ -68,25 +79,14 @@
       "hora_definida": true
     },
     {
-      "visitante": "Titans",
-      "local": "Raiders",
-      "marcador_visitante": 0,
-      "marcador_local": 0,
-      "ganador": null,
-      "finalizado": false,
-      "estado": "In Progress",
-      "inicio": "2026-12-27T21:05:00+00:00",
-      "hora_definida": true
-    },
-    {
-      "visitante": "49ers",
-      "local": "Chiefs",
-      "marcador_visitante": 0,
-      "marcador_local": 0,
-      "ganador": null,
-      "finalizado": false,
-      "estado": "Scheduled",
-      "inicio": "2026-12-27T21:25:00+00:00",
+      "visitante": "Panthers",
+      "local": "Steelers",
+      "marcador_visitante": 16,
+      "marcador_local": 6,
+      "ganador": "Panthers",
+      "finalizado": true,
+      "estado": "Final",
+      "inicio": "2026-12-27T18:00:00+00:00",
       "hora_definida": true
     },
     {
