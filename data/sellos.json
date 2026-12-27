@@ -315,8 +315,9 @@
   },
   "16": {
     "archivo": "Semana_16.xlsx",
-    "sellado": "2026-12-27T21:05:14+00:00",
+    "sellado": "2026-12-27T21:25:44+00:00",
     "partidos": {
+      "49ers@Chiefs": "8de7674ad38954e062e396583d19baaa0bd5a9bb00549d51569172932b5b4596",
       "Bengals@Colts": "9181a883e761e66b8f45a678c2c9f35030b9c8c306e8d7ad41ffaa28778289e3",
       "Bills@Broncos": "b5c9d6113a0a8427f93b38fc66f548fd16beea44023b49c8b97ef89635a3f7b3",
       "Browns@Ravens": "4dff08548435987b1ac27dafe6b14e4a4f82a8bff5498e391bb5e6981c1b15d2",
