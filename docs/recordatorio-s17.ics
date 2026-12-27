@@ -1,0 +1,46 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ANGABAVE//Quiniela NFL//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:angabave-s17-t1@vegeeks.github.io
+DTSTAMP:20261231T055900Z
+DTSTART:20261231T045900Z
+DTEND:20261231T055900Z
+SUMMARY:Cierran los picks · semana 17 (3 partidos)
+DESCRIPTION:Manda tu imagen a quinielanfl@hotmail.com antes de las 23:59. h
+ ttps://vegeeks.github.io/angabave/#picks
+URL:https://vegeeks.github.io/angabave/#picks
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierran los picks · semana 17 (3 partidos)
+TRIGGER:-PT2H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierran los picks · semana 17 (3 partidos)
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:angabave-s17-t2@vegeeks.github.io
+DTSTAMP:20270103T055900Z
+DTSTART:20270103T045900Z
+DTEND:20270103T055900Z
+SUMMARY:Cierran los picks · semana 17 (13 partidos)
+DESCRIPTION:Manda tu imagen a quinielanfl@hotmail.com antes de las 23:59. h
+ ttps://vegeeks.github.io/angabave/#picks
+URL:https://vegeeks.github.io/angabave/#picks
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierran los picks · semana 17 (13 partidos)
+TRIGGER:-PT2H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cierran los picks · semana 17 (13 partidos)
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+END:VCALENDAR
