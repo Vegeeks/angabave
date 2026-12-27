@@ -39,9 +39,9 @@
       "local": "Steelers",
       "marcador_visitante": 16,
       "marcador_local": 6,
-      "ganador": null,
-      "finalizado": false,
-      "estado": "In Progress",
+      "ganador": "Panthers",
+      "finalizado": true,
+      "estado": "Final",
       "inicio": "2026-12-27T18:00:00+00:00",
       "hora_definida": true
     },
@@ -52,7 +52,7 @@
       "marcador_local": 20,
       "ganador": null,
       "finalizado": false,
-      "estado": "End of Period",
+      "estado": "In Progress",
       "inicio": "2026-12-27T18:00:00+00:00",
       "hora_definida": true
     },
