@@ -2,14 +2,36 @@
   "semana": 16,
   "partidos": [
     {
-      "visitante": "Rams",
-      "local": "Seahawks",
-      "marcador_visitante": 13,
-      "marcador_local": 20,
-      "ganador": "Seahawks",
+      "visitante": "Bengals",
+      "local": "Colts",
+      "marcador_visitante": 41,
+      "marcador_local": 23,
+      "ganador": "Bengals",
       "finalizado": true,
       "estado": "Final",
-      "inicio": "2026-12-26T01:15:00+00:00",
+      "inicio": "2026-12-26T21:30:00+00:00",
+      "hora_definida": true
+    },
+    {
+      "visitante": "Washington",
+      "local": "Vikings",
+      "marcador_visitante": 0,
+      "marcador_local": 0,
+      "ganador": null,
+      "finalizado": false,
+      "estado": "Scheduled",
+      "inicio": "2026-12-27T01:00:00+00:00",
+      "hora_definida": true
+    },
+    {
+      "visitante": "Texans",
+      "local": "Eagles",
+      "marcador_visitante": 17,
+      "marcador_local": 13,
+      "ganador": "Texans",
+      "finalizado": true,
+      "estado": "Final",
+      "inicio": "2026-12-25T01:15:00+00:00",
       "hora_definida": true
     },
     {
@@ -35,36 +57,14 @@
       "hora_definida": true
     },
     {
-      "visitante": "Texans",
-      "local": "Eagles",
-      "marcador_visitante": 17,
-      "marcador_local": 13,
-      "ganador": "Texans",
+      "visitante": "Rams",
+      "local": "Seahawks",
+      "marcador_visitante": 13,
+      "marcador_local": 20,
+      "ganador": "Seahawks",
       "finalizado": true,
       "estado": "Final",
-      "inicio": "2026-12-25T01:15:00+00:00",
-      "hora_definida": true
-    },
-    {
-      "visitante": "Bengals",
-      "local": "Colts",
-      "marcador_visitante": 0,
-      "marcador_local": 0,
-      "ganador": null,
-      "finalizado": false,
-      "estado": "Scheduled",
-      "inicio": "2026-12-26T21:30:00+00:00",
-      "hora_definida": true
-    },
-    {
-      "visitante": "Washington",
-      "local": "Vikings",
-      "marcador_visitante": 0,
-      "marcador_local": 0,
-      "ganador": null,
-      "finalizado": false,
-      "estado": "Scheduled",
-      "inicio": "2026-12-27T01:00:00+00:00",
+      "inicio": "2026-12-26T01:15:00+00:00",
       "hora_definida": true
     },
     {
