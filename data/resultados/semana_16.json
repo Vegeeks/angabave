@@ -2,24 +2,13 @@
   "semana": 16,
   "partidos": [
     {
-      "visitante": "Titans",
-      "local": "Raiders",
-      "marcador_visitante": 10,
-      "marcador_local": 16,
-      "ganador": "Raiders",
-      "finalizado": true,
-      "estado": "Final",
-      "inicio": "2026-12-27T21:05:00+00:00",
-      "hora_definida": true
-    },
-    {
       "visitante": "49ers",
       "local": "Chiefs",
       "marcador_visitante": 9,
       "marcador_local": 20,
-      "ganador": null,
-      "finalizado": false,
-      "estado": "In Progress",
+      "ganador": "Chiefs",
+      "finalizado": true,
+      "estado": "Final",
       "inicio": "2026-12-27T21:25:00+00:00",
       "hora_definida": true
     },
@@ -87,6 +76,17 @@
       "finalizado": true,
       "estado": "Final",
       "inicio": "2026-12-27T18:00:00+00:00",
+      "hora_definida": true
+    },
+    {
+      "visitante": "Titans",
+      "local": "Raiders",
+      "marcador_visitante": 10,
+      "marcador_local": 16,
+      "ganador": "Raiders",
+      "finalizado": true,
+      "estado": "Final",
+      "inicio": "2026-12-27T21:05:00+00:00",
       "hora_definida": true
     },
     {
