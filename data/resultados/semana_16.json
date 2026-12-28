@@ -2,14 +2,14 @@
   "semana": 16,
   "partidos": [
     {
-      "visitante": "49ers",
-      "local": "Chiefs",
-      "marcador_visitante": 9,
-      "marcador_local": 20,
-      "ganador": "Chiefs",
+      "visitante": "Jaguars",
+      "local": "Cowboys",
+      "marcador_visitante": 30,
+      "marcador_local": 24,
+      "ganador": "Jaguars",
       "finalizado": true,
       "estado": "Final",
-      "inicio": "2026-12-27T21:25:00+00:00",
+      "inicio": "2026-12-28T01:20:00+00:00",
       "hora_definida": true
     },
     {
@@ -90,14 +90,14 @@
       "hora_definida": true
     },
     {
-      "visitante": "Jaguars",
-      "local": "Cowboys",
-      "marcador_visitante": 0,
-      "marcador_local": 0,
-      "ganador": null,
-      "finalizado": false,
-      "estado": "Scheduled",
-      "inicio": "2026-12-28T01:20:00+00:00",
+      "visitante": "49ers",
+      "local": "Chiefs",
+      "marcador_visitante": 9,
+      "marcador_local": 20,
+      "ganador": "Chiefs",
+      "finalizado": true,
+      "estado": "Final",
+      "inicio": "2026-12-27T21:25:00+00:00",
       "hora_definida": true
     },
     {
