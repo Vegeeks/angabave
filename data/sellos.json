@@ -315,7 +315,7 @@
   },
   "16": {
     "archivo": "Semana_16.xlsx",
-    "sellado": "2026-12-27T21:25:44+00:00",
+    "sellado": "2026-12-28T01:21:07+00:00",
     "partidos": {
       "49ers@Chiefs": "8de7674ad38954e062e396583d19baaa0bd5a9bb00549d51569172932b5b4596",
       "Bengals@Colts": "9181a883e761e66b8f45a678c2c9f35030b9c8c306e8d7ad41ffaa28778289e3",
@@ -324,6 +324,7 @@
       "Buccaneers@Falcons": "2c3f4d67bf2800aa3c71262054fa0236034952880d2b6c3f9b5d619d0a9b71b2",
       "Cardinals@Saints": "91f9e5b6cbbc4c61ddbce4cd39437f1bb9652c7103b848dbeabf633a9062b7ae",
       "Chargers@Dolphins": "1d525a236a70e8d0072f19dedb5893c29cba284864ac960a797c1317bf0ef0ad",
+      "Jaguars@Cowboys": "8ffc00ad47e29b1f596b03beda6876fb8802ef7890aa1dec99ccf770f058ec62",
       "Packers@Bears": "48faf2f5c07f7a3d675616403e577f82d937eb812e96176118c70b0eb8c5d15b",
       "Panthers@Steelers": "e2bd92e5821ddb11731fd967cfb3662b6739022be26e3f8879e8055152f6b627",
       "Patriots@Jets": "96739506396cff413e7dd61594de2dcd4c9cd49a6e070b066d25b03036110434",
