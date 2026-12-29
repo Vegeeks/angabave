@@ -2,14 +2,80 @@
   "semana": 16,
   "partidos": [
     {
-      "visitante": "Jaguars",
-      "local": "Cowboys",
-      "marcador_visitante": 30,
-      "marcador_local": 24,
-      "ganador": "Jaguars",
+      "visitante": "Giants",
+      "local": "Lions",
+      "marcador_visitante": 10,
+      "marcador_local": 17,
+      "ganador": "Lions",
       "finalizado": true,
       "estado": "Final",
-      "inicio": "2026-12-28T01:20:00+00:00",
+      "inicio": "2026-12-29T01:15:00+00:00",
+      "hora_definida": true
+    },
+    {
+      "visitante": "Texans",
+      "local": "Eagles",
+      "marcador_visitante": 17,
+      "marcador_local": 13,
+      "ganador": "Texans",
+      "finalizado": true,
+      "estado": "Final",
+      "inicio": "2026-12-25T01:15:00+00:00",
+      "hora_definida": true
+    },
+    {
+      "visitante": "Packers",
+      "local": "Bears",
+      "marcador_visitante": 19,
+      "marcador_local": 21,
+      "ganador": "Bears",
+      "finalizado": true,
+      "estado": "Final",
+      "inicio": "2026-12-25T18:00:00+00:00",
+      "hora_definida": true
+    },
+    {
+      "visitante": "Bills",
+      "local": "Broncos",
+      "marcador_visitante": 24,
+      "marcador_local": 20,
+      "ganador": "Bills",
+      "finalizado": true,
+      "estado": "Final",
+      "inicio": "2026-12-25T21:30:00+00:00",
+      "hora_definida": true
+    },
+    {
+      "visitante": "Rams",
+      "local": "Seahawks",
+      "marcador_visitante": 13,
+      "marcador_local": 20,
+      "ganador": "Seahawks",
+      "finalizado": true,
+      "estado": "Final",
+      "inicio": "2026-12-26T01:15:00+00:00",
+      "hora_definida": true
+    },
+    {
+      "visitante": "Bengals",
+      "local": "Colts",
+      "marcador_visitante": 41,
+      "marcador_local": 23,
+      "ganador": "Bengals",
+      "finalizado": true,
+      "estado": "Final",
+      "inicio": "2026-12-26T21:30:00+00:00",
+      "hora_definida": true
+    },
+    {
+      "visitante": "Washington",
+      "local": "Vikings",
+      "marcador_visitante": 17,
+      "marcador_local": 10,
+      "ganador": "Washington",
+      "finalizado": true,
+      "estado": "Final",
+      "inicio": "2026-12-27T01:00:00+00:00",
       "hora_definida": true
     },
     {
@@ -101,80 +167,14 @@
       "hora_definida": true
     },
     {
-      "visitante": "Texans",
-      "local": "Eagles",
-      "marcador_visitante": 17,
-      "marcador_local": 13,
-      "ganador": "Texans",
+      "visitante": "Jaguars",
+      "local": "Cowboys",
+      "marcador_visitante": 30,
+      "marcador_local": 24,
+      "ganador": "Jaguars",
       "finalizado": true,
       "estado": "Final",
-      "inicio": "2026-12-25T01:15:00+00:00",
-      "hora_definida": true
-    },
-    {
-      "visitante": "Packers",
-      "local": "Bears",
-      "marcador_visitante": 19,
-      "marcador_local": 21,
-      "ganador": "Bears",
-      "finalizado": true,
-      "estado": "Final",
-      "inicio": "2026-12-25T18:00:00+00:00",
-      "hora_definida": true
-    },
-    {
-      "visitante": "Bills",
-      "local": "Broncos",
-      "marcador_visitante": 24,
-      "marcador_local": 20,
-      "ganador": "Bills",
-      "finalizado": true,
-      "estado": "Final",
-      "inicio": "2026-12-25T21:30:00+00:00",
-      "hora_definida": true
-    },
-    {
-      "visitante": "Rams",
-      "local": "Seahawks",
-      "marcador_visitante": 13,
-      "marcador_local": 20,
-      "ganador": "Seahawks",
-      "finalizado": true,
-      "estado": "Final",
-      "inicio": "2026-12-26T01:15:00+00:00",
-      "hora_definida": true
-    },
-    {
-      "visitante": "Bengals",
-      "local": "Colts",
-      "marcador_visitante": 41,
-      "marcador_local": 23,
-      "ganador": "Bengals",
-      "finalizado": true,
-      "estado": "Final",
-      "inicio": "2026-12-26T21:30:00+00:00",
-      "hora_definida": true
-    },
-    {
-      "visitante": "Washington",
-      "local": "Vikings",
-      "marcador_visitante": 17,
-      "marcador_local": 10,
-      "ganador": "Washington",
-      "finalizado": true,
-      "estado": "Final",
-      "inicio": "2026-12-27T01:00:00+00:00",
-      "hora_definida": true
-    },
-    {
-      "visitante": "Giants",
-      "local": "Lions",
-      "marcador_visitante": 0,
-      "marcador_local": 0,
-      "ganador": null,
-      "finalizado": false,
-      "estado": "Scheduled",
-      "inicio": "2026-12-29T01:15:00+00:00",
+      "inicio": "2026-12-28T01:20:00+00:00",
       "hora_definida": true
     }
   ]
