@@ -1,5 +1,5 @@
-"""Las fiestas: Acción de Gracias en su semana y navidad hasta año nuevo. Cuándo se viste el portal,
-qué cambia y qué no."""
+"""Las fiestas: Acción de Gracias en su semana y navidad hasta el 26 de diciembre, cuando entra la
+recta final (test_recta_final.py). Cuándo se viste el portal, qué cambia y qué no."""
 import json
 import os
 import re
@@ -91,10 +91,10 @@ def test_las_fiestas_de_la_temporada():
     # Acción de Gracias va primero: en su semana manda ella.
     assert (de_gracias["clave"], de_gracias["semanas"], de_gracias["dia"]) == ("accion-de-gracias", [12], "2026-11-26")
     assert de_gracias["desde"] == _cdmx(2026, 11, 23, 0, 0) and de_gracias["hasta"] == _cdmx(2026, 12, 1, 6, 0)
-    # Navidad: del 15 de noviembre a la mañana del 2 de enero, con las semanas que arrancan en ese
-    # tramo (la 11, que ya está en curso, sí; la 10 y la 18, no), menos la de Acción de Gracias.
-    assert navidad["clave"] == "navidad" and navidad["semanas"] == [11, 13, 17]
-    assert navidad["desde"] == _cdmx(2026, 11, 15, 0, 0) and navidad["hasta"] == _cdmx(2027, 1, 2, 6, 0)
+    # Navidad: del 15 de noviembre a la mañana del 26 de diciembre, con las semanas que arrancan en ese
+    # tramo (la 11, que ya está en curso, sí; la 10, la 17 y la 18, no), menos la de Acción de Gracias.
+    assert navidad["clave"] == "navidad" and navidad["semanas"] == [11, 13]
+    assert navidad["desde"] == _cdmx(2026, 11, 15, 0, 0) and navidad["hasta"] == _cdmx(2026, 12, 26, 6, 0)
     # Sin la semana de Acción de Gracias en el calendario, solo queda navidad.
     assert [f["clave"] for f in _fiestas(TEMPORADA[:2], 2026)] == ["navidad"]
 
@@ -122,8 +122,8 @@ def test_cada_dia_con_su_fiesta():
         _cdmx(2026, 11, 23, 0, 0),    # entra Acción de Gracias
         _cdmx(2026, 12, 1, 5, 59),    # todavía Acción de Gracias
         _cdmx(2026, 12, 1, 6, 0),     # regresa navidad
-        _cdmx(2027, 1, 2, 5, 59),     # el último rato de navidad
-        _cdmx(2027, 1, 2, 6, 0),      # se acabó
+        _cdmx(2026, 12, 26, 5, 59),   # el último rato de navidad
+        _cdmx(2026, 12, 26, 6, 0),    # se acabó
     ]
     salida = _node(f"""
     const f = (x) => x ? x.clave : null;
@@ -147,7 +147,7 @@ def test_lo_que_dice_el_liston():
     momentos = {
         "ag": [_cdmx(2026, 11, 24, 12, 0), _cdmx(2026, 11, 26, 9, 0)],
         "nav": [_cdmx(2026, 11, 20, 12, 0), _cdmx(2026, 12, 24, 20, 0), _cdmx(2026, 12, 25, 10, 0),
-                _cdmx(2026, 12, 26, 10, 0), _cdmx(2026, 12, 31, 23, 0), _cdmx(2027, 1, 1, 13, 0)],
+                _cdmx(2026, 12, 26, 5, 0)],
     }
     salida = _node(f"""
     const m = {json.dumps(momentos)};
@@ -155,8 +155,7 @@ def test_lo_que_dice_el_liston():
       m.nav.map((t) => textoDeFiesta(D.fiestas[1], t * 1000))]));
     """, fiestas)
     assert salida[0] == ["Semana de Acción de Gracias", "Feliz Día de Acción de Gracias"]
-    assert salida[1] == ["Felices fiestas", "Feliz Navidad", "Feliz Navidad", "Felices fiestas",
-                         "Feliz Año Nuevo", "Feliz Año Nuevo"]
+    assert salida[1] == ["Felices fiestas", "Feliz Navidad", "Feliz Navidad", "Felices fiestas"]
 
 
 @con_node
@@ -237,7 +236,8 @@ def test_hoy_semana_la_boleta_y_el_confeti_se_visten():
     assert '"ACCIÓN DE GRACIAS"' in sellos and '"FELICES FIESTAS"' in sellos
     assert "adornos: hojasEnLienzo" in sellos and "adornos: coposEnLienzo" in sellos
     confeti = _funcion(texto, "lanzarConfeti")
-    assert "const paleta = fiesta ? (otono ? OTONO : NAVIDAD) : null;" in confeti
+    assert "const paleta = fiesta ? PALETAS[fiesta.clave] : null;" in confeti
+    assert 'const PALETAS = { "accion-de-gracias": OTONO, navidad: NAVIDAD };' in texto
 
 
 def test_en_navidad_los_aciertos_y_errores_son_foquitos():
@@ -259,7 +259,7 @@ def test_en_navidad_los_aciertos_y_errores_son_foquitos():
 
 def test_python_manda_las_fiestas_al_navegador():
     fuente = (RAIZ / "quiniela" / "render_html.py").read_text(encoding="utf-8")
-    assert '"fiestas": _fiestas(semanas, anio),' in fuente
+    assert '"fiestas": _fiestas(semanas, anio, recta_final),' in fuente
 
 
 # --- los focos de cada equipo ---------------------------------------------------
@@ -324,4 +324,4 @@ def test_la_serie_va_con_los_colores_de_tu_equipo():
     # Los foquitos de aciertos y errores no cambian: siguen verdes y rojos.
     assert 'html[data-fiesta="navidad"] .progreso-semana :is(.ok,.gana){--c:#2BD67B;' in texto
     fuente = (RAIZ / "quiniela" / "render_html.py").read_text(encoding="utf-8")
-    assert '"focos": FOCOS_EQUIPO,' in fuente
+    assert '"focos": {} if recta_final else FOCOS_EQUIPO,' in fuente

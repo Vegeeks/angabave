@@ -1,0 +1,120 @@
+/* ═══ la temporada: la carrera, los anillos y lo de cada quien ═══ */
+.anillo-caja{position:relative; display:block}
+.anillo-caja svg{display:block; width:100%; height:auto}
+/* Dos destellos que prenden y apagan sobre las piedras de los anillos que cobran. */
+.anillo-caja i{position:absolute; width:14%; aspect-ratio:1; background:#fff; opacity:0; pointer-events:none;
+  clip-path:polygon(50% 0,57% 43%,100% 50%,57% 57%,50% 100%,43% 57%,0 50%,43% 43%); animation:anillo-destella 4.6s ease-in-out infinite}
+.anillo-caja i:nth-of-type(1){left:10%; top:11%}
+.anillo-caja i:nth-of-type(2){right:9%; top:37%; animation-delay:-2.1s}
+@keyframes anillo-destella{0%,62%,100%{opacity:0; transform:scale(.3) rotate(0)} 78%{opacity:.95; transform:scale(1) rotate(30deg)}}
+@media (prefers-reduced-motion:reduce){.anillo-caja i{animation:none}}
+
+/* Quién va cobrando: su anillo, su nombre y su dinero. */
+.van-cobrando .titulo{margin-top:0}
+.va-cobrando{display:grid; grid-template-columns:76px minmax(0,1fr) auto; gap:12px; align-items:center; padding:12px 0}
+.va-cobrando + .va-cobrando{border-top:1px solid var(--linea)}
+.va-cobrando .lista-nombres{font-size:var(--t4); font-weight:700; line-height:1.3; overflow-wrap:anywhere}
+.va-cobrando small{display:block; font-size:var(--t5); font-weight:400; line-height:1.35; color:var(--tenue)}
+.va-cobrando .cuanto{font-size:var(--t2); font-weight:600; line-height:1.15; color:var(--oro); text-align:right}
+.cuanto,.tmp-lugar b,.tmp-dinero b,.tmp-carta .cifra,.tmp-cobro b{font-family:var(--num)}
+.corte-premio{display:flex; align-items:center; gap:12px; margin:4px 0; font-size:var(--t5); font-weight:600; color:var(--txt)}
+.corte-premio::before,.corte-premio::after{content:""; flex:1; height:2px; background:var(--oro)}
+.nota-carrera{margin:8px 0 0; font-size:var(--t5); line-height:1.4; color:var(--tenue)}
+.nota-carrera .enlace-titulo{margin:-12px 0; padding-inline:0}
+.nota-carrera + .tmp-nivel,.nota-carrera + .tmp-honor{margin-top:12px}
+
+/* La carrera: un hilo por persona, del primer partido a hoy. */
+.carrera{position:relative; margin:12px 0 16px; cursor:pointer; -webkit-tap-highlight-color:transparent}
+.carrera svg{display:block; width:100%; height:auto; overflow:visible}
+.carrera-hilo{fill:none; stroke:var(--c); stroke-width:2; stroke-linecap:round; stroke-linejoin:round; opacity:.82; stroke-dasharray:1 1}
+.carrera-orilla{fill:none; stroke:var(--bg); stroke-width:8; stroke-linecap:round; stroke-dasharray:1 1}
+.carrera-punta{fill:var(--c)}
+.carrera-n{fill:var(--tenue); text-anchor:end; font-variant-numeric:tabular-nums}
+.carrera-q{fill:var(--txt); opacity:.86}
+.cobra .carrera-q,.cobra .carrera-n{fill:var(--oro); opacity:1; font-weight:700}
+.carrera-uno.yo .carrera-hilo{stroke:var(--pastilla); stroke-width:4; opacity:1}
+.carrera-uno.yo .carrera-q{opacity:1; font-weight:700}
+.carrera-tu{fill:var(--pastilla)} .carrera-tu-t{fill:var(--pastilla-txt); font-weight:800; text-anchor:middle}
+.carrera-raya{stroke:var(--linea2); stroke-width:1; opacity:.5}
+.carrera-sem{fill:var(--tenue); text-anchor:middle}
+.carrera-corte{stroke:var(--oro); stroke-width:2}
+.carrera-corte-t{fill:var(--oro); font-weight:600; text-anchor:end}
+.carrera-uno>*{transition:opacity .2s}
+.hay-elegida .carrera-uno:not(.elegida) .carrera-hilo{opacity:.16}
+.hay-elegida .carrera-uno:not(.elegida) text,.hay-elegida .carrera-uno:not(.elegida) .carrera-punta{opacity:.42}
+.carrera-uno.elegida .carrera-hilo{stroke-width:4; opacity:1; animation:carrera-corre .9s cubic-bezier(.35,.05,.25,1) backwards}
+@media (prefers-reduced-motion:reduce){.carrera-uno.elegida .carrera-hilo{animation:none}}
+.carrera-uno.elegida .carrera-q{opacity:1; font-weight:700}
+.carrera.espera .carrera-hilo,.carrera.espera .carrera-orilla{stroke-dashoffset:1}
+.carrera.espera .carrera-punta,.carrera.espera text,.carrera.espera .carrera-tu,.carrera.espera .carrera-corte{opacity:0}
+.carrera.corre .carrera-hilo,.carrera.corre .carrera-orilla{animation:carrera-corre 2.6s cubic-bezier(.35,.05,.25,1) backwards}
+@keyframes carrera-corre{from{stroke-dashoffset:1} to{stroke-dashoffset:0}}
+.carrera.corre .carrera-punta,.carrera.corre text,.carrera.corre .carrera-tu,.carrera.corre .carrera-corte{animation:aparece .4s ease backwards; animation-delay:calc(2.1s + var(--i,0) * 18ms)}
+/* Al tocar a alguien: quién es, cómo iba y la puerta a su temporada. */
+.carrera-globo{position:absolute; z-index:2; display:block; max-width:236px; padding:8px 12px; border-radius:var(--r2); text-align:left; line-height:1.3;
+  font-size:var(--t5); color:var(--tenue); background:var(--panel3); border:1px solid var(--linea2); animation:aparece .16s ease backwards}
+.carrera-globo b{display:block; font-weight:700; color:var(--txt)}
+.carrera-globo span{display:block; font-weight:600; color:var(--acento); white-space:nowrap}
+
+/* ─── la vista de cada quien ─── */
+.tmp-cab{display:grid; grid-template-columns:132px minmax(0,1fr); gap:16px; align-items:center; margin-bottom:8px}
+.tmp-lugar{font-size:var(--t4); color:var(--tenue); line-height:1.1}
+.tmp-lugar b{font-size:var(--t1); font-weight:600; color:var(--txt); line-height:1}
+.tmp-cab p{line-height:1.35}
+.tmp-dinero{margin-top:4px; font-size:var(--t5); color:var(--tenue)}
+.tmp-dinero b{display:block; font-size:var(--t2); font-weight:600; line-height:1.2; color:var(--oro)}
+.tmp-nota{margin-top:8px; font-size:var(--t5); line-height:1.4; color:var(--tenue)}
+.tmp-nota b{font-weight:600; color:var(--txt)}
+.tmp-tira{display:inline-block; margin-top:8px; padding:4px 12px; border-radius:var(--r3); font-size:var(--t5); font-weight:600; line-height:1.35;
+  color:var(--oro); background:color-mix(in srgb,var(--oro) 14%,var(--bg))}
+.tmp-grafica{display:block; width:100%; height:auto; border-radius:var(--r2)}
+.tmp-cartas{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px}
+.tmp-carta{display:flex; flex-direction:column; min-height:116px; padding:12px; border-radius:var(--r2); text-align:left;
+  background:var(--panel2); border:1px solid var(--linea)}
+.tmp-carta .que{font-size:var(--t5); color:var(--tenue)}
+.tmp-carta .cifra{margin:2px 0; font-size:var(--t2); font-weight:600; line-height:1.2}
+.tmp-carta .cual{display:flex; align-items:center; gap:8px; min-height:34px; margin:2px 0; font-weight:700; font-size:var(--t4); letter-spacing:-.02em; line-height:1.2}
+.tmp-carta .cual .sig{flex:0 0 auto; min-width:40px; padding-inline:6px}
+.tmp-carta .porque{margin-top:auto; font-size:var(--t5); line-height:1.35; color:var(--txt); opacity:.86}
+.tmp-carta.dorada{border-color:color-mix(in srgb,var(--oro) 45%,var(--panel2)); background:color-mix(in srgb,var(--oro) 9%,var(--panel2))}
+.tmp-carta.dorada .cifra{color:var(--oro)}
+button.tmp-carta:active{transform:scale(.985); transition:transform .07s linear}
+.tmp-cobro{display:flex; align-items:baseline; justify-content:space-between; gap:12px; padding:10px 0; border-top:1px solid var(--linea)}
+.tmp-cobro b{font-size:var(--t3); font-weight:600; color:var(--oro)}
+.tmp-cobro.total{border-top:2px solid var(--oro); font-weight:700}
+.tmp-cobro.total b{font-size:var(--t2)}
+.tmp-cobro.pendiente{color:var(--tenue)}
+.tmp-cobro.pendiente b{color:var(--tenue)}
+.tmp-mandar{margin-top:24px}
+
+/* Los ocho anillos y a quién le tocan. */
+.tmp-nivel{border-top:1px solid var(--linea)}
+.tmp-nivel>summary,.tmp-nivel>.tmp-renglon{display:grid; grid-template-columns:64px minmax(0,1fr) auto; gap:12px; align-items:center; padding:12px 0; list-style:none}
+.tmp-nivel>summary{cursor:pointer}
+.tmp-nivel>summary::-webkit-details-marker{display:none}
+.tmp-nivel strong{display:block; font-weight:700; line-height:1.25}
+.tmp-nivel small{display:block; font-size:var(--t5); line-height:1.35; color:var(--tenue)}
+.tmp-nivel .lado{font-size:var(--t5); line-height:1.4; color:var(--tenue); text-align:right; white-space:nowrap}
+.tmp-nivel .lado .cuanto{display:block; font-size:var(--t3); font-weight:600; line-height:1.2; color:var(--oro)}
+.tmp-nivel>summary .lado em{font-weight:600; color:var(--acento)}
+.tmp-nivel.vacio .anillo-caja{opacity:.4}
+.tmp-nivel .tuyo{display:inline-block; margin-top:4px; padding:0 8px; border-radius:var(--r3); font-size:var(--t6); font-weight:700; line-height:20px; color:var(--pastilla-txt); background:var(--pastilla)}
+.tmp-duenos{display:flex; flex-wrap:wrap; gap:8px; padding:0 0 16px}
+.tmp-duenos button{min-height:44px; padding:0 12px; border-radius:var(--r3); font-size:var(--t5); font-weight:500; background:var(--panel2); border:1px solid var(--linea)}
+.tmp-duenos button.yo{font-weight:700; color:var(--pastilla-txt); background:var(--pastilla)}
+.tmp-honor{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:12px; align-items:center; padding:12px 0; border-top:1px solid var(--linea)}
+.tmp-honor small{display:block; font-size:var(--t5); color:var(--tenue)}
+.tmp-honor strong{font-weight:600; line-height:1.3}
+.tmp-honor b{font-weight:700; text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums}
+@media (max-width:350px){
+  .tmp-cab{grid-template-columns:104px minmax(0,1fr); gap:12px} .tmp-carta{padding:10px} .tmp-carta .cual{gap:4px}
+  .va-cobrando{grid-template-columns:60px minmax(0,1fr) auto; gap:8px} .va-cobrando .cuanto{font-size:var(--t3)}
+}
+@media (min-width:700px){.tmp-cartas{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:899px){.solo-ancha{display:none}}
+@media (min-width:900px){
+  .con-carrera>div>.titulo:first-child{margin-top:0} .solo-ancha{margin-top:36px}
+  .con-carrera{display:grid; grid-template-columns:minmax(300px,5fr) 8fr; gap:0 40px; align-items:start}
+  .tmp-dos{display:grid; grid-template-columns:1fr 1fr; gap:0 40px; align-items:start}
+  .tmp-cab{grid-template-columns:168px minmax(0,1fr)}
+}

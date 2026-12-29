@@ -26,7 +26,7 @@ from urllib.parse import urlsplit
 import pandas as pd
 from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
 
-from . import campo, marca
+from . import anillos, campo, marca, ocaso, temporada
 from .carga import SITIO, TAMANO_MAXIMO
 from .enlace import URL_FUNCION
 from .equipos import ABREVIATURAS_ESPN
@@ -86,7 +86,7 @@ DESARROLLADOR = "Angel Barrera"
 #:   PARCHE sube con correcciones
 #:   MAYOR  llega a 1 cuando la temporada corra completa sin intervención
 ETAPA = "alfa"
-VERSION = "v0.43.1"
+VERSION = "v0.44.0"
 
 #: Dos colores por equipo, aclarados para leerse sobre fondo oscuro: el de casa
 #: y el de visita. El portal se tiñe con uno u otro según dónde juegue el
@@ -296,6 +296,23 @@ PINTURA_CAMPO: dict[str, str] = {
     "--primera": "#FFD60A", "--primera2": "#554A07", "--scrim": "#2F8BFF", "--scrim2": "#1B4590",
     "--zona": "#06221A", "--letra": "#F3F6F4", "--haz": "#CFFFE6", "--grada": "#0B1814",
 }
+#: La recta final: el mismo estadio al atardecer. El piso es un morado de anochecer y la luz,
+#: la de un sol bajo. Se mide igual que los demás.
+BASE_OCASO: dict[str, str] = {
+    "bg": "#120A15", "bg2": "#180E1B",
+    "panel": "#1D1220", "panel2": "#261829", "panel3": "#2F2033",
+    "linea": "#302135", "linea2": "#4A364D",
+}
+_TEXTOS_OCASO = {"txt": ("#FFF4E6", 7.0), "tenue": ("#CDB9BB", 6.0), "tenue2": ("#A8929A", 4.5)}
+LUZ_OCASO = ("#FF9A4C", 0.16)
+ACENTO_OCASO = "#FFC247"
+#: El pasto a contraluz: dorado cerca del sol y casi negro acá abajo. La zona de anotación, de
+#: vino a naranja quemado; con equipo, la zona es la suya y el pasto se queda dorado.
+PINTURA_OCASO: dict[str, str] = {
+    "--pasto": "#1E210F", "--pasto-luz": "#565019", "--cal": "#6B5D31", "--cal2": "#5D5029",
+    "--primera": "#FFC247", "--primera2": "#5F4712", "--scrim": "#9A86FF", "--scrim2": "#4B4183",
+    "--zona": "#5E1727", "--poza": "#BF4527", "--letra": "#FFF0DA", "--haz": "#FFD9A0", "--grada": "#1A0F1D",
+}
 #: Lo más claro que el campo deja detrás de un texto, por tema: cuanto más oscuro,
 #: menos hay que aclarar el acento del equipo para que siga siendo su color.
 LUZ_CAL_EQUIPO = 0.062
@@ -439,19 +456,35 @@ def se_lee(tema: dict[str, str], luz: str, alfa: float) -> bool:
     )
 
 
-def tema_equipo(acento: str) -> dict[str, str]:
+def tema_ocaso() -> dict[str, str]:
+    """El portal sin equipo en la recta final, ya verificado."""
+    tema = {"--" + nombre: color for nombre, color in BASE_OCASO.items()}
+    tema["--acento"] = ACENTO_OCASO
+    tema = _acabado(tema, *LUZ_OCASO, _TEXTOS_OCASO)
+    tema.update(PINTURA_OCASO)
+    tema.update(_textos_sobre_campo(tema))
+    return tema
+
+
+def tema_equipo(acento: str, ocaso: bool = False) -> dict[str, str]:
     """Paleta completa a partir del color del equipo, ya verificada.
+
+    En la recta final (`ocaso`) las superficies parten del morado del anochecer, la luz es la
+    del sol para todos y del equipo quedan el acento y la zona de anotación.
 
     Devuelve las variables CSS tal cual las aplica el navegador. Con los colores
     muy claros (la visita blanca o plateada de varios equipos) teñir a la fuerza
     de siempre aclara tanto el fondo que ni el blanco alcanza a leerse: ahí el
     tinte se baja de diez en diez por ciento hasta que todo cumple.
     """
+    textos = _TEXTOS_OCASO if ocaso else _TEXTOS
     for paso in range(10):
         escala = 1 - paso * 0.1
+        luz, alfa = LUZ_OCASO if ocaso else (acento, LUZ_EQUIPO * escala)
         tema = {
-            "--" + nombre: mezclar(base, acento, FUERZA_TEMA[nombre] * escala)
-            for nombre, base in BASE_TEMA.items()
+            # Al atardecer el equipo tiñe la mitad: el piso tiene que seguir siendo de anochecer.
+            "--" + nombre: mezclar(base, acento, FUERZA_TEMA[nombre] * escala * (0.5 if ocaso else 1))
+            for nombre, base in (BASE_OCASO if ocaso else BASE_TEMA).items()
         }
         # Al teñir, el panel queda más claro que la base neutra, así que el acento
         # se mide contra ESE panel y no contra el original.
@@ -460,20 +493,26 @@ def tema_equipo(acento: str) -> dict[str, str]:
         # El botón principal se viste del equipo, con su texto legible encima.
         tema["--pastilla"] = tema["--acento"]
         tema["--pastilla-txt"] = texto_encima(tema["--acento"])
-        tema = _acabado(tema, acento, LUZ_EQUIPO * escala, _TEXTOS)
-        if se_lee(tema, acento, LUZ_EQUIPO * escala):
+        tema = _acabado(tema, luz, alfa, textos)
+        if se_lee(tema, luz, alfa):
             break
-    tema.update(_pintura_de_equipo(acento, tema["--acento"]))
+    pintura = _pintura_de_equipo(acento, tema["--acento"])
+    if ocaso:
+        de_todos = ("--pasto", "--pasto-luz", "--cal", "--cal2", "--haz", "--grada")
+        pintura.update({variable: PINTURA_OCASO[variable] for variable in de_todos})
+        # El sol le pega a la zona de anotación, pero sus letras se tienen que leer.
+        pintura["--poza"] = mezclar(pintura["--zona"], LUZ_OCASO[0], 0.22)
+    tema.update(pintura)
     tema.update(_textos_sobre_campo(tema))
     return tema
 
 
-@lru_cache(maxsize=1)
-def temas_equipos() -> dict[str, dict[str, dict[str, str]]]:
+@lru_cache(maxsize=2)
+def temas_equipos(ocaso: bool = False) -> dict[str, dict[str, dict[str, str]]]:
     """Un tema por equipo y por dónde juega (casa o visita)."""
     paleta = paleta_equipos()
     return {
-        equipo: {donde: tema_equipo(colores[donde]) for donde in ("local", "visita")}
+        equipo: {donde: tema_equipo(colores[donde], ocaso) for donde in ("local", "visita")}
         for equipo, colores in paleta.items()
     }
 
@@ -709,15 +748,44 @@ def _accion_de_gracias(anio: int) -> date:
     return primero + timedelta(days=(3 - primero.weekday()) % 7 + 21)
 
 
-def _fiestas(semanas: list[SemanaRender], anio: int) -> list[dict]:
+#: Con qué semana en la mesa puede empezar la recta final, y desde qué día: pasada la Navidad.
+SEMANA_RECTA_FINAL = 16
+_DIA_RECTA_FINAL = (12, 26)
+
+
+def _amanece_la_recta_final(anio: int) -> datetime:
+    return datetime(anio, *_DIA_RECTA_FINAL, 6, 0, tzinfo=ZONA_CDMX)
+
+
+def es_recta_final(semanas: list[SemanaRender], anio: int, momento: datetime) -> bool:
+    """¿El portal ya va de atardecer? Desde el 26 de diciembre y hasta que arranque otra temporada.
+
+    Pide además la semana 16: así una temporada recién empezada nunca se ve como despedida.
+    """
+    jugadas = [semana.numero for semana in semanas if semana.picks]
+    return bool(jugadas) and max(jugadas) >= SEMANA_RECTA_FINAL and momento >= _amanece_la_recta_final(anio)
+
+
+def _fiestas(semanas: list[SemanaRender], anio: int, recta_final: bool = False) -> list[dict]:
     """Las temporadas con diseño propio, en orden de preferencia: si dos caen el mismo día, manda la primera.
 
     Acción de Gracias es su semana (la que trae partidos el cuarto jueves de noviembre), del lunes
     hasta las 06:00 del día siguiente al último partido. Navidad va del 15 de noviembre a las 06:00
-    del 2 de enero, con las semanas que arrancan en ese tramo, menos la de Acción de Gracias. Las
+    del 26 de diciembre, con las semanas que arrancan en ese tramo, menos la de Acción de Gracias. Las
     semanas sirven para la boleta y el confeti; las fechas, para lo demás. El navegador compara con
     su reloj, así que entran y se van solas.
+
+    La recta final es aparte: la decide Python al generar la página (`es_recta_final`), porque cambia
+    hasta los colores. Mientras dura es la única, y su boleta es la de las semanas que faltaban.
     """
+    if recta_final:
+        amanece = _amanece_la_recta_final(anio)
+        return [{
+            "clave": "recta-final",
+            "semanas": list(range(SEMANA_RECTA_FINAL + 1, SEMANAS_TEMPORADA + 1)),
+            "desde": int(amanece.timestamp()),
+            "hasta": int(amanece.replace(year=anio + 1).timestamp()),
+        }]
     fiestas = []
     dia = _accion_de_gracias(anio)
     de_gracias = None
@@ -733,7 +801,7 @@ def _fiestas(semanas: list[SemanaRender], anio: int) -> list[dict]:
                 "hasta": int(datetime.combine(max(dias) + timedelta(days=1), time(6, 0), ZONA_CDMX).timestamp()),
             })
             break
-    desde, hasta = date(anio, 11, 15), date(anio + 1, 1, 2)
+    desde, hasta = date(anio, 11, 15), date(anio, *_DIA_RECTA_FINAL)
     navidenas = []
     for semana in semanas:
         dias = [_dia_de(p) for p in semana.partidos if p.inicio is not None]
@@ -1239,6 +1307,10 @@ def _sin_lo_pasajero(partido: dict) -> dict:
     return fijo
 
 
+#: El código que dibuja la página: si cambia uno, hay algo nuevo que publicar aunque los datos sigan igual.
+_DIBUJAN = ("render_html.py", "render_png.py", "marca.py", "anillos.py", "ocaso.py", "temporada.py")
+
+
 def _firma(datos: dict) -> str:
     """Identifica lo que se publica: si no cambia, no hay nada nuevo que contar.
 
@@ -1258,7 +1330,7 @@ def _firma(datos: dict) -> str:
     ]
     resumen = hashlib.sha256(json.dumps(fijos, ensure_ascii=False, sort_keys=True).encode("utf-8"))
     aqui = Path(__file__).resolve().parent
-    for ruta in (*sorted(DIR_PLANTILLAS.glob("*.j2")), *(aqui / n for n in ("render_html.py", "render_png.py", "marca.py"))):
+    for ruta in (*sorted(DIR_PLANTILLAS.glob("*.j2")), *(aqui / n for n in _DIBUJAN)):
         resumen.update(ruta.read_bytes())
     return resumen.hexdigest()[:16]
 
@@ -1444,8 +1516,10 @@ def generar_html(
         len(jugadas) >= SEMANAS_TEMPORADA
         and all(semana.estado == "cerrada" for semana in jugadas)
     )
+    recta_final = es_recta_final(semanas, anio, momento)
     # Cómo quedaría la bolsa final si la temporada terminara hoy. Al cerrar las
     # 18 semanas, ese mismo cálculo es el reparto oficial.
+    del_final = reparto_final(tabla_acumulada)
     reparto_hoy = [
         {
             "pos": fila["posicion"],
@@ -1455,7 +1529,7 @@ def generar_html(
             "porcentaje": _porciento(fila["porcentaje"]),
             "premio": _pesos(fila["premio"]),
         }
-        for fila in reparto_final(tabla_acumulada)
+        for fila in del_final
     ]
     reparto = reparto_hoy if temporada_cerrada else []
 
@@ -1487,6 +1561,13 @@ def generar_html(
     }
 
     bloques = [_datos_semana(semana, indice_global) for semana in semanas]
+    de_la_temporada = temporada.resumen(
+        general=general,
+        bloques=bloques,
+        cobrado=cobrado,
+        finales={indice_global[f["participante"]]: int((f["premio"] * 100).to_integral_value()) for f in del_final},
+        pesos=lambda centavos: _pesos(Decimal(centavos) / 100),
+    )
     plan_recordatorio = _plan_recordatorio(bloques, activa.numero if activa else None, momento)
 
     datos = {
@@ -1498,25 +1579,27 @@ def generar_html(
         "rezago": MINUTOS_REZAGO,
         "logo": marca.para_canvas(),
         # El fondo del tema sin equipo, para la barra del navegador.
-        "fondo": BASE_CAMPO["bg"].lower(),
+        "fondo": (BASE_OCASO if recta_final else BASE_CAMPO)["bg"].lower(),
         "participantes": participantes,
         "colores": paleta_equipos(),
         "siglas": _siglas(),
-        "temas": temas_equipos(),
+        "temas": temas_equipos(recta_final),
         "general": general,
         "semanas": bloques,
         "activa": activa.numero if activa else None,
         "premios": premios,
+        # Lo que hizo cada quien, los reconocimientos y qué anillo le toca (temporada.py).
+        "temporada": de_la_temporada,
         "podio_listo": podio_listo,
         "cerrados_temporada": cerrados_temporada,
         "umbral_podio": UMBRAL_PODIO,
         "correo": CORREO_ORGANIZADOR,
         # El archivo del cierre para el calendario, si esta semana lo hay.
         "recordatorio": plan_recordatorio,
-        # Acción de Gracias y navidad: cuándo se viste el portal y qué semanas llevan su boleta.
-        "fiestas": _fiestas(semanas, anio),
+        # Acción de Gracias, navidad y la recta final: cuándo se viste el portal y qué semanas llevan su boleta.
+        "fiestas": _fiestas(semanas, anio, recta_final),
         # Los focos de navidad de cada equipo, para la serie de quien eligió el suyo.
-        "focos": FOCOS_EQUIPO,
+        "focos": {} if recta_final else FOCOS_EQUIPO,
         # Capa en vivo: el navegador consulta ESPN directo. Solo refresca el
         # marcador de partidos que aquí siguen abiertos; jamás cierra uno ni
         # toca el conteo oficial, que se calcula en CI y ya está probado.
@@ -1556,7 +1639,11 @@ def generar_html(
     contexto = {
         "marca_svg": marca.svg(),
         "marca_palabra": marca.palabra(),
-        "tema_campo": tema_campo(),
+        "tema_campo": tema_ocaso() if recta_final else tema_campo(),
+        "recta_final": recta_final,
+        "cielo": ocaso.cielo() if recta_final else "",
+        # Los anillos solo viajan cuando ya hay temporada que contar. Mientras falten partidos dicen «HASTA AHORA».
+        "anillos": anillos.anillos(anio, temporada_cerrada) if de_la_temporada else {},
         "tipografia": _tipografia(),
         "campo_html": campo.html(),
         "campo_css": campo.css(),

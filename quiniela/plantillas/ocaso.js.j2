@@ -1,0 +1,285 @@
+  /* ═══ la recta final ═══
+     El portal al atardecer: el sol baja con cada partido que se juega, y en Hoy un tablero de focos
+     va contando cómo le ha ido a quien mira. El cielo viene dibujado de Python (ocaso.py). */
+  const SOL = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">' +
+    '<path d="M24 7v5M10.6 12.6l3.5 3.5M37.4 12.6l-3.5 3.5M5 26h5M38 26h5" fill="none" stroke="#FFC94D" stroke-width="2.6" stroke-linecap="round"/>' +
+    '<path d="M12.5 30a11.5 11.5 0 0 1 23 0z" fill="#FFB347"/><path d="M16.5 30a7.5 7.5 0 0 1 15 0z" fill="#FFE59A"/>' +
+    '<path d="M6 33h36M11 38h26M17 43h14" fill="none" stroke="#FF8A4C" stroke-width="2.6" stroke-linecap="round"/></svg>';
+  const FIGURAS = { "recta-final": SOL };
+  const PALETAS = { "recta-final": ["#FFC94D", "#FF8A4C", "#E8688A", "#9A86FF", "#FFF1DC"] };
+
+  /* Las semanas que no han empezado, de aquí a la última. */
+  function semanasPorEmpezar() {
+    const empezadas = new Set(D.semanas.filter((s) => todosLosJuegos(s).some((p) => p.cerrado || p.porConfirmar || p.vivo)).map((s) => s.n));
+    const faltan = [];
+    for (let n = 1; n <= D.premios.semanas_temporada; n++) if (!empezadas.has(n)) faltan.push(n);
+    return faltan;
+  }
+  /* La altura del sol: 1 con tres semanas por delante, 0 con el último partido. */
+  const alturaDelSol = (faltan) => Math.max(0, Math.min(1, faltan / 48));
+  function ponerElSol() {
+    document.documentElement.style.setProperty("--sol", alturaDelSol(partidosQueFaltan()).toFixed(3));
+  }
+  function textoDeRectaFinal(faltan, ahora) {
+    const d = new Date(ahora), mes = d.getMonth(), dia = d.getDate();
+    if ((mes === 11 && dia === 31) || (mes === 0 && dia === 1)) return "Feliz Año Nuevo";
+    return faltan ? "Recta final" : "Se acabó la temporada";
+  }
+
+  /* ─── el tablero de focos ───
+     Letras de 5 × 7 focos, como los marcadores de antes. Cada letra son siete renglones y cada
+     renglón un dígito en base 32: sus cinco bits son los cinco focos. */
+  const FOCOS_LETRA = "AehhvhhhBuhhuhhuCehgggheDuhhhhhuEvgguggvFvggugggGehgnhhfHhhhvhhhIe44444eJ72222icKhikokihLggggggvMhrllhhhNhhpljhh" +
+    "OehhhhhePuhhugggQehhhlidRuhhukihSfgge11uTv444444UhhhhhheVhhhhha4WhhhlllaXhha4ahhYhhha444Zv1248gv" +
+    "0ehhhhhe14c4444e2eh1248v3v2421he426aiv225vgu11he668guhhe7v1248888ehhehhe9ehhf12c" +
+    "$4fke5u4%op248j3.00000cc,0000c48-000v000:0cc0cc0/01248g0+044v440ºciic000!4444404¡4044444?eh12404¿4048ghe'c480000·000cc00";
+  let letrasDeFocos = null;
+  function letraDeFocos(letra) {
+    if (!letrasDeFocos) {
+      letrasDeFocos = new Map();
+      for (let i = 0; i < FOCOS_LETRA.length; i += 8) letrasDeFocos.set(FOCOS_LETRA[i], Array.from(FOCOS_LETRA.slice(i + 1, i + 8), (c) => parseInt(c, 32)));
+    }
+    return letrasDeFocos.get(letra);
+  }
+  // Los acentos van en dos renglones arriba de la letra.
+  const TILDES_FOCOS = { "\u0301": [2, 4], "\u0303": [13, 18], "\u0308": [10, 0] };
+  /* Un renglón de texto como columnas de focos: cada número lleva 9 bits, los acentos en los dos de arriba. */
+  function renglonDeFocos(texto) {
+    const columnas = [];
+    Array.from(texto.toUpperCase()).forEach((letra) => {
+      if (letra === " ") { columnas.push(0, 0, 0); return; }
+      const partes = letra === "º" ? [letra] : Array.from(letra.normalize("NFD"));
+      const filas = letraDeFocos(partes[0]);
+      if (!filas) return;
+      const nueve = (TILDES_FOCOS[partes[1]] || [0, 0]).concat(filas);
+      const suyas = [];
+      for (let c = 0; c < 5; c++) suyas.push(nueve.reduce((n, fila, r) => n | ((fila >> (4 - c)) & 1) << r, 0));
+      // Sin columnas vacías a los lados: la I y el punto ocupan lo suyo.
+      while (suyas.length && !suyas[0]) suyas.shift();
+      while (suyas.length && !suyas[suyas.length - 1]) suyas.pop();
+      columnas.push(...suyas, 0);
+    });
+    while (columnas.length && !columnas[columnas.length - 1]) columnas.pop();
+    return columnas;
+  }
+  const ALTO_TABLERO = 22;   // uno de orilla, 2 + 7, uno en medio, 2 + 7 y dos de orilla
+  /* El mensaje, centrado, como un arreglo de focos prendidos (columna por renglón). Si no cabe, regresa null. */
+  function mensajeEnFocos(renglones, ancho) {
+    const focos = new Uint8Array(ancho * ALTO_TABLERO);
+    for (let k = 0; k < renglones.length; k++) {
+      const columnas = renglonDeFocos(renglones[k]);
+      if (columnas.length > ancho - 2) return null;
+      const x0 = Math.floor((ancho - columnas.length) / 2), y0 = renglones.length === 1 ? 6 : 1 + k * 10;
+      columnas.forEach((bits, c) => { for (let r = 0; r < 9; r++) if (bits >> r & 1) focos[(y0 + r) * ancho + x0 + c] = 1; });
+    }
+    return focos;
+  }
+
+  /* Lo que cuenta el tablero: primero lo que falta, luego lo de quien mira. */
+  function mensajesDelTablero(idx) {
+    const faltan = partidosQueFaltan(), porEmpezar = semanasPorEmpezar();
+    // Un nombre largo de equipo no cabe con su marca: va con sus siglas.
+    const corto = (eq) => (eq.length > 8 ? D.siglas[eq] || eq : eq);
+    const m = [];
+    if (faltan) {
+      m.push([faltan === 1 ? "QUEDA 1" : "QUEDAN " + faltan, faltan === 1 ? "PARTIDO" : "PARTIDOS"]);
+      if (porEmpezar.length === 2) m.push(["FALTAN LA " + porEmpezar[0], "Y LA " + porEmpezar[1]]);
+      else if (porEmpezar.length === 1) {
+        // Con la 17 a medias no se vale decir que solo falta la 18.
+        const va = porEmpezar[0] - 1, aMedias = D.semanas.some((s) => s.n === va && todosLosJuegos(s).some((p) => !p.cerrado && !p.porConfirmar));
+        m.push(aMedias ? ["VA LA " + va, "Y FALTA LA " + porEmpezar[0]] : ["SOLO FALTA", "LA " + porEmpezar[0]]);
+      }
+      else if (!porEmpezar.length) m.push(["ÚLTIMA", "SEMANA"]);
+    }
+    const g = idx !== null ? TEMPORADA.gente[idx] : null;
+    if (g) {
+      // «Quedaste» es del conteo oficial: con el último silbatazo faltan todavía unos minutos.
+      m.push([(definitiva() ? "QUEDASTE " : "VAS ") + ordinal(g.pos), "CON " + g.total]);
+      if (g.lider) m.push(["FUISTE LÍDER", g.lider === 1 ? "1 SEMANA" : g.lider + " SEMANAS"]);
+      if (g.mejor) m.push(["TU SEMANA " + g.mejor[0], g.mejor[1] + " DE " + g.mejor[2]]);
+      if (g.racha[0] > 2) m.push(["TU RACHA", g.racha[0] + " SEGUIDOS"]);
+      if (g.equipo) m.push(["TU EQUIPO", corto(g.equipo[0]) + " " + g.equipo[1] + "-" + g.equipo[2]]);
+      if (g.coco) m.push(["TU COCO", corto(g.coco[0]) + " " + g.coco[1] + "-" + g.coco[2]]);
+      const cobrado = definitiva() ? g.suma : dineroCobrado(idx);
+      if (cobrado) m.push([definitiva() ? "GANASTE" : "YA GANASTE", cobrado]);
+    } else {
+      m.push(["ELIGE ARRIBA", "TU NOMBRE"]);
+    }
+    return m;
+  }
+
+  // En qué mensaje va: al repintar Hoy sigue donde estaba, sin volver a empezar.
+  let tableroVivo = null, turnoDelTablero = 0, tableroVisto = false;
+  /* El tablero, con su canvas. Se prende al verse y descansa al salir de la pantalla. */
+  function tableroDeFocos(idx) {
+    const mensajes = mensajesDelTablero(idx);
+    const boton = crear("button", "tablero");
+    boton.type = "button";
+    boton.setAttribute("aria-label", (idx === null ? "Ver la temporada. " : "Ver tu temporada. ") + mensajes.map((r) => r.join(" ").toLowerCase()).join(". "));
+    const riel = crear("span", "tablero-riel");
+    riel.append(crear("b", null, idx === null ? "La temporada" : "Tu temporada"), crear("span", null, "Ver completa ›"));
+    const lienzo = document.createElement("canvas");
+    lienzo.setAttribute("aria-hidden", "true");
+    boton.append(riel, lienzo);
+    boton.addEventListener("click", () => abrirTemporada(jugador));
+    if (tableroVivo) tableroVivo.apagar();
+    tableroVivo = prenderTablero(lienzo, mensajes);
+    return boton;
+  }
+  function prenderTablero(lienzo, mensajes) {
+    let ancho = 0, paso = 4, escala = 1, fondo = null, prendido = null, caben = [], cual = turnoDelTablero, reloj = 0, cuadro = 0, visto = false;
+    const ctx = lienzo.getContext("2d");
+    const foco = (radio, colores) => {
+      const lado = Math.ceil(radio * 2 * escala), c = document.createElement("canvas");
+      c.width = c.height = lado;
+      const x = c.getContext("2d"), g = x.createRadialGradient(lado / 2, lado / 2, 0, lado / 2, lado / 2, lado / 2);
+      colores.forEach(([donde, color]) => g.addColorStop(donde, color));
+      x.fillStyle = g;
+      x.fillRect(0, 0, lado, lado);
+      return c;
+    };
+    function medir() {
+      const disponible = lienzo.parentNode ? lienzo.parentNode.clientWidth - 24 : 0;
+      if (disponible < 120) return false;
+      escala = Math.min(3, window.devicePixelRatio || 1);
+      // Focos de unos 4 px en el teléfono y de 6 en una pantalla grande.
+      const columnas = Math.max(80, Math.min(200, Math.floor(disponible / (disponible > 520 ? 6 : 4.1))));
+      if (columnas === ancho && fondo && Math.abs(disponible / columnas - paso) < .01) return true;
+      ancho = columnas;
+      paso = disponible / columnas;
+      lienzo.width = Math.round(disponible * escala);
+      lienzo.height = Math.round(ALTO_TABLERO * paso * escala);
+      lienzo.style.width = disponible + "px";
+      lienzo.style.height = ALTO_TABLERO * paso + "px";
+      fondo = document.createElement("canvas");
+      fondo.width = lienzo.width;
+      fondo.height = lienzo.height;
+      const f = fondo.getContext("2d");
+      f.fillStyle = "#4A2B22";
+      for (let c = 0; c < ancho; c++) for (let r = 0; r < ALTO_TABLERO; r++) {
+        f.beginPath();
+        f.arc((c + .5) * paso * escala, (r + .5) * paso * escala, paso * .3 * escala, 0, 7);
+        f.fill();
+      }
+      prendido = foco(paso * 1.15, [[0, "#FFF8E0"], [.2, "#FFE08A"], [.36, "#FFB53A"], [.44, "rgba(255,150,40,.42)"], [1, "rgba(255,130,40,0)"]]);
+      caben = mensajes.map((m) => mensajeEnFocos(m, ancho)).filter(Boolean);
+      return caben.length > 0;
+    }
+    function dibujar(esta) {
+      ctx.clearRect(0, 0, lienzo.width, lienzo.height);
+      ctx.drawImage(fondo, 0, 0);
+      const lado = prendido.width;
+      for (let c = 0; c < ancho; c++) for (let r = 0; r < ALTO_TABLERO; r++) {
+        if (esta(c, r)) ctx.drawImage(prendido, (c + .5) * paso * escala - lado / 2, (r + .5) * paso * escala - lado / 2);
+      }
+    }
+    const quieto = (focos) => dibujar((c, r) => focos[r * ancho + c]);
+    /* Tres maneras de cambiar de mensaje, en turno: una columna de luz que barre, subir y revolverse. */
+    function cambiar(de, a, modo) {
+      const inicio = performance.now(), dura = modo === 1 ? 460 : 620;
+      const cuadrito = (ahora) => {
+        const k = Math.min(1, (ahora - inicio) / dura);
+        if (modo === 0) {
+          const frente = Math.floor(k * (ancho + 3));
+          dibujar((c, r) => c < frente - 2 ? a[r * ancho + c] : c <= frente && k < 1 ? 1 : de[r * ancho + c]);
+        } else if (modo === 1) {
+          const sube = Math.round(k * ALTO_TABLERO);
+          dibujar((c, r) => r + sube < ALTO_TABLERO ? de[(r + sube) * ancho + c] : a[(r + sube - ALTO_TABLERO) * ancho + c]);
+        } else {
+          dibujar((c, r) => (((c * 73 + r * 151) % 97) / 97 < k ? a : de)[r * ancho + c]);
+        }
+        cuadro = k < 1 ? requestAnimationFrame(cuadrito) : 0;
+      };
+      cuadro = requestAnimationFrame(cuadrito);
+    }
+    function sigue() {
+      if (!lienzo.isConnected) { apagar(); return; }
+      const antes = caben[cual];
+      cual = turnoDelTablero = (cual + 1) % caben.length;
+      cambiar(antes, caben[cual], cual % 3);
+    }
+    function apagar() {
+      clearInterval(reloj);
+      cancelAnimationFrame(cuadro);
+      reloj = cuadro = 0;
+    }
+    function prender() {
+      if (reloj || !visto || document.hidden || !medir()) return;
+      cual = Math.min(cual, caben.length - 1);
+      if (suave) { quieto(caben[cual]); return; }
+      if (tableroVisto) quieto(caben[cual]);
+      else cambiar(new Uint8Array(ancho * ALTO_TABLERO), caben[cual], 0);
+      tableroVisto = true;
+      if (caben.length > 1) reloj = setInterval(sigue, 3400);
+    }
+    const alVer = () => { if (document.hidden) apagar(); else prender(); };
+    document.addEventListener("visibilitychange", alVer);
+    let espia = null;
+    if ("IntersectionObserver" in window) {
+      espia = new IntersectionObserver((v) => { visto = v[v.length - 1].isIntersecting; if (visto) prender(); else apagar(); });
+      espia.observe(lienzo);
+    } else {
+      visto = true;
+      setTimeout(prender, 0);
+    }
+    // Al girar el teléfono se vuelve a medir.
+    let espera = 0;
+    const alMedir = () => { clearTimeout(espera); espera = setTimeout(() => { if (visto) { apagar(); prender(); } }, 200); };
+    window.addEventListener("resize", alMedir);
+    return {
+      apagar() {
+        apagar();
+        if (espia) espia.disconnect();
+        document.removeEventListener("visibilitychange", alVer);
+        window.removeEventListener("resize", alMedir);
+      },
+    };
+  }
+  /* Los rayos del sol alrededor del sello de la boleta. */
+  function rayosEnLienzo(ctx, x, y, radio) {
+    ctx.save();
+    ctx.strokeStyle = "#FF8A4C";
+    ctx.lineWidth = 5;
+    ctx.lineCap = "round";
+    for (let k = 0; k < 9; k++) {
+      const a = 0.95 + k * 0.44, largo = k % 2 ? 12 : 22;
+      ctx.beginPath();
+      ctx.moveTo(x + Math.cos(a) * (radio + 9), y + Math.sin(a) * (radio + 9));
+      ctx.lineTo(x + Math.cos(a) * (radio + 9 + largo), y + Math.sin(a) * (radio + 9 + largo));
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+  /* El mismo atardecer para las imágenes que se mandan, con el sol a la altura de hoy. Las siluetas
+     se copian de la página, para que no se desalineen. */
+  function cieloEnLienzo(ctx, ancho) {
+    const silueta = document.querySelector(".cielo .tribunas path");
+    ctx.save();
+    ctx.scale(ancho / 390, ancho / 390);
+    const cielo = ctx.createLinearGradient(0, 0, 0, 150);
+    [[0, "#20143F"], [.15, "#4A1D52"], [.31, "#8E2F58"], [.48, "#D4533F"], [.64, "#F78A45"], [.77, "#FFC476"], [.81, "#2C1718"], [1, "#1A0E18"]].forEach(([k, c]) => cielo.addColorStop(k, c));
+    ctx.fillStyle = cielo;
+    ctx.fillRect(0, 0, 390, 400);
+    solEnLienzo(ctx, 244, 98 - 58 * alturaDelSol(partidosQueFaltan()), 37);
+    if (silueta && window.Path2D) {
+      ctx.translate(0, 50);
+      ctx.scale(.39, .74);
+      ctx.fillStyle = "#1C0F22";
+      ctx.fill(new Path2D(silueta.getAttribute("d")));
+    }
+    ctx.restore();
+  }
+  function solEnLienzo(ctx, x, y, radio) {
+    const luz = ctx.createRadialGradient(x, y, 0, x, y, radio * 4);
+    luz.addColorStop(0, "rgba(255,196,112,.75)");
+    luz.addColorStop(.42, "rgba(255,140,80,.3)");
+    luz.addColorStop(1, "rgba(255,120,90,0)");
+    ctx.fillStyle = luz;
+    ctx.fillRect(x - radio * 4, y - radio * 4, radio * 8, radio * 8);
+    const sol = ctx.createRadialGradient(x, y - radio * .16, 0, x, y, radio);
+    [[0, "#FFFBE8"], [.24, "#FFFBE8"], [.48, "#FFE79A"], [.76, "#FFBF4E"], [1, "#FF9440"]].forEach(([k, c]) => sol.addColorStop(k, c));
+    ctx.fillStyle = sol;
+    ctx.beginPath();
+    ctx.arc(x, y, radio, 0, Math.PI * 2);
+    ctx.fill();
+  }

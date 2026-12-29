@@ -9,6 +9,18 @@ Esquema: `alfa vMAYOR.MENOR.PARCHE`
 La versión se muestra junto a la marca en el portal y vive en
 `quiniela/render_html.py` (`VERSION`).
 
+## v0.44.0
+
+* **Se acabó la Navidad y empezó la recta final.** El portal se viste de atardecer: un cielo naranja y morado detrás del estadio, el sol metiéndose entre las tribunas, las torres prendiéndose y polvo a contraluz. El sol baja con cada partido que se juega: con el último de la temporada se mete. Al abrir se ve caer la tarde. Los 32 equipos tienen su versión al atardecer y tu marcador de arriba es ahora de lámina, como los de antes.
+* **Un tablero de focos en Hoy.** Cuenta lo que falta y luego lo tuyo: tu lugar, las semanas que fuiste líder, tu mejor semana, tu racha, tu equipo, tu coco y lo que ya ganaste. Al tocarlo se abre tu temporada.
+* **Tu temporada.** Una vista nueva para cada uno de los 34: tu lugar semana por semana, lo que llevas ganado, tu mejor semana, tu racha más larga, el equipo que más te ha dado y el que más te ha quitado, cuántas veces fuiste contra la mayoría, tu gemelo y tu opuesto. Se comparte como imagen y se puede ver la de cualquiera.
+* **Un anillo para cada quien.** Oro con diamantes, plata con zafiros y bronce con topacios para los lugares que cobran. De ahí para abajo: de fantasía, de maquinita, de dulce, de refresco y, para el último lugar, el alambrito del pan de caja.
+* **La carrera, en la General.** Cada quien es un hilo que sale del sol y se va abriendo según sus aciertos. Se dibuja sola al llegar y al tocar un nombre se ve quién es y en qué lugar iba.
+* **Reconocimientos sin dinero:** semanas perfectas, la racha más larga, más tiempo en la punta, el regreso, el más valiente, quien más ha cobrado por semana y los gemelos.
+* **Nadie es campeón todavía.** Mientras falten partidos dice "Campeones hasta ahora", con cuántos faltan al lado, los montos dicen "si terminara hoy" y los anillos llevan grabado "HASTA AHORA". Lo definitivo entra solo al cerrar la semana 18.
+* Tu tira de aciertos es una película, y la boleta de la 17 y la 18 lleva el sello de la recta final.
+* Arreglos: en Semana, el campo termina justo en la línea amarilla; en teléfonos de 320 px la tabla general ya no se sale de la pantalla.
+
 ## v0.43.1
 
 * Los regalos de la general ya no llevan iniciales: confundían. Si ya dijiste quién eres, tu regalo va hasta arriba de su pila, con el borde resaltado y una etiqueta con el color de tu equipo que dice "Tú". En computadora, al pasar el cursor sobre un regalo sale de quién es y sus aciertos.

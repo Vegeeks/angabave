@@ -1,0 +1,650 @@
+  /* ═══ la temporada: la carrera, los anillos y lo de cada quien ═══
+     Los números vienen hechos de Python (temporada.py); aquí solo se acomodan y se dibujan.
+     Mientras falten partidos nada se da por ganado: todo dice «hasta ahora» o «si terminara hoy». */
+  const TEMPORADA = D.temporada;
+  const ANILLOS = (() => {
+    const nodo = document.getElementById("datos-anillos");
+    try { return nodo ? JSON.parse(nodo.textContent) : {}; } catch (e) { return {}; }
+  })();
+  const escapado = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const enLista = (l) => (l.length > 1 ? l.slice(0, -1).join(", ") + " y " + l[l.length - 1] : l[0] || "");
+  const definitiva = () => D.premios.temporada_cerrada === true;
+
+  /* Cuántos partidos le quedan a la temporada. Cuenta también los que ESPN ya da por terminados. */
+  function partidosQueFaltan() {
+    const jugados = D.semanas.reduce((n, s) => n + todosLosJuegos(s).filter((p) => p.cerrado || p.porConfirmar).length, 0);
+    return Math.max(0, (TEMPORADA ? TEMPORADA.partidos : 272) - jugados);
+  }
+  const loQueFalta = () => {
+    const n = partidosQueFaltan();
+    return n === 0 ? "falta el conteo final" : n === 1 ? "falta 1 partido" : "faltan " + n + " partidos";
+  };
+  const enGrande = (frase) => frase.charAt(0).toUpperCase() + frase.slice(1);
+
+  /* Cada copia de un anillo lleva sus propios identificadores: dos degradados con el mismo nombre se pisan. */
+  let copiasDeAnillo = 0;
+  function anillo(nivel) {
+    const caja = crear("span", "anillo-caja");
+    caja.setAttribute("aria-hidden", "true");
+    copiasDeAnillo++;
+    caja.innerHTML = (ANILLOS[nivel] || "").replace(/@/g, "-" + copiasDeAnillo);
+    if (nivel === "oro" || nivel === "plata" || nivel === "bronce") caja.append(crear("i"), crear("i"));
+    return caja;
+  }
+
+  /* ─── la carrera ───
+     El acomodo, sin dibujar. Los hilos salen del sol, porque todos empezaron en cero, y se abren como
+     rayos: la altura es cuántos aciertos iba arriba o abajo del promedio de todos. A la derecha, un
+     renglón por persona: nunca se enciman, y el hueco separa a quienes cobran del resto. */
+  function acomodoDeCarrera(gente, semanas, ancho, anchoNombre) {
+    const PASO = 17, HUECO = 32, ARRIBA = 38, ABAJO = 12, IZQUIERDA = 10;
+    const cobran = gente.filter((g) => g.cobra).length;
+    const renglones = gente.map((g, i) => ARRIBA + i * PASO + (cobran && i >= cobran ? HUECO : 0));
+    const alto = renglones[renglones.length - 1] + ABAJO;
+    // De derecha a izquierda: el nombre, su lugar, la punta del hilo y la última semana.
+    const nombres = ancho - anchoNombre, lugares = nombres - 6, punta = lugares - 32, fin = punta - 26;
+    // En una pantalla angosta no caben todas las semanas: se salta parejo, contando desde la última.
+    const cada = Math.max(1, Math.ceil(semanas.length * 36 / (fin - IZQUIERDA)));
+    const cortes = [];
+    for (let k = semanas.length; k >= Math.max(2, cada); k -= cada) cortes.unshift(k);
+    const lejos = cortes.map((k) => {
+      const sumas = gente.map((g) => semanas.slice(0, k).reduce((n, semana) => n + (Number(g.sem[semana]) || 0), 0));
+      const media = sumas.reduce((n, x) => n + x, 0) / sumas.length;
+      return sumas.map((x) => media - x);
+    });
+    const arriba = Math.min(0, ...lejos.map((l) => Math.min(...l))), abajo = Math.max(0, ...lejos.map((l) => Math.max(...l)));
+    const porAcierto = (alto - ABAJO - ARRIBA) / Math.max(1, abajo - arriba);
+    // Quienes van empatados correrían por el mismo hilo: se separan un pelito.
+    const hilos = gente.map((g, i) => cortes.map((k, c) => ({
+      x: IZQUIERDA + (fin - IZQUIERDA) * k / semanas.length,
+      y: ARRIBA + (lejos[c][i] - arriba) * porAcierto + ((i % 5) - 2) * 1.1,
+    })));
+    return { ancho, alto, sol: { x: IZQUIERDA, y: ARRIBA - arriba * porAcierto }, cortes, hilos, renglones, punta, lugares, nombres,
+      corte: cobran ? renglones[cobran - 1] + PASO / 2 + 4 : null };
+  }
+
+  const TARDE = {% if recta_final %}["#FFE08A", "#FFC24D", "#FF9A4C", "#F2705A", "#DB5A86", "#B062C4", "#8A72E0"]{% else %}["#FFE08A", "#FFD60A", "#9BE15D", "#34D680", "#1FB6A6", "#3B9FE0", "#7F92F5"]{% endif %};
+  /* El color que toca entre el primero (0) y el último (1). */
+  function colorDeTarde(k) {
+    const x = Math.max(0, Math.min(1, k)) * (TARDE.length - 1), i = Math.min(TARDE.length - 2, Math.floor(x)), t = x - i;
+    const canal = (c, n) => parseInt(c.slice(1 + n * 2, 3 + n * 2), 16);
+    return "#" + [0, 1, 2].map((n) => Math.round(canal(TARDE[i], n) * (1 - t) + canal(TARDE[i + 1], n) * t).toString(16).padStart(2, "0")).join("");
+  }
+
+  /* Una curva que pasa por todos los puntos sin quebrarse. */
+  function curvaPorPuntos(puntos) {
+    const n1 = (x) => Math.round(x * 10) / 10, T = 0.2;
+    let d = "M" + n1(puntos[0].x) + " " + n1(puntos[0].y);
+    for (let i = 0; i < puntos.length - 1; i++) {
+      const p = puntos[Math.max(0, i - 1)], q = puntos[i], r = puntos[i + 1], s = puntos[Math.min(puntos.length - 1, i + 2)];
+      d += "C" + [q.x + (r.x - p.x) * T, q.y + (r.y - p.y) * T, r.x - (s.x - q.x) * T, r.y - (s.y - q.y) * T, r.x, r.y].map(n1).join(" ");
+    }
+    return d;
+  }
+
+  function dibujoDeCarrera(gente, semanas, a) {
+    const n1 = (x) => Math.round(x * 10) / 10;
+    let s = '<svg viewBox="0 0 ' + n1(a.ancho) + " " + n1(a.alto) + '" role="img" aria-label="La carrera de los ' + gente.length +
+      ' participantes, semana por semana. La tabla de abajo trae los mismos lugares."><defs><radialGradient id="cr-sol"><stop offset="0" stop-color="#FFF6D0"/>' +
+      '<stop offset=".5" stop-color="' + TARDE[1] + '"/><stop offset="1" stop-color="' + TARDE[2] + '"/></radialGradient>' +
+      '<radialGradient id="cr-luz"><stop offset="0" stop-color="' + TARDE[1] + '" stop-opacity=".5"/><stop offset="1" stop-color="' + TARDE[2] + '" stop-opacity="0"/></radialGradient></defs>' +
+      '<circle class="carrera-luz" cx="' + a.sol.x + '" cy="' + n1(a.sol.y) + '" r="130" fill="url(#cr-luz)"/>';
+    a.cortes.forEach((k, c) => {
+      const x = n1(a.hilos[0][c].x);
+      s += '<path class="carrera-raya" d="M' + x + " 24V" + n1(a.alto - 6) + '"/>';
+      // El rótulo de cada corte, saltando los que se pegarían; la última semana siempre va.
+      if ((a.cortes.length - 1 - c) % Math.ceil(30 / Math.max(1, a.cortes.length > 1 ? a.hilos[0][1].x - a.hilos[0][0].x : 30)) === 0) {
+        s += '<text class="carrera-sem" x="' + x + '" y="15" font-size="12">S' + semanas[k - 1] + "</text>";
+      }
+    });
+    if (a.corte !== null) {
+      s += '<path class="carrera-corte" d="M' + n1(a.punta - 12) + " " + n1(a.corte) + "H" + n1(a.ancho) + '"/>' +
+        '<text class="carrera-corte-t" x="' + n1(a.ancho) + '" y="' + n1(a.corte + 14) + '" font-size="12">Hasta aquí hay premio</text>';
+    }
+    // Los de abajo primero, para que los de la punta y quien mira queden encima.
+    const orden = gente.map((g, i) => i).sort((x, y) => (gente[x].yo ? 1 : 0) - (gente[y].yo ? 1 : 0) || y - x);
+    orden.forEach((i) => {
+      const g = gente[i], y = a.renglones[i];
+      const d = curvaPorPuntos([a.sol].concat(a.hilos[i], [{ x: a.punta, y }]));
+      s += '<g class="carrera-uno' + (g.cobra ? " cobra" : "") + (g.yo ? " yo" : "") + '" data-i="' + i + '" style="--i:' + i + ";--c:" + colorDeTarde(i / Math.max(1, gente.length - 1)) + '">' +
+        (g.yo ? '<path class="carrera-orilla" pathLength="1" d="' + d + '"/>' : "") + '<path class="carrera-hilo" pathLength="1" d="' + d + '"/>' +
+        (g.yo ? '<rect class="carrera-tu" x="' + n1(a.punta - 13) + '" y="' + n1(y - 8) + '" width="26" height="16" rx="8"/><text class="carrera-tu-t" x="' + n1(a.punta) + '" y="' + n1(y + 4) + '" font-size="12">Tú</text>'
+          : '<circle class="carrera-punta" cx="' + n1(a.punta) + '" cy="' + n1(y) + '" r="3"/>') +
+        '<text class="carrera-n" x="' + n1(a.lugares) + '" y="' + n1(y + 5) + '" font-size="13">' + g.pos + '</text><text class="carrera-q" x="' + n1(a.nombres) + '" y="' + n1(y + 5) + '" font-size="14">' + escapado(g.rotulo) + "</text></g>";
+    });
+    return s + '<circle cx="' + a.sol.x + '" cy="' + n1(a.sol.y) + '" r="13" fill="url(#cr-sol)"/></svg>';
+  }
+
+  /* A quién se tocó: del lado de los nombres, el renglón más cercano; sobre los hilos, el que pase más cerca. */
+  function quienEnLaCarrera(a, x, y) {
+    const cerca = (altura) => a.renglones.reduce((m, r, i) => (Math.abs(altura(i) - y) < Math.abs(altura(m) - y) ? i : m), 0);
+    if (x > a.punta - 14) return { i: cerca((i) => a.renglones[i]), corte: null };
+    const c = a.hilos[0].reduce((m, p, k) => (Math.abs(p.x - x) < Math.abs(a.hilos[0][m].x - x) ? k : m), 0);
+    const i = cerca((j) => a.hilos[j][c].y);
+    return Math.abs(a.hilos[i][c].y - y) > 26 ? null : { i, corte: c };
+  }
+
+  let carreraCorrida = false;
+  function carrera() {
+    const gente = D.general.map((f) => ({ p: f.p, pos: f.pos, total: f.total, sem: f.sem, nombre: nombre(f.p), yo: f.p === jugador,
+      cobra: D.premios.hoy.some((g) => g.p.includes(f.p)) }));
+    const caja = crear("div", "carrera");
+    const semanas = TEMPORADA.semanas;
+    let a = null;
+    const regla = document.createElement("canvas").getContext("2d");
+    regla.font = "700 14px " + getComputedStyle(document.body).fontFamily;
+    function dibujar() {
+      const disponible = caja.clientWidth || Math.min(860, (document.documentElement.clientWidth || 390) - 32);
+      if (a && Math.abs(a.ancho - disponible) < 1) return;
+      // En el teléfono, el puro nombre: los hilos necesitan el espacio y la tabla de abajo trae el completo.
+      gente.forEach((g) => { g.rotulo = disponible < 520 ? nombreCorto(g.p, D.participantes) : g.nombre; });
+      const anchoNombre = Math.ceil(Math.max(...gente.map((g) => regla.measureText(g.rotulo).width))) + 2;
+      a = acomodoDeCarrera(gente, semanas, disponible, anchoNombre);
+      caja.innerHTML = dibujoDeCarrera(gente, semanas, a);
+    }
+    function soltar() {
+      const globo = caja.querySelector(".carrera-globo");
+      if (globo) globo.remove();
+      caja.classList.remove("hay-elegida");
+      caja.querySelectorAll(".elegida").forEach((n) => n.classList.remove("elegida"));
+    }
+    caja.addEventListener("click", (e) => {
+      if (e.target.closest(".carrera-globo")) return;
+      const marco = caja.getBoundingClientRect();
+      const toque = quienEnLaCarrera(a, (e.clientX - marco.left) * a.ancho / marco.width, (e.clientY - marco.top) * a.ancho / marco.width);
+      const antes = caja.querySelector(".elegida"), mismo = antes && toque && Number(antes.dataset.i) === toque.i && toque.corte === null;
+      soltar();
+      if (!toque || mismo) return;
+      // Ya no hace falta la entrada: al pasar a alguien al frente se repetiría y su nombre desaparecería un rato.
+      caja.classList.remove("espera", "corre");
+      const g = gente[toque.i], t = TEMPORADA.gente[g.p];
+      const uno = caja.querySelector('.carrera-uno[data-i="' + toque.i + '"]');
+      uno.classList.add("elegida");
+      uno.parentNode.appendChild(uno);
+      caja.classList.add("hay-elegida");
+      const falta = gente[0].total - g.total;
+      const globo = crear("button", "carrera-globo");
+      globo.type = "button";
+      globo.append(crear("b", null, g.yo ? "Tú, " + g.nombre : g.nombre),
+        document.createTextNode(toque.corte !== null ? "En la semana " + semanas[a.cortes[toque.corte] - 1] + (g.yo ? " ibas " : " iba ") + ordinal(t.lug[a.cortes[toque.corte] - 1])
+          : g.pos === 1 ? "En la punta con " + g.total : ordinal(g.pos) + ", a " + falta + " de la punta"),
+        crear("span", null, g.yo ? "Ver tu temporada ›" : "Ver su temporada ›"));
+      globo.addEventListener("click", () => abrirTemporada(g.p));
+      caja.appendChild(globo);
+      // A la izquierda de los nombres y a la altura del toque, sin salirse del dibujo.
+      globo.style.maxWidth = Math.max(140, Math.min(236, a.punta - 16)) + "px";
+      const punto = toque.corte === null ? { x: a.punta, y: a.renglones[toque.i] } : a.hilos[toque.i][toque.corte];
+      const alto = globo.offsetHeight, y = punto.y;
+      const izquierda = Math.min(punto.x + 14, a.punta - 18 - globo.offsetWidth);
+      globo.style.left = Math.max(0, izquierda) + "px";
+      globo.style.top = Math.max(0, Math.min(a.alto - alto, y - alto / 2)) + "px";
+    });
+    // Se dibuja sola la primera vez que asoma; después ya está puesta.
+    requestAnimationFrame(() => {
+      dibujar();
+      if (suave || carreraCorrida || !window.IntersectionObserver) return;
+      caja.classList.add("espera");
+      const arrancar = () => { if (!caja.classList.contains("espera")) return; carreraCorrida = true; caja.classList.remove("espera"); caja.classList.add("corre"); espia.disconnect(); };
+      const espia = new IntersectionObserver((v) => { if (v.some((x) => x.isIntersecting)) arrancar(); }, { rootMargin: "0px 0px -120px 0px" });
+      espia.observe(caja);
+    });
+    if (window.ResizeObserver) new ResizeObserver(() => { if (caja.isConnected && caja.clientWidth) { soltar(); dibujar(); } }).observe(caja);
+    return caja;
+  }
+
+  /* Quién va cobrando de la bolsa final, con su anillo, y la carrera completa. */
+  function bloqueDeCarrera() {
+    const P = D.premios;
+    const caja = crear("section", "campo-gral con-carrera");
+    const premio = crear("div", "van-cobrando");
+    const cab = crear("div", "titulo");
+    cab.append(crear("h2", null, definitiva() ? "Campeones" : "Campeones hasta ahora"), crear("span", "nota", definitiva() ? "Temporada " + D.anio : enGrande(loQueFalta())));
+    premio.appendChild(cab);
+    P.hoy.forEach((g) => {
+      const fila = crear("div", "va-cobrando");
+      fila.appendChild(anillo(["oro", "plata", "bronce"][Math.min(g.pos, 3) - 1]));
+      const quien = crear("div");
+      const lista = crear("div", "lista-nombres");
+      lista.appendChild(nombrar(g.p.map((p) => (p === jugador && g.p.length > 1 ? "Tú" : nombre(p))), true));
+      quien.append(lista, crear("small", null, ordinal(g.pos) + " lugar con " + g.aciertos + " aciertos"));
+      const cuanto = crear("div", "cuanto", g.premio);
+      const lado = crear("div");
+      lado.append(cuanto);
+      if (g.p.length > 1) { const cada = crear("small", null, "cada uno"); cada.style.textAlign = "right"; lado.append(cada); }
+      fila.append(quien, lado);
+      premio.appendChild(fila);
+    });
+    premio.appendChild(crear("div", "corte-premio", "Hasta aquí hay premio"));
+    const nota = crear("p", "nota-carrera", definitiva() ? "Así quedó la bolsa final. " : "Es lo que cobrarían si la temporada terminara hoy. ");
+    const como = crear("button", "enlace-titulo", "Cómo se reparte");
+    como.type = "button";
+    como.addEventListener("click", irADinamica);
+    nota.appendChild(como);
+    premio.appendChild(nota);
+    // En una pantalla ancha queda lugar abajo: ahí caben los reconocimientos.
+    const honor = reconocimientos();
+    honor.classList.add("solo-ancha");
+    premio.appendChild(honor);
+    const pista = crear("div");
+    const titulo = crear("div", "titulo");
+    titulo.append(crear("h2", null, "La carrera"), crear("span", "nota", "Toca un nombre"));
+    const ver = crear("button", "boton-principal", jugador === null ? "Ver los anillos de todos" : "Ver tu temporada");
+    ver.type = "button";
+    ver.addEventListener("click", () => abrirTemporada(jugador));
+    pista.append(titulo, crear("p", "nota-carrera", "Cada hilo es uno de los " + D.general.length + ". Todos salieron en cero y así se fueron abriendo."), carrera(), ver);
+    caja.append(premio, pista);
+    return caja;
+  }
+
+  /* ─── la vista de cada quien ─── */
+  let temporadaDe = null;   // índice de quien se está viendo; null es la propia
+  function abrirTemporada(idx) {
+    anotarAltura();
+    temporadaDe = idx === jugador ? null : idx;
+    const cambio = (quieto) => {
+      window.scrollTo({ top: 0, behavior: "instant" });
+      ir("temporada", true, quieto);
+      anunciarVista(true);
+    };
+    if (!conTransicion(vistaActual === "temporada" ? null : "adelante", () => cambio(true))) cambio(false);
+  }
+
+  /* Tu lugar, semana por semana: el primero arriba. Las semanas que faltan se ven vacías, al final. */
+  function acomodoDeLugares(g, semanas, total, ancho, alto) {
+    // El lugar de hoy se escribe a la derecha del último punto: entre menos semanas falten, más orilla necesita.
+    const IZQ = 30, DER = [46, 34][total - g.lug.length] || 22, ARRIBA = 34, ABAJO = 34;
+    const peor = Math.max(10, ...g.lug);
+    const X = (k) => IZQ + (ancho - IZQ - DER) * k / Math.max(1, total - 1);
+    const Y = (lugar) => ARRIBA + (alto - ARRIBA - ABAJO) * (lugar - 1) / (peor - 1);
+    const puntos = g.lug.map((lugar, k) => ({ x: X(k), y: Y(lugar), lugar, semana: semanas[k], gano: g.ganadas.some((w) => w[0] === semanas[k]) }));
+    const ultimo = puntos[puntos.length - 1];
+    const letras = [{ x: ultimo.x + 11, y: ultimo.y + 5, t: ordinal(ultimo.lugar), ancla: "start", fuerte: true }];
+    // El peor y el mejor lugar, solo si no son el de hoy y caben sin tapar nada.
+    const malo = puntos.find((p) => p.lugar === Math.max(...g.lug)), bueno = puntos.find((p) => p.lugar === Math.min(...g.lug));
+    if (malo.lugar !== ultimo.lugar && malo.y + 20 < alto - ABAJO + 4) letras.push({ x: malo.x, y: malo.y + 20, t: ordinal(malo.lugar), ancla: "middle" });
+    if (bueno.lugar !== ultimo.lugar && bueno.lugar > 1) letras.push({ x: bueno.x, y: bueno.y - 11, t: ordinal(bueno.lugar), ancla: "middle" });
+    return { ancho, alto, puntos, letras, X, Y, piso: alto - ABAJO, cielo: Y(1) };
+  }
+  function graficaDeLugares(g, semanas, total, ancho) {
+    const a = acomodoDeLugares(g, semanas, total, ancho, 196), n1 = (x) => Math.round(x * 10) / 10;
+    const jugadas = a.puntos.length, orilla = jugadas < total ? (a.X(jugadas - 1) + a.X(jugadas)) / 2 : ancho;
+    let s = '<svg class="tmp-grafica" viewBox="0 0 ' + ancho + ' 196" role="img" aria-label="Lugar en la tabla general, semana por semana"><defs>' +
+      '<linearGradient id="tg-cielo" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="{{ "#2B1747" if recta_final else "#0F5A38" }}"/><stop offset=".62" stop-color="{{ "#7A2B55" if recta_final else "#0B4229" }}"/><stop offset="1" stop-color="{{ "#C24E3F" if recta_final else "#07301D" }}"/></linearGradient></defs>' +
+      '<rect width="' + ancho + '" height="196" fill="url(#tg-cielo)"/>';
+    if (jugadas < total) s += '<rect x="' + n1(orilla) + '" width="' + n1(ancho - orilla) + '" height="196" fill="{{ "#120A15" if recta_final else "#060A08" }}" fill-opacity=".34"/>';
+    for (let k = 0; k < total; k++) s += '<path d="M' + n1(a.X(k)) + " " + n1(a.cielo - 6) + "V" + n1(a.piso + 6) + '" stroke="#fff" stroke-opacity="' + (k < jugadas ? ".13" : ".3") + '"' + (k < jugadas ? "" : ' stroke-dasharray="2 5"') + "/>";
+    s += '<path d="M14 ' + n1(a.cielo) + "H" + (ancho - 12) + '" stroke="#FFD166" stroke-width="2" stroke-opacity=".85"/>';
+    s += '<path d="M' + a.puntos.map((p) => n1(p.x) + " " + n1(p.y)).join("L") + '" fill="none" stroke="#FFF4E6" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>';
+    a.puntos.forEach((p) => { s += '<circle cx="' + n1(p.x) + '" cy="' + n1(p.y) + '" r="' + (p.gano ? 6.5 : 3.4) + '" fill="' + (p.gano ? "#FFC94D" : "#FFF4E6") + '"' + (p.gano ? ' stroke="#3A1430" stroke-width="2"' : "") + "/>"; });
+    const letra = (x, y, t, ancla, fuerte) => '<text x="' + n1(x) + '" y="' + n1(y) + '" font-size="13" text-anchor="' + ancla + '" fill="' + (fuerte ? "#FFFFFF" : "#FFEBDC") + '"' + (fuerte ? ' font-weight="700"' : "") + ' paint-order="stroke" stroke="{{ "#3D1B45" if recta_final else "#0B3D27" }}" stroke-width="4" stroke-linejoin="round">' + t + "</text>";
+    a.letras.forEach((l) => { s += letra(l.x, l.y, l.t, l.ancla, l.fuerte); });
+    s += letra(14, a.cielo - 12, "1.º", "start", true);
+    s += letra(a.X(0), 187, "S1", "middle") + letra(a.X(8), 187, "S9", "middle") + letra(a.X(total - 1), 187, "S" + total, "middle");
+    return s + "</svg>";
+  }
+
+  /* Las tarjetas de lo que hizo, en orden de presumir. */
+  function cartasDeTemporada(g, mia) {
+    const total = D.general.length, tu = (a, b) => (mia ? a : b);
+    const cartas = [];
+    const carta = (que, cual, porque, extra) => cartas.push(Object.assign({ que, cual, porque }, extra || {}));
+    const veces = (n) => (n === 1 ? "1 vez" : n + " veces");
+    if (g.mejor) {
+      const perfecta = g.mejor[1] === g.mejor[2];
+      carta(tu("Tu mejor semana", "Su mejor semana"), g.mejor[1] + " de " + g.mejor[2], "Semana " + g.mejor[0] + (perfecta ? ": perfecta." : "."), { dorada: perfecta });
+    }
+    if (g.racha[0]) {
+      const [n, desde, hasta] = g.racha;
+      carta(tu("Tu mejor racha", "Su mejor racha"), n + (n === 1 ? " acierto" : " seguidos"), desde === hasta ? "Sin fallar, en la semana " + desde + "."
+        : hasta === desde + 1 ? "Sin fallar, semanas " + desde + " y " + hasta + "." : "Sin fallar, de la semana " + desde + " a la " + hasta + ".");
+    }
+    if (g.equipo) carta(tu("Tu equipo", "Su equipo"), null, tu("Les fuiste ", "Les fue ") + veces(g.equipo[1] + g.equipo[2]) + " y ganaron " + g.equipo[1] + ".", { equipo: g.equipo[0] });
+    if (g.coco) carta(tu("Tu coco", "Su coco"), null, tu("Les fuiste ", "Les fue ") + veces(g.coco[1] + g.coco[2]) + tu(" y te fallaron ", " y le fallaron ") + g.coco[2] + ".", { equipo: g.coco[0] });
+    if (g.minoria[0]) carta("Contra la mayoría", g.minoria[1] + " de " + g.minoria[0], g.minoria[0] === TEMPORADA.atrevido ? tu("Nadie se atreve más que tú.", "Nadie se atreve más.")
+      : tu("Le atinaste al ", "Le atinó al ") + Math.round(100 * g.minoria[1] / g.minoria[0]) + "%.");
+    if (g.raro) carta(g.raro[2] === 1 ? tu("Solo tú lo viste", "Nadie más lo vio") : "Casi nadie lo vio", null,
+      "Semana " + g.raro[0] + ": " + (g.raro[2] === 1 ? "el único pick de los " + g.raro[3] + "." : "solo " + g.raro[2] + " de los " + g.raro[3] + "."), { equipo: g.raro[1] });
+    if (g.gemelo) carta(tu("Tu gemelo", "Su gemelo"), null, g.gemelo[1] + "% de picks iguales.", { persona: g.gemelo[0] });
+    if (g.opuesto) carta(tu("Tu opuesto", "Su opuesto"), null, "Solo " + g.opuesto[1] + "% iguales.", { persona: g.opuesto[0] });
+    const caja = crear("div", "tmp-cartas");
+    cartas.forEach((c) => {
+      const abre = c.persona !== undefined;
+      const nodo = crear(abre ? "button" : "div", "tmp-carta" + (c.dorada ? " dorada" : ""));
+      nodo.appendChild(crear("span", "que", c.que));
+      if (c.cual) nodo.appendChild(crear("span", "cifra", c.cual));
+      else {
+        const cual = crear("span", "cual");
+        if (c.equipo) cual.append(sigla(c.equipo), document.createTextNode(c.equipo));
+        else cual.textContent = nombre(c.persona) + (c.persona === jugador ? " (tú)" : "");
+        nodo.appendChild(cual);
+      }
+      nodo.appendChild(crear("span", "porque", c.porque));
+      if (abre) { nodo.type = "button"; nodo.addEventListener("click", () => abrirTemporada(c.persona)); }
+      caja.appendChild(nodo);
+    });
+    return caja;
+  }
+
+  const NIVELES = [
+    ["oro", "Oro con diamantes", "De campeón"], ["plata", "Plata con zafiros", "De subcampeón"], ["bronce", "Bronce con topacios", "De tercer lugar"],
+    ["fantasia", "De fantasía", "Se ve caro. Te deja el dedo verde."], ["maquinita", "De maquinita", "Costó 10 pesos y salió a la tercera."],
+    ["dulce", "De dulce", "Dura lo que dura el azúcar."], ["refresco", "De refresco", "Venía con la lata."],
+    ["alambrito", "Del pan de caja", "El alambrito. Ajustable, eso sí."]];
+
+  /* Los ocho anillos: qué es cada uno, a qué lugares les toca y, al abrirlo, quiénes son. */
+  function joyero() {
+    const caja = crear("section");
+    const cab = crear("div", "titulo");
+    cab.appendChild(crear("h2", null, "Un anillo para cada quien"));
+    caja.append(cab, crear("p", "nota-carrera", (definitiva() ? "" : "Hasta ahora: " + loQueFalta() + " y todavía cambian de dueño. ") + "Entre más abajo, menos quilates."));
+    const pagan = new Map();
+    D.premios.hoy.forEach((g) => g.p.forEach((p) => pagan.set(p, g.premio)));
+    const punta = D.general.filter((f) => f.pos === 1).length;
+    let cobraba = true;
+    NIVELES.forEach(([clave, titulo, chiste]) => {
+      const suyos = D.general.filter((f) => TEMPORADA.gente[f.p] && TEMPORADA.gente[f.p].nivel === clave);
+      const depremio = clave === "oro" || clave === "plata" || clave === "bronce";
+      if (!suyos.length && !depremio) return;
+      if (cobraba && !depremio) { cobraba = false; caja.appendChild(crear("div", "corte-premio", "Hasta aquí hay premio")); }
+      const fila = crear(suyos.length > 1 ? "details" : "div", "tmp-nivel" + (suyos.length ? "" : " vacio"));
+      const renglon = crear(suyos.length > 1 ? "summary" : "div", suyos.length > 1 ? null : "tmp-renglon");
+      renglon.appendChild(anillo(clave));
+      const que = crear("div");
+      const sinDueno = clave === "plata" && punta > 1 ? "Sin dueño: hay empate en el 1.º" : "Sin dueño: hay empate arriba";
+      que.append(crear("strong", null, titulo), crear("small", null, !suyos.length ? sinDueno : depremio && !definitiva() ? chiste + ", hasta ahora" : chiste));
+      const lado = crear("div", "lado");
+      if (suyos.length) {
+        const a = suyos[0].pos, b = suyos[suyos.length - 1].pos;
+        if (pagan.has(suyos[0].p)) lado.appendChild(crear("span", "cuanto", pagan.get(suyos[0].p)));
+        lado.appendChild(document.createTextNode(pagan.has(suyos[0].p) && suyos.length > 1 ? "cada uno" : a === b ? ordinal(a) : a + ".º al " + ordinal(b)));
+        lado.append(crear("br"), crear(suyos.length > 1 ? "em" : "span", null, suyos.length > 1 ? suyos.length + " personas ›" : nombre(suyos[0].p)));
+      }
+      renglon.append(que, lado);
+      if (suyos.some((f) => f.p === jugador)) que.appendChild(crear("span", "tuyo", "El tuyo"));
+      fila.appendChild(renglon);
+      if (suyos.length > 1) {
+        const duenos = crear("div", "tmp-duenos");
+        suyos.forEach((f) => {
+          const b = crear("button", f.p === jugador ? "yo" : null, ordinal(f.pos) + " " + nombre(f.p));
+          b.type = "button";
+          b.addEventListener("click", () => abrirTemporada(f.p));
+          duenos.appendChild(b);
+        });
+        fila.appendChild(duenos);
+      }
+      caja.appendChild(fila);
+    });
+    return caja;
+  }
+
+  function reconocimientos() {
+    const caja = crear("section");
+    const cab = crear("div", "titulo");
+    cab.appendChild(crear("h2", null, "Reconocimientos"));
+    caja.append(cab, crear("p", "nota-carrera", "Sin dinero, pero con honor" + (definitiva() ? "." : ". Hasta ahora, van así.")));
+    TEMPORADA.honores.forEach((h) => {
+      const fila = crear("div", "tmp-honor");
+      const quien = crear("div");
+      quien.append(crear("small", null, h.t), crear("strong", null, enLista(h.p.map((p) => (p === jugador ? "Tú" : nombre(p)))) + (h.x ? ", " + h.x : "")));
+      fila.append(quien, crear("b", null, h.v));
+      caja.appendChild(fila);
+    });
+    return caja;
+  }
+
+  function pintarTemporada() {
+    const raiz = vistas.temporada;
+    raiz.textContent = "";
+    const idx = temporadaDe !== null ? temporadaDe : jugador;
+    const mia = idx !== null && idx === jugador, g = idx === null ? null : TEMPORADA.gente[idx];
+    const tu = (a, b) => (mia ? a : b);
+    raiz.appendChild(cabezaDeVista("Temporada " + D.anio + " · " + (definitiva() ? "final" : loQueFalta()), !g ? "La temporada" : mia ? "Tu temporada" : nombre(idx)));
+    if (!g) {
+      raiz.appendChild(aviso("Elige tu nombre para ver la tuya", "Con el botón de arriba a la derecha. Aquí abajo están los anillos y los reconocimientos de todos."));
+    } else {
+      const cab = crear("section", "tmp-cab"), d = crear("div");
+      cab.append(anillo(g.nivel), d);
+      const lugar = crear("p", "tmp-lugar");
+      lugar.append(crear("b", null, ordinal(g.pos)), document.createTextNode(" de " + D.general.length));
+      d.append(lugar, crear("p", null, g.total + " de " + g.de + " aciertos, " + g.pct + "%"));
+      const cobrado = definitiva() ? g.suma : dineroCobrado(idx);
+      if (cobrado) {
+        const dinero = crear("p", "tmp-dinero");
+        dinero.append(crear("b", null, cobrado), document.createTextNode(definitiva() ? tu("ganaste en total", "ganó en total")
+          : tu("ya ganaste, ", "ya ganó, ") + (g.ganadas.length === 1 ? "por 1 semana" : "por " + g.ganadas.length + " semanas")));
+        d.appendChild(dinero);
+      }
+      const ultimo = g.nivel === "alambrito";
+      if (ultimo) d.appendChild(crear("span", "tmp-tira", (definitiva() ? "Primera" : "Si terminara hoy: primera") + " selección del draft " + (D.anio + 1)));
+      raiz.appendChild(cab);
+      const nivel = NIVELES.find((n) => n[0] === g.nivel);
+      const nota = crear("p", "tmp-nota");
+      nota.append(document.createTextNode(tu("Tu anillo", "Su anillo") + (definitiva() ? ": " : ", hasta ahora: ")), crear("b", null, nivel[1].charAt(0).toLowerCase() + nivel[1].slice(1)), document.createTextNode(". "));
+      if (g.final && !definitiva()) nota.append(document.createTextNode("Si terminara hoy, " + tu("cobras ", "cobra ")), crear("b", null, g.final), document.createTextNode(" más por " + tu("tu ", "su ") + ordinal(g.pos) + " lugar."));
+      raiz.appendChild(nota);
+
+      const dos = crear("div", "tmp-dos"), camino = crear("section"), cobros = crear("section");
+      const t1 = crear("div", "titulo");
+      t1.appendChild(crear("h2", null, tu("Tu lugar, semana por semana", "Su lugar, semana por semana")));
+      const lienzo = crear("div");
+      lienzo.innerHTML = graficaDeLugares(g, TEMPORADA.semanas, D.premios.semanas_temporada, 358);
+      camino.append(t1, lienzo);
+      const pie = [];
+      if (g.lider) pie.push(tu("Has sido líder ", "Ha sido líder ") + (g.lider === 1 ? "1 semana." : g.lider + " semanas."));
+      if (g.ganadas.length) pie.push((g.ganadas.length === 1 ? "El punto dorado es la semana que " : "Los puntos dorados son las semanas que ") + tu("ganaste.", "ganó."));
+      if (pie.length) camino.appendChild(crear("p", "tmp-nota", pie.join(" ")));
+      dos.appendChild(camino);
+      if (g.ganadas.length || g.final) {
+        const t3 = crear("div", "titulo");
+        t3.appendChild(crear("h2", null, definitiva() ? tu("Lo que ganaste", "Lo que ganó") : tu("Lo que llevas ganado", "Lo que lleva ganado")));
+        cobros.appendChild(t3);
+        const cobro = (que, cuanto, clase) => {
+          const fila = crear("div", "tmp-cobro" + (clase || ""));
+          fila.append(crear("span", null, que), crear("b", null, cuanto));
+          cobros.appendChild(fila);
+        };
+        g.ganadas.forEach(([n, premio, entre]) => cobro("Semana " + n + (entre > 1 ? ", entre " + entre : ""), premio));
+        if (definitiva() && g.final) cobro(ordinal(g.pos) + " lugar de la temporada", g.final);
+        if (cobrado) cobro(definitiva() ? "Total" : "Total hasta hoy", cobrado, " total");
+        if (!definitiva() && g.final) cobro("Si terminara hoy, por " + tu("tu ", "su ") + ordinal(g.pos) + " lugar", g.final, " pendiente");
+        dos.appendChild(cobros);
+      }
+      raiz.appendChild(dos);
+
+      const t2 = crear("div", "titulo");
+      t2.appendChild(crear("h2", null, tu("Lo tuyo", "Lo suyo")));
+      raiz.append(t2, cartasDeTemporada(g, mia));
+      const mandar = crear("button", "boton-principal tmp-mandar", tu("Compartir mi temporada", "Compartir su temporada"));
+      mandar.type = "button";
+      mandar.addEventListener("click", async () => {
+        mandar.disabled = true;
+        try { await exportarTemporada(idx); } finally { mandar.disabled = false; }
+      });
+      raiz.appendChild(mandar);
+    }
+    if (g && !mia) {
+      const todos = crear("button", "ver-todas", jugador === null ? "Ver los anillos de todos" : "Ver la tuya y los anillos de todos");
+      todos.type = "button";
+      todos.addEventListener("click", () => abrirTemporada(jugador));
+      raiz.appendChild(todos);
+      return;
+    }
+    const abajo = crear("div", "tmp-dos");
+    abajo.append(joyero(), reconocimientos());
+    raiz.appendChild(abajo);
+  }
+
+  /* ─── la imagen para compartir ─── */
+  /* Las tres cosas que más se presumen de alguien, en orden. */
+  function presumibles(g) {
+    const l = [];
+    const mejor = g.mejor, perfecta = !!mejor && mejor[1] === mejor[2];
+    if (perfecta) l.push([mejor[1] + " DE " + mejor[2], "en la semana " + mejor[0]]);
+    if (g.minoria[0] === TEMPORADA.atrevido) l.push([g.minoria[1] + " DE " + g.minoria[0], "contra la mayoría"]);
+    if (g.raro && g.raro[2] === 1) l.push(["EL ÚNICO", "con " + g.raro[1] + ", semana " + g.raro[0]]);
+    if (g.racha[0] >= 8) l.push([String(g.racha[0]), "aciertos seguidos"]);
+    if (g.lider > 1) l.push([String(g.lider), "semanas de líder"]);
+    if (mejor && !perfecta) l.push([mejor[1] + " DE " + mejor[2], "en la semana " + mejor[0]]);
+    if (g.equipo) l.push([g.equipo[1] + " DE " + (g.equipo[1] + g.equipo[2]), "con " + g.equipo[0]]);
+    if (g.racha[0] < 8) l.push([String(g.racha[0]), "aciertos seguidos"]);
+    return l.slice(0, 3);
+  }
+
+  async function exportarTemporada(idx) {
+    if (document.fonts && document.fonts.ready) await document.fonts.ready;
+    const g = TEMPORADA.gente[idx], ANCHO = 1080, ALTO = 1350, MARGEN = 48, SUELO = 640, escala = 2;
+    const conLetra = await letraDeLienzo();
+    const sistema = "-apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif";
+    const cuerpo = (peso, tam) => peso + " " + tam + "px " + sistema;
+    const rotulo = (tam) => "500 " + tam + "px " + (conLetra ? "RotuloLienzo, " : "") + sistema;
+    const titular = nombre(idx).toUpperCase();
+    const direccion = location.host + location.pathname.replace(/index\.html$/, "").replace(/\/$/, "");
+    const cobrado = definitiva() ? g.suma : dineroCobrado(idx);
+    const ultimo = g.nivel === "alambrito";
+
+    const armar = async (conAnillo) => {
+      const lienzo = document.createElement("canvas");
+      lienzo.width = ANCHO * escala;
+      lienzo.height = ALTO * escala;
+      const ctx = lienzo.getContext("2d");
+      ctx.scale(escala, escala);
+      const espaciado = (px) => { if ("letterSpacing" in ctx) ctx.letterSpacing = px + "px"; };
+      const caja = (x, y, w, h, r) => { ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x, y, w, h, r); else ctx.rect(x, y, w, h); };
+      const cae = (y0, y1, paradas) => { const d = ctx.createLinearGradient(0, y0, 0, y1); paradas.forEach(([k, c]) => d.addColorStop(k, c)); return d; };
+      const encaja = (texto, letra, tam, ancho) => { ctx.font = letra(tam); while (tam > 18 && ctx.measureText(texto).width > ancho) ctx.font = letra(--tam); };
+
+{% if recta_final %}
+      // El sol enorme detrás del anillo, las tribunas a los lados y el campo ya en sombra.
+      ctx.fillStyle = cae(0, SUELO, [[0, "#20143F"], [.2, "#4A1D52"], [.42, "#8E2F58"], [.64, "#D4533F"], [.84, "#F78A45"], [1, "#FFC476"]]);
+      ctx.fillRect(0, 0, ANCHO, SUELO);
+      solEnLienzo(ctx, ANCHO / 2, 452, 268);
+      ctx.fillStyle = "#1C0F22";
+      [1, -1].forEach((lado) => {
+        ctx.save();
+        ctx.translate(ANCHO / 2, 0);
+        ctx.scale(lado, 1);
+        ctx.fill(new Path2D("M540 430L430 462L330 508L250 566L206 612V" + SUELO + "H540Z"));
+        ctx.restore();
+      });
+      for (let i = 0; i < 90; i++) {
+        const x = (i * 379) % 330, lado = i % 2 ? x : ANCHO - x, y = 470 + (x / 330) * 120 + (i * 53) % 46;
+        ctx.fillStyle = "rgba(255,227,176," + (.25 + (i * 17 % 10) / 18).toFixed(2) + ")";
+        ctx.fillRect(lado, y, 3, 3);
+      }
+      ctx.fillStyle = cae(SUELO, ALTO, [[0, "#3A2016"], [.22, "#24141B"], [1, TINTA.fondo]]);
+      ctx.fillRect(0, SUELO, ANCHO, ALTO - SUELO);
+{% else %}
+      ctx.fillStyle = cae(0, ALTO, [[0, "#060a08"], [.2, "#0a2c1c"], [.62, "#0c4a2d"], [1, "#06150d"]]);
+      ctx.fillRect(0, 0, ANCHO, ALTO);
+      ctx.fillStyle = cae(140, 960, [[0, "rgba(255,255,255,.2)"], [1, "rgba(255,255,255,0)"]]);
+      ctx.fill(new Path2D("M392 140H688L940 960H140Z"));
+{% endif %}
+      // Las yardas, en perspectiva.
+      ctx.strokeStyle = "{{ "rgba(255,196,118,.13)" if recta_final else "rgba(255,255,255,.1)" }}";
+      ctx.lineWidth = 3;
+      for (let i = -7; i <= 7; i++) {
+        ctx.beginPath();
+        ctx.moveTo(ANCHO / 2 + i * 84, {{ "SUELO + 2" if recta_final else "190" }});
+        ctx.lineTo(ANCHO / 2 + i * 250, ALTO);
+        ctx.stroke();
+      }
+
+      marcaEnLienzo(ctx, MARGEN, 40, 60);
+      palabraEnLienzo(ctx, MARGEN + 74, 50, 30);
+      ctx.textBaseline = "alphabetic";
+      ctx.textAlign = "right";
+      ctx.fillStyle = "#FFF4E6";
+      ctx.font = cuerpo(700, 24);
+      espaciado(2);
+      ctx.fillText("TEMPORADA " + D.anio, ANCHO - MARGEN, 80);
+      espaciado(0);
+
+      if (conAnillo) {
+        const svg = (ANILLOS[g.nivel] || "").replace(/@/g, "-img").replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ');
+        const lado = 500;
+        ctx.save();
+        ctx.shadowColor = "rgba(20,8,16,.55)";
+        ctx.shadowBlur = 40;
+        ctx.shadowOffsetY = 18;
+        ctx.drawImage(await imagenDeSvg(svg, lado * escala), (ANCHO - lado) / 2, 146, lado, lado);
+        ctx.restore();
+      }
+
+      ctx.textAlign = "center";
+      const centro = ANCHO / 2;
+      ctx.fillStyle = "#FFFFFF";
+      encaja(titular, rotulo, 108, ANCHO - MARGEN * 2);
+      ctx.fillText(titular, centro, 772);
+      ctx.fillStyle = "#F2E4DA";
+      ctx.font = cuerpo(600, 38);
+      ctx.fillText((definitiva() ? "Quedó " : "Va ") + ordinal(g.pos) + " de " + D.general.length + " · " + g.total + " aciertos, " + g.pct + "%", centro, 832);
+
+      let y = 938;
+      if (cobrado) {
+        ctx.font = rotulo(100);
+        const cifra = ctx.measureText(cobrado).width, resto = definitiva() ? "ganados" : "ya ganados";
+        ctx.font = cuerpo(500, 32);
+        const x = centro - (cifra + 18 + ctx.measureText(resto).width) / 2;
+        ctx.textAlign = "left";
+        ctx.fillStyle = "#F2E4DA";
+        ctx.fillText(resto, x + cifra + 18, y);
+        ctx.fillStyle = TINTA.oro;
+        ctx.font = rotulo(100);
+        ctx.fillText(cobrado, x, y);
+        ctx.textAlign = "center";
+        y += 30;
+      } else y -= 66;
+      const pie = ultimo ? (definitiva() ? "Primera" : "Si terminara hoy: primera") + " selección del draft " + (D.anio + 1) : definitiva() ? "" : "Hasta ahora · " + loQueFalta();
+      if (pie) {
+        ctx.font = cuerpo(700, 28);
+        const w = ctx.measureText(pie).width + 56;
+        ctx.fillStyle = TINTA.oro;
+        caja(centro - w / 2, y, w, 54, 27);
+        ctx.fill();
+        ctx.fillStyle = "#1A0E1C";
+        ctx.fillText(pie, centro, y + 37);
+      }
+
+      ctx.fillStyle = TINTA.oro;
+      ctx.fillRect(0, 1056, ANCHO, 6);
+      const tres = presumibles(g), sep = 20, w = (ANCHO - MARGEN * 2 - sep * 2) / 3;
+      tres.forEach(([cifra, que], i) => {
+        const x = MARGEN + i * (w + sep);
+        ctx.fillStyle = "rgba(" + TINTA.sombra + ",.78)";
+        ctx.strokeStyle = TINTA.borde;
+        ctx.lineWidth = 2;
+        caja(x, 1092, w, 160, 22);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = "#FFFFFF";
+        encaja(cifra, rotulo, 66, w - 36);
+        ctx.fillText(cifra, x + w / 2, 1172);
+        ctx.fillStyle = "#F2E4DA";
+        encaja(que, (t) => cuerpo(500, t), 29, w - 28);
+        ctx.fillText(que, x + w / 2, 1220);
+      });
+      ctx.fillStyle = TINTA.gris;
+      ctx.font = cuerpo(500, 24);
+      ctx.fillText(direccion, centro, 1306);
+      ctx.textAlign = "left";
+      return lienzo;
+    };
+
+    const titulo = (idx === jugador ? "Mi temporada" : "La temporada") + " · " + nombre(idx);
+    const r = abrirRevelado(titulo);
+    r.estado.textContent = "Armando la temporada…";
+    let blob = null;
+    try {
+      let lienzo = await armar(true);
+      try { lienzo.getContext("2d").getImageData(0, 0, 1, 1); } catch (e) { lienzo = await armar(false); }
+      blob = await new Promise((listo) => lienzo.toBlob(listo, "image/jpeg", 0.9));
+    } catch (e) {
+      console.error(e);
+    }
+    if (!blob) {
+      r.estado.textContent = "No se pudo armar la imagen. Cierra y vuelve a intentar.";
+      return;
+    }
+    const slug = nombre(idx).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    await entregarImagen(r, blob, "temporada-" + slug + ".jpg", titulo, "Temporada " + D.anio);
+  }

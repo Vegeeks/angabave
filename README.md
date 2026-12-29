@@ -4,10 +4,11 @@ Portal de la quiniela. Lee el Excel semanal de picks, jala los marcadores
 reales de ESPN, calcula las tablas y los premios, y publica todo como un sitio
 estático y como una imagen lista para WhatsApp.
 
-El trabajo semanal se reduce a subir el Excel a `data/picks/`. Lo demás corre
-solo: GitHub Actions recalcula cada 15 minutos durante los partidos.
+El trabajo semanal se reduce a cargar la hoja, y lo hace el organizador con su
+enlace. Lo demás corre solo: GitHub Actions recalcula cada dos minutos durante
+los partidos.
 
-Versión **alfa v0.13.0**. El historial está en [CHANGELOG.md](CHANGELOG.md).
+Versión **alfa v0.44.0** (29 dic 2026). El historial está en [CHANGELOG.md](CHANGELOG.md).
 
 ## Instalación
 
@@ -411,8 +412,9 @@ cuáles se aplicaron y qué decía la API.
 ## El sitio
 
 `docs/index.html` es **un solo archivo**: HTML, CSS, JavaScript, la tipografía
-y la temporada entera en JSON, todo adentro. No hay servidor, ni CDN, ni peticiones de red al
-abrirlo. Se regenera completo en cada corrida.
+y la temporada entera en JSON, todo adentro. No hay servidor ni CDN de terceros: ya abierta, la
+página solo consulta su `version.json` y los marcadores de ESPN. Se regenera completo en
+cada corrida.
 
 Qué trae:
 
@@ -443,9 +445,11 @@ Qué trae:
   hay en juego.
 * **Movimiento**: cada fila de la general muestra cuántos lugares subió o
   bajó respecto a la semana anterior.
-* **Partidos ordenados por lo que falta**: primero lo que está por jugarse,
-  después lo ya jugado del más reciente al más viejo, agrupado por horario. El
-  de tu equipo se adelanta mientras no termine.
+* **Partidos ordenados por lo que falta**: "En vivo", "Por jugarse" y "Ya
+  jugados", este del más reciente al más viejo, agrupados por horario. Un
+  partido cambia de grupo en cuanto ESPN dice que empezó o terminó, aunque el
+  conteo oficial todavía no lo cierre. El de tu equipo se adelanta mientras no
+  termine.
 * **Los empatados se despliegan**: donde dice "N empatados" se ve la lista con
   un toque.
 * **Navegación de app**: Hoy, Picks, Semana, General y Premios, abajo en el
@@ -458,21 +462,48 @@ Qué trae:
 * **Picks** es la única puerta para armar los tuyos. Se acomoda a la semana en
   curso: lo abierto con su cuenta regresiva arriba, y abajo lo que el
   organizador registró a tu nombre.
-* **Marcador en vivo**: el navegador consulta ESPN cada 60 segundos, solo con
-  la pestaña al frente, y muestra el cuarto y el reloj. Antes de la patada no
-  pinta marcador (ESPN manda "0"). Esa capa nunca cierra un partido ni cambia el conteo
-  oficial —eso lo decide CI— así que un error de la API no puede producir una
-  tabla equivocada; si falla, se ve lo último publicado.
+* **Marcador y jugada en vivo**: el navegador consulta ESPN cada 20 segundos con
+  un partido corriendo y una vez por minuto sin ninguno, solo con la pestaña al
+  frente. Muestra el cuarto y el reloj, quién trae el balón y la oportunidad
+  ("3.ª y gol en CIN 4", "Zona roja"); en la hoja del partido, la serie, la
+  última jugada en español, los tiempos fuera y la probabilidad de ganar que da
+  ESPN. Dice qué tan fresco está el dato y, si se cae la señal, lo avisa con un
+  botón para reintentar. Antes de la patada no pinta marcador (ESPN manda "0").
+  Esa capa nunca cierra un partido ni cambia el conteo oficial —eso lo decide
+  CI—, así que un error de la API no puede producir una tabla equivocada; si
+  falla, se ve lo último publicado.
+* **Domingo de emociones**: "Qué pasa si…" cuando falta uno o dos partidos,
+  "Ganaste la semana" y "Semana perfecta" al cerrar, y un cintillo cuando tu
+  pick anota, pasa adelante o termina. Es proyección: los montos salen de Python.
+* **Tu avance**: en Semana, el campo del encabezado pone tu balón en la yarda que
+  toca según tus aciertos contra los del primer lugar. Solo quien gana una
+  semana ya oficial mete touchdown.
+* **La General dice qué tan lejos está el dinero**: tu distancia a la punta, una
+  gráfica con cada uno de los 34 y la línea desde donde se cobraría hoy.
+* **Fiestas**: temas por fecha que entran y se van solos, comparados con el reloj
+  del teléfono (`_fiestas` en `quiniela/render_html.py`): Acción de Gracias y
+  navidad, esta con la General como regalos y la serie de focos con los colores
+  de tu equipo. `?fiesta=navidad` o `?fiesta=accion-de-gracias` las fuerza para
+  verlas, menos en la recta final, que no las trae.
+* **La recta final**: desde el 26 de diciembre, con la semana 16 en la mesa, la
+  página sale de atardecer (`es_recta_final`). Lo decide Python al generarla,
+  porque cambia hasta los colores (`tema_ocaso`), y se queda así hasta la
+  temporada siguiente. El cielo está en `quiniela/ocaso.py`; el sol baja con cada
+  partido que se juega.
+* **Tu temporada** (`#temporada` o `#temporada/Nombre`): lugar semana por semana,
+  lo ganado, rachas, equipo, gemelo y opuesto de cada quien, con su anillo y su
+  imagen para compartir. Aparece con cuatro semanas cerradas. Mientras falten
+  partidos todo dice "hasta ahora"; "Campeones", a secas, solo con las 18 cerradas.
 * **Jugadores**: buscador entre los 34 y un duelo para comparar a dos. La
   ficha de cada quien cruza los picks de todos: promedio, a cuántos está del
   líder, porcentaje de acierto, su equipo consentido con su récord y cuántas
   veces fue contra la mayoría de la quiniela (y cuántas le salió).
-* **Un campo de noche**: el fondo es una cancha vista desde arriba —corte del
-  pasto, líneas de cal, marcas de cada yarda, los números a los lados y las
-  luces del estadio—, tenue, y se mueve a un tercio de la velocidad de la
-  página. Encima, las superficies son **vidrio esmerilado**: translúcidas, con
-  grano y el campo borroso detrás. Las tablas son del mismo vidrio, opaco. El
-  grano es un SVG en línea (`GRANO_SVG`): no se pide ningún archivo.
+* **Un campo de noche**: arriba, una cancha en perspectiva dibujada en SVG
+  (`quiniela/campo.py`), con tu nombre o tu equipo pintado en la zona de
+  anotación; un toque cambia de uno a otro. Las letras salen doradas si tu equipo
+  ganó su último partido, huecas si perdió, y si está jugando el campo enseña el
+  marcador. De la línea amarilla para abajo, superficies lisas y opacas; de
+  cristal quedan solo las barras.
 * **Modo equipo**: eliges tu equipo y el portal entero se viste de sus colores
   —fondo, campo, superficies, bordes y luces— con los de casa o los de visita
   según dónde juegue esa semana, y su partido encabeza la lista.
@@ -487,7 +518,14 @@ Qué trae:
   altura de la página. Si la recarga la hizo la página, además te devuelve tu
   búsqueda, a quién elegiste en una lista y lo que tenías desplegado.
 * **Se guarda como app**: al agregarlo a la pantalla de inicio en iPhone o
-  Android usa el logo propio y abre a pantalla completa.
+  Android usa el logo propio, abre a pantalla completa y ya sabe quién eres. Un
+  enlace reenviado nunca cambia la identidad de nadie.
+* **Enlaces directos**: `#s9/tabla`, `#s9/partidos` o `#s9/Bills@Vikings` abren
+  justo eso, y se comparten con un botón.
+* **Abre sin señal**: el teléfono guarda la última copia completa (`docs/sw.js`).
+  Siempre se intenta primero la red; si no entrega la página en 3.5 segundos se
+  abre la copia, con el aviso de qué hora es. Nunca abre algo más viejo que la
+  copia ni guarda una página cortada.
 * **Tipografía propia** incrustada (Oswald recortada, 8 KB) para marcadores,
   cifras y rótulos. Ver `quiniela/tipografia/LEEME.md`.
 * **El marcador avisa cuando cambia** en vivo, y las cifras cuentan al entrar.
@@ -508,7 +546,8 @@ Qué trae:
 * **Quién le fue a quién** se ve de dos formas: el reparto de cada partido, con
   una barra que muestra cómo se dividió la quiniela y los nombres de cada lado
   en verde o rojo según cómo salió; o la boleta completa de una persona, con
-  palomita y tache partido por partido.
+  palomita y tache partido por partido. Un toque en un equipo deja solo a
+  quienes le fueron ("PIT 7 · Todos 34 · 27 CIN").
 * **Escenarios** ordena a los que todavía pueden ganar la semana, agrupa a los
   que están en la misma situación y dice en una línea qué les hace falta:
   "Necesita que gane Giants", "Ya aseguraron el primer lugar, compartido". Tu
@@ -519,6 +558,13 @@ Qué trae:
   cuándo se reciben —las 23:59 del día anterior a su primer partido— y lo
   elegido se guarda en el navegador mientras tanto. El sitio no sube ni
   registra nada: la tabla la sigue armando el organizador.
+* **Recordármelo** agrega al calendario un evento por cada tanda abierta, con
+  avisos 3 horas y 1 hora antes (`docs/recordatorio-sN.ics`). Cuando el
+  organizador carga la hoja, Picks dice "Ya quedaron registrados tus picks" y,
+  si algo no coincide con la imagen que generaste en ese teléfono, te lo muestra
+  solo a ti.
+* **Mi semana**: al cerrar una semana, una imagen con tus aciertos, tu lugar y lo
+  que ganaste, lista para compartir.
 
 Todo es responsivo y está pensado primero para el teléfono; se probó desde 320
 px. Las animaciones se apagan solas si el dispositivo pide movimiento reducido.
@@ -556,8 +602,9 @@ todo el año desde que México eliminó el horario de verano en 2022.
 
 ## Automatización
 
-Hay dos workflows, porque el cron de GitHub no es de fiar: llega de 2 a 5 horas
-tarde y GitHub avisa que descarta corridas programadas cuando hay carga.
+Dos workflows calculan y publican, porque el cron de GitHub no es de fiar: llega
+de 2 a 5 horas tarde y GitHub avisa que descarta corridas programadas cuando hay
+carga. Otros dos cuidan: `cargar.yml` (ver **Carga por enlace**) y `pruebas.yml`.
 
 **`directo.yml`** es el que trabaja durante los partidos. Se despierta cada seis
 horas, todos los días, porque la NFL también juega miércoles, viernes y sábados.
@@ -575,6 +622,10 @@ gh workflow run directo.yml --repo <cuenta>/<repo> -f minutos=300 -f cada=120
 
 **`actualizar.yml`** es el respaldo: corre cada 5 minutos en las ventanas de
 jueves, domingo y lunes, cuando subes un Excel nuevo y cuando lo disparas a mano.
+
+**`pruebas.yml`** corre las pruebas con cada cambio de código, en el mismo Python
+con el que se publica (3.11). Si fallan las pruebas, la actualización o el
+directo, se abre un aviso en Issues ("Falla en …"), uno por incidente.
 
 Cada corrida recalcula y hace commit de `docs/`, `data/resultados/` y
 `data/sellos.json` solo si algo cambió: sin novedad, ningún archivo se toca y no
@@ -599,7 +650,8 @@ funciona; el servidor solo evita que el navegador cachee la versión anterior.
 **Hoy** cambia según el momento de la semana. Para revisarlo sin esperar al
 domingo, `herramientas/momentos.py` arma copias del portal con reloj y ESPN de
 mentira, a partir de la última semana cerrada: domingo temprano, en vivo,
-domingo en la noche, martes después del cierre y fin de temporada.
+domingo en la noche, martes después del cierre y fin de temporada. Para fotos de
+varias pantallas de una vez está `herramientas/capturas.mjs`.
 
 ```bash
 .venv/bin/python herramientas/momentos.py
@@ -661,9 +713,15 @@ quiniela/
   scoring.py       tablas, escenarios, panorama, premios
   render_html.py   la página, los temas, el contraste y el orden de la NFL
   render_png.py    imágenes para WhatsApp e iconos de app
+  campo.py         el campo en perspectiva y sus letras
+  ocaso.py         el cielo de la recta final: sol, tribunas, torres y nubes
+  temporada.py     lo de cada quien en la temporada y los reconocimientos
+  anillos.py       los ocho anillos, dibujados en SVG
   marca.py         el logo: una sola geometría para SVG, favicon, canvas e iconos
   plantillas/      index.html.j2 (el portal), cargar.html.j2 (la página del
-                   enlace) y red.html.j2 (la prueba de conexión)
+                   enlace), red.html.j2 (la prueba de conexión), sw.js.j2 (la
+                   copia sin señal) y _rescate.html.j2 (si la página no abre);
+                   ocaso.* y temporada.* se incluyen dentro del portal
   tipografia/      Oswald recortada (8 KB) + su licencia OFL
 data/
   picks/           Semana_01.xlsx, Semana_02.xlsx… (una por semana)
@@ -678,6 +736,9 @@ docs/              lo que se publica en GitHub Pages
   tabla.png        imagen para WhatsApp
   portada.png      vista previa al compartir el enlace
   version.json     sello de versión contra el caché de Pages, con la firma y el latido
+  sw.js            guarda la última copia completa para abrir sin señal
+  recordatorio-sN.ics  los cierres de la semana abierta, para el calendario
+  red.html         la prueba de conexión
   icono-*.png      iconos para guardar el sitio como app
   manifest.webmanifest
 .github/
@@ -685,12 +746,14 @@ docs/              lo que se publica en GitHub Pages
     actualizar.yml cron cada 5 min en ventanas + push de picks + manual
     directo.yml    se despierta a diario, sigue la jornada y se encadena solo
     cargar.yml     revisa y publica lo que llega por el enlace o por la forma
+    pruebas.yml    las pruebas en Python 3.11 con cada cambio de código
   ISSUE_TEMPLATE/
     cargar-semana.yml  la forma
 supabase/functions/angabave-carga/   la función que recibe los archivos del enlace
 herramientas/llaves.py               crea, lista y anula enlaces de carga
 herramientas/momentos.py             el portal en otros momentos de la semana
-tests/             459 pruebas de Python y 13 de la función; ninguna toca la red
+herramientas/capturas.mjs            fotos de las pantallas, en teléfono y computadora
+tests/             835 pruebas de Python y 13 de la función; ninguna toca la red
 cli.py
 crear_repo.sh      crea el repo en GitHub, sube y enciende Pages
 ```
@@ -709,13 +772,17 @@ crear_repo.sh      crea el repo en GitHub, sube y enciende Pages
 | Largo máximo de un nombre | `LARGO_MAXIMO_NOMBRE` (40) | `picks.py` |
 | Cuándo se proyecta el ganador semanal | `UMBRAL_SEMANA` (8 de esa semana) | `render_html.py` |
 | Cuántos empatados se enlistan | `MAXIMO_NOMBRES`, `MAXIMO_NOMBRES_PODIO` | `render_html.py` |
-| Cada cuánto consulta marcadores el navegador | `SEGUNDOS_VIVO` (60 s) | `render_html.py` |
+| Cada cuánto consulta el navegador con un partido corriendo | `SEGUNDOS_VIVO` (20 s) | `render_html.py` |
+| La copia sin señal: encenderla, cuánto espera a la red, su nombre | `TRABAJADOR`, `ESPERA_COPIA_MS` (3.5 s), `CAJA_COPIA` | `render_html.py` |
+| Las fechas de las fiestas y los focos de cada equipo | `_fiestas`, `FOCOS_EQUIPO` | `render_html.py` |
+| Desde cuándo va de atardecer y sus colores | `SEMANA_RECTA_FINAL` (16), `_DIA_RECTA_FINAL` (26 dic), `BASE_OCASO` | `render_html.py` |
+| Hasta qué lugar llega cada anillo | `CORTES` (10, 19 y 27) | `temporada.py` |
 | Cada cuánto se avisa que el cálculo sigue vivo | `MINUTOS_LATIDO` (20 min) | `render_html.py` |
 | Cuándo se avisa que la tabla va vieja | `MINUTOS_REZAGO` (35 min) | `render_html.py` |
 | Hasta cuándo se sigue un partido abierto | `MAXIMO_ABIERTO` (12 h) | `espn.py` |
 | Qué partidos se siguen por adelantado | `VENTANA` (12 h) | `directo.yml` |
 | Colores y contraste de los temas | `COLORES_EQUIPO`, `FUERZA_TEMA`, `CONTRASTE_MINIMO` | `render_html.py` |
-| El campo, el vidrio y las luces | `BASE_CAMPO`, `OPACIDAD_VIDRIO`, `OPACIDAD_CRISTAL`, `LUZ_ESTADIO`, `GRANO_SVG` | `render_html.py` |
+| El campo, el cristal y las luces | `BASE_CAMPO`, `PINTURA_CAMPO`, `CAL_CAMPO`, `OPACIDAD_CRISTAL`, `LUZ_ESTADIO` | `render_html.py` |
 | Timeout y reintentos de ESPN | `TIEMPO_ESPERA`, `MAX_REINTENTOS`, `ESPERA_BASE` | `espn.py` |
 
 ## Decisiones que conviene no deshacer
@@ -751,3 +818,11 @@ crear_repo.sh      crea el repo en GitHub, sube y enciende Pages
 * **La plantilla se escapa** (`select_autoescape(["html", "j2"])`). Sin el
   `"j2"`, `index.html.j2` quedaba sin escapar y un nombre con código habría
   entrado tal cual a la página. El lector, además, no acepta esos nombres.
+* **Lo cobrado se suma en Python**, con los mismos montos publicados por semana, y
+  hay prueba de que cuadra al centavo para los 34. Ningún monto se calcula en el
+  navegador.
+* **La copia sin señal solo cuida la página del portal.** El enlace de carga, la
+  prueba de conexión y ESPN van siempre a la red. Si diera problemas, se apaga con
+  `TRABAJADOR = False`: el `sw.js` publicado se da de baja solo.
+* **La temporada llega a la semana 18.** Los playoffs no están contemplados: la
+  puerta de carga rechaza una hoja con un número mayor.

@@ -1,0 +1,107 @@
+/* ═══ la recta final: el portal al atardecer ═══
+   Solo va en la página desde el 26 de diciembre hasta que arranque otra temporada (lo decide
+   render_html.recta_final). Los colores salen de tema_ocaso(), medidos como los demás; aquí va lo
+   que cambia de forma: el cielo detrás del campo, el tablero de focos, la tira de película. */
+:root{--oro:#FFC94D; --pastilla:#FFF1DC; --pastilla-txt:#1A0E1C; --brasa:#FF8A4C; --rosa:#E8688A;
+  /* A qué altura va el sol: 1 al empezar la recta final, 0 con el último partido. La pone el guión. */
+  --sol:.7; --sol-y:calc(98px - 58px * var(--sol)); --sol-r:37px}
+html{background:var(--bg) radial-gradient(130% 460px at 62% calc(var(--alto-campo) - 20px),rgba(255,122,66,.17),rgba(255,122,66,0) 72%) no-repeat}
+.cancha{background:linear-gradient(#3B2018,#160C18 210px)}
+.cancha .luz,.cancha .plano [fill^="url(#cp-grada"]{display:none}
+.cancha .plano .cp-fuera{fill:none}
+.cancha [id^="cp-poza"] stop{stop-color:var(--poza) !important}
+.cp-pilon{fill:#FF9A3D}
+/* La línea de siempre, prendida como la orilla del horizonte. */
+.saludo::after,.frontera{background:linear-gradient(90deg,var(--oro),var(--brasa) 55%,var(--rosa))}
+
+.cielo{position:absolute; left:0; right:0; top:0; height:150px; overflow:hidden;
+  background:linear-gradient(#20143F 0,#4A1D52 22px,#8E2F58 46px,#D4533F 72px,#F78A45 96px,#FFC476 116px,#341C1A 123px,rgba(38,21,24,0) 150px)}
+.cielo>*,.polvo i{position:absolute}
+/* La tarde que se va: solo se ve al llegar, y se apaga mientras baja el sol. */
+.cielo-tarde{inset:0; opacity:0; background:linear-gradient(#3F6FB5 0,#7FA6CF 40px,#F2C98A 84px,#FFE3AE 118px,rgba(52,28,26,0) 123px)}
+.sol,.sol-halo{left:62.5%; top:var(--sol-y); border-radius:50%}
+.sol{width:calc(2 * var(--sol-r)); height:calc(2 * var(--sol-r)); margin:calc(-1 * var(--sol-r)) 0 0 calc(-1 * var(--sol-r));
+  background:radial-gradient(circle at 50% 42%,#FFFBE8 0 22%,#FFE79A 46%,#FFBF4E 74%,#FF9440 100%)}
+.sol-halo{width:380px; height:260px; margin:-130px 0 0 -190px;
+  background:radial-gradient(closest-side,rgba(255,196,112,.75),rgba(255,140,80,.34) 42%,rgba(255,120,90,0)); animation:sol-respira 7s ease-in-out infinite alternate}
+@keyframes sol-respira{from{opacity:.72; transform:scale(.96)} to{opacity:1; transform:scale(1.05)}}
+.nubes{left:0; top:0; width:100%; height:60px; fill:#FFB08A}
+.nubes path{animation:nube-pasa 46s ease-in-out infinite alternate}
+.nubes path:nth-child(2n){animation-duration:62s; animation-direction:alternate-reverse}
+@keyframes nube-pasa{from{transform:translateX(-14px)} to{transform:translateX(16px)}}
+.parvada{left:0; top:14px; width:42px; height:22px; fill:none; stroke:#2A1230; stroke-width:1.3; stroke-linecap:round; opacity:0;
+  animation:parvada-pasa 38s linear 5s infinite}
+@keyframes parvada-pasa{0%{transform:translate(30vw,16px) scale(.7); opacity:0} 4%{opacity:.85} 40%{opacity:.85} 46%,100%{transform:translate(92vw,-12px) scale(.9); opacity:0}}
+.parvada path{animation:aletea 1.1s ease-in-out calc(var(--i) * -.23s) infinite alternate; transform-origin:50% 60%; transform-box:fill-box}
+@keyframes aletea{from{transform:scaleY(1)} to{transform:scaleY(.35)}}
+.torre{top:16px; width:34px; height:60px; overflow:visible}
+.torre.una{left:calc(62.5% - 74px)}
+.torre.otra{left:calc(62.5% + 46px); top:21px; transform:scale(.84)}
+/* En un teléfono angosto la primera torre caería sobre el nombre del portal. */
+@media (max-width:359px){.torre.una{display:none} .torre.otra{left:calc(62.5% + 34px)}}
+.torre-hierro{fill:#1C0F22}
+.torre .off{fill:#6B4552}
+.torre .on{fill:#FFF6D8}
+.torre-focos{filter:drop-shadow(0 0 3px rgba(255,236,180,.9))}
+.tribunas{left:0; top:50px; width:100%; height:74px; fill:#1C0F22}
+.publico{left:0; top:50px; width:100%; height:74px}
+.publico circle{animation:celular 4.2s ease-in-out infinite alternate}
+.publico circle:nth-child(3n){animation-delay:-1.3s} .publico circle:nth-child(3n+1){animation-delay:-2.9s}
+@keyframes celular{0%,55%{opacity:.75} 100%{opacity:.12}}
+/* El polvo a contraluz sobre el pasto. */
+.polvo{position:absolute; inset:110px 0 0 0; overflow:hidden}
+.polvo i{top:var(--y); width:var(--s); height:var(--s); border-radius:50%; background:#FFDFA0; opacity:0;
+  animation:polvo-flota var(--d) ease-in-out var(--t) infinite}
+@keyframes polvo-flota{0%{opacity:0; transform:translate3d(0,14px,0)} 30%{opacity:.7} 60%{opacity:.35; transform:translate3d(12px,-22px,0)}
+  80%{opacity:.6} 100%{opacity:0; transform:translate3d(-6px,-58px,0)}}
+/* El sol se refleja en el pasto. */
+.cancha::before{content:""; position:absolute; z-index:1; left:0; right:0; top:112px; bottom:0; pointer-events:none;
+  background:radial-gradient(46% 120% at 62.5% -8%,rgba(255,178,92,.42),rgba(255,150,80,.12) 55%,rgba(255,150,80,0) 78%)}
+/* Al llegar: la tarde se hace noche en dos segundos. */
+.estreno .cielo{opacity:0}
+.llegando .cielo{opacity:1; animation:aparece .5s ease backwards}
+.llegando .cielo-tarde{animation:tarde-se-va 2.1s ease-in-out .15s backwards}
+@keyframes tarde-se-va{from{opacity:1} to{opacity:0}}
+.llegando .sol,.llegando .sol-halo{animation:sol-baja 2.2s cubic-bezier(.4,0,.2,1) backwards}
+@keyframes sol-baja{from{transform:translateY(-74px)}}
+.llegando .torre-focos{animation:torre-prende 2.6s linear backwards}
+@keyframes torre-prende{0%,58%{opacity:0} 60%{opacity:.9} 65%{opacity:.2} 70%{opacity:1} 76%{opacity:.5} 84%,100%{opacity:1}}
+@media (min-width:900px){
+  /* Aquí el menú va hasta arriba: el sol, más grande y más bajo, y las torres quedan por debajo de él. */
+  :root{--sol-r:54px; --sol-y:calc(151px - 71px * var(--sol))}
+  .torre.una{left:calc(62.5% - 118px); top:47px} .torre.otra{left:calc(62.5% + 84px); top:50px; transform:none}
+  .nubes{height:84px; overflow:hidden}
+}
+@media (prefers-reduced-motion:reduce){.sol-halo,.nubes path,.parvada,.parvada path,.publico circle{animation:none} .polvo{display:none}}
+
+/* ─── tu marcador, el de lámina del estadio ─── */
+.mi-barra-yo,.mi-barra-invita .elegir{background:linear-gradient(#2A1828,#1A0F1C); border-color:#6B4035}
+.mi-barra-yo::after{background:linear-gradient(90deg,var(--oro),var(--brasa))}
+.mi-barra .celda + .celda{border-left-color:#4C2F33}
+.mi-barra .linea b,.mi-barra .linea .rango{color:#FFD98C}
+
+/* ─── tu semana, en película: un cuadro por partido ─── */
+.progreso-semana{gap:3px; padding:9px 6px; border-radius:var(--r3); background-color:#0A0509;
+  background-image:linear-gradient(90deg,#CDB08A 0 5px,transparent 5px),linear-gradient(90deg,#CDB08A 0 5px,transparent 5px);
+  background-size:10px 3px; background-repeat:repeat-x; background-position:3px 3px,3px calc(100% - 3px)}
+.progreso-semana i{height:20px; border-radius:2px}
+
+/* ─── el tablero de focos ─── */
+.tablero{position:relative; display:block; width:100%; margin:0 0 28px; padding:0 10px 12px; border-radius:var(--r2); text-align:left; background:linear-gradient(#170B10,#0A0406);
+  border:2px solid #5B3B33; box-shadow:inset 0 1px 0 #8A5A48,0 14px 34px -18px rgba(255,140,80,.55); transition:transform .28s var(--sale)}
+.tablero:active{transform:scale(.985); transition:transform .07s linear}
+.tablero canvas{display:block; margin:0 auto}
+.tablero-riel{display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:40px; padding:0 4px; font-size:var(--t5); font-weight:600; color:var(--tenue)}
+.tablero-riel b{font-size:var(--t4); font-weight:700; color:var(--txt)}
+.tablero-riel span{color:var(--acento)}
+
+/* ─── el listón de la recta final ─── */
+.saludo p.liston-fiesta,.liston-fiesta{display:inline-flex; align-items:center; gap:8px; max-width:none; margin:0 0 8px; padding:2px 14px 2px 8px; border-radius:99px;
+  font-size:var(--t5); font-weight:700; line-height:1.4; color:#FFE3B0; background:rgba(58,22,34,.86); border:1px solid #A8573C}
+.liston-fiesta svg{flex:none; width:26px; height:26px}
+.liston-fiesta.chico{margin:0; padding:1px 10px 1px 4px; gap:4px}
+.liston-fiesta.chico svg{width:22px; height:22px}
+
+/* La pantalla donde aparece la imagen para mandar, también de noche morada. */
+.revelado{background:rgba(18,10,21,.96)} .revelado-marco img{background:var(--bg)}
+.revelado-mandar{background:var(--pastilla); color:var(--pastilla-txt)}

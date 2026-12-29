@@ -338,7 +338,7 @@ main{view-transition-name:contenido; min-height:60vh}
 .cabeza-semana .avance-semana{width:100vw; max-width:none; height:2px; margin:14px 0 10px calc(50% - 50vw); border-radius:2px; background:color-mix(in srgb,var(--oro) 26%,var(--bg))}
 .cabeza-semana .avance-semana i{border-radius:2px}
 /* El renglón de tu avance cabe en el hueco que había sobre la barra: la cabeza no crece. */
-.avance-yarda{margin:0; font-size:var(--t6); line-height:14px; font-weight:600; color:var(--sobre-campo);
+.avance-yarda{margin:0 0 6px; font-size:var(--t6); line-height:14px; font-weight:600; color:var(--sobre-campo);
   white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 .avance-yarda + .detalle-semana{margin-top:0}
 .avance-yarda + .detalle-semana .avance-semana{margin-top:0}
@@ -543,6 +543,7 @@ main{view-transition-name:contenido; min-height:60vh}
   animation:caer var(--d) cubic-bezier(.25,.5,.5,1) forwards}
 @keyframes caer{0%{opacity:0; transform:translate3d(0,-20px,0) rotate(0)} 8%{opacity:1} 80%{opacity:1}
   100%{opacity:0; transform:translate3d(var(--x),105vh,0) rotate(var(--r))}}
+{% if not recta_final %}
 /* ═══ las fiestas: Acción de Gracias y navidad ═══
    Solo mientras duran (html[data-fiesta], lo pone el guión con D.fiestas). En Acción de Gracias, hojas
    de otoño que caen sobre el campo y unas quietas en las orillas, y luces de estadio cálidas; en
@@ -630,6 +631,7 @@ html[data-fiesta="accion-de-gracias"] .cancha .luz{filter:sepia(1) saturate(2.2)
 .liston-fiesta.chico{margin:0; padding:1px 10px 1px 2px; gap:4px}
 .liston-fiesta.chico svg{width:22px; height:22px}
 .confeti.arce,.confeti.roble{width:16px; height:16px}
+{% endif %}
 .empatados{font-weight:700}
 .empatados summary{display:inline-flex; align-items:center; gap:4px; min-height:44px; cursor:pointer; list-style:none}
 .empatados summary::-webkit-details-marker{display:none}
@@ -674,6 +676,8 @@ html[data-fiesta="accion-de-gracias"] .cancha .luz{filter:sepia(1) saturate(2.2)
 @keyframes campo-gral-sube{from{opacity:0; transform:translate3d(0,8px,0)}}
 .anima .campo-gral-p{animation:campo-gral-sube .32s var(--sale) backwards; animation-delay:calc(var(--i,0) * 12ms)}
 @media (min-width:900px){ .campo-gral-pasto{max-width:640px} }
+.campo-gral-lugar{display:none}
+{% if not recta_final %}
 /* La general en navidad: un regalo por persona (el dibujo es un SVG que arma el guión). La zona de
    premio es una zona de anotación y arriba prenden los focos de quien cobra. */
 .campo-gral-pasto.regalos{display:block; height:auto; padding-top:0}
@@ -683,7 +687,6 @@ html[data-fiesta="accion-de-gracias"] .cancha .luz{filter:sepia(1) saturate(2.2)
 .rg-tibio{animation:rg-tibio 3.4s linear infinite}
 @keyframes rg-tibio{0%,84%{opacity:.8} 87%{opacity:.3} 90%{opacity:.85} 93%{opacity:.35} 96%,100%{opacity:.8}}
 @media (prefers-reduced-motion:reduce){.rg-prendido,.rg-tibio{animation:none}}
-.campo-gral-lugar{display:none}
 /* El reparto, como etiquetas de regalo con su medalla. */
 html[data-fiesta="navidad"] .campo-gral-pie{display:flex; flex-wrap:wrap; align-items:center; gap:8px}
 html[data-fiesta="navidad"] .campo-gral-sep{display:none}
@@ -695,6 +698,7 @@ html[data-fiesta="navidad"] .campo-gral-grupo[data-medalla="bronce"]{--medalla:#
 html[data-fiesta="navidad"] .campo-gral-grupo b{color:#3a2a12}
 html[data-fiesta="navidad"] .campo-gral-grupo .campo-gral-monto{color:#8a4d00}
 html[data-fiesta="navidad"] .campo-gral-lugar{display:inline; font-weight:700}
+{% endif %}
 
 /* ═══════ las tablas ═══════ */
 .filtro-tabla{position:relative; display:flex; gap:8px; margin:0 0 8px}
@@ -732,7 +736,7 @@ tr.cobra-bronce .c-pos .n{color:var(--bronce)}
 @media (min-width:600px){ .c-fallos{display:table-cell} .c-dif{display:none} }
 /* La raya de abajo de la última fila que cobra hoy, con su leyenda. */
 tbody tr.corte-tras td{border-bottom:2px solid var(--oro)}
-tbody tr.corte-fila td{height:auto; padding:4px 0 0; border-bottom:0; text-align:left; font-size:var(--t6); font-weight:600; color:var(--oro)}
+tbody tr.corte-fila td{height:auto; padding:4px 0 0; border-bottom:0; text-align:left; white-space:normal; font-size:var(--t6); font-weight:600; color:var(--oro)}
 tbody tr.corte-fila:hover td{background:none}
 th.c-sem.vieja,td.c-sem.vieja,th.c-sem.media,td.c-sem.media{display:none}
 .rueda.expandida th.c-sem,.rueda.expandida td.c-sem{display:table-cell}
@@ -865,6 +869,7 @@ h1[tabindex="-1"]:focus,h1[tabindex="-1"]:focus-visible{outline:0}
 .solo-lector{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap}
 .perfil .nom{font-size:var(--t2); font-weight:700; line-height:1.1; letter-spacing:-.03em; overflow-wrap:anywhere; view-transition-name:nombre-perfil; margin-top:4px}
 .perfil .nota-perfil{margin:0; font-size:var(--t4); color:var(--sobre-campo)}
+.perfil .a-su-temporada{margin:-4px 0 -8px; padding-inline:0; font-size:var(--t4)}
 .perfil .cab .rotulo{color:var(--sobre-campo)}
 .cifras{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:16px; margin-bottom:24px}
 .cifras .cifra{padding-block:12px; border-top:1px solid var(--linea)}
@@ -1120,6 +1125,10 @@ html[data-rumbo="atras"]::view-transition-new(contenido){animation-name:vt-llega
   *,*::before,*::after{animation:none !important; transition:none !important}
   ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none !important}
 }
+{% include "temporada.css.j2" %}
+{% if recta_final %}
+{% include "ocaso.css.j2" %}
+{% endif %}
 </style>
 {#- Sin JavaScript nadie mide la línea: se tapa lo que queda debajo de ella. #}
 <noscript><style>
@@ -1137,7 +1146,7 @@ html[data-rumbo="atras"]::view-transition-new(contenido){animation-name:vt-llega
 <button type="button" data-vista="premios"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5.5a4 4 0 0 1-8 0zM8 6H5.2a2.6 2.6 0 0 0 3.1 3.9M16 6h2.8a2.6 2.6 0 0 1-3.1 3.9M12 13.5v7M8.5 20.5h7"/></svg><span>Premios</span></button>
 {%- endmacro %}
 {% set espera_rescate = 8000 %}{% include "_rescate.html.j2" %}
-<div class="cancha" aria-hidden="true">{{ campo_html|safe }}</div>
+<div class="cancha" aria-hidden="true">{{ cielo|safe }}{{ campo_html|safe }}</div>
 <script>
 /* El nombre de tu equipo, antes de pintar nada: que no se vea primero el de todos. */
 try {
@@ -1269,6 +1278,7 @@ try {
 
   <section class="vista oculto env" id="vista-premios"></section>
   <section class="vista oculto env" id="vista-jugadores"></section>
+  <section class="vista oculto env" id="vista-temporada"></section>
   <section class="vista oculto env" id="vista-semana"></section>
 </main>
 
@@ -1284,6 +1294,8 @@ try {
 
 <script type="application/json" id="datos">{{ datos|safe }}</script>
 <script type="application/json" id="datos-campo">{{ campo_datos|tojson }}</script>
+{% if anillos %}<script type="application/json" id="datos-anillos">{{ anillos|tojson }}</script>
+{% endif %}
 <script>
 (() => {
   "use strict";
@@ -1294,6 +1306,7 @@ try {
     general: document.getElementById("vista-general"),
     premios: document.getElementById("vista-premios"),
     jugadores: document.getElementById("vista-jugadores"),
+    temporada: document.getElementById("vista-temporada"),
     semana: document.getElementById("vista-semana"),
   };
   // Dos navegaciones con los mismos botones: arriba en computadora, abajo en el teléfono.
@@ -1320,6 +1333,7 @@ try {
       sessionStorage.setItem(SITIO, JSON.stringify({
         vista: vistaActual, pestana, scroll: Math.round(window.scrollY), auto: recargaAutomatica,
         elegida: pestanaElegida, perfil: perfilAbierto === null ? null : D.participantes[perfilAbierto],
+        temporada: temporadaDe === null ? null : D.participantes[temporadaDe],
         controles: leerControles(),
       }));
     } catch (e) { /* sin memoria: se abre donde toque por omisión */ }
@@ -2062,17 +2076,20 @@ try {
   const fiestaActual = () => fiestaDe(D.fiestas, Date.now(), FIESTA_PEDIDA);
   // La boleta y el confeti son de la semana, no de la fecha: la boleta de esa semana es conmemorativa.
   const fiestaDeSemana = (n) => (D.fiestas || []).find((f) => f.semanas.includes(n)) || null;
-  const NOMBRE_FIESTA = { "accion-de-gracias": "Acción de Gracias", navidad: "Felices fiestas" };
+  const NOMBRE_FIESTA = { "accion-de-gracias": "Acción de Gracias", navidad: "Felices fiestas", "recta-final": "Recta final" };
   // Lo que dice el listón de Hoy; en sus días, la felicitación.
   function textoDeFiesta(f, ahora) {
+    if (f.clave === "recta-final") return textoDeRectaFinal(partidosQueFaltan(), ahora);
     if (f.clave === "accion-de-gracias") {
       return mismoDia(Date.parse(f.dia + "T12:00:00"), ahora) ? "Feliz Día de Acción de Gracias" : "Semana de Acción de Gracias";
     }
     const d = new Date(ahora), mes = d.getMonth(), dia = d.getDate();
     if (mes === 11 && (dia === 24 || dia === 25)) return "Feliz Navidad";
-    if ((mes === 11 && dia === 31) || (mes === 0 && dia === 1)) return "Feliz Año Nuevo";
     return "Felices fiestas";
   }
+{% if recta_final %}
+{% include "ocaso.js.j2" %}
+{% else %}
   const OTONO = ["#F6C85F", "#F2A541", "#E4572E", "#B23A48", "#9C5B33"];
   const NAVIDAD = ["#D7263D", "#2BB673", "#ffd60a", "#F3F6F4"];
   // Los focos de la serie: [color, orilla oscura, resplandor].
@@ -2207,9 +2224,17 @@ try {
     }
     return serie;
   }
+  const FIGURAS = { "accion-de-gracias": PAVO, navidad: ARBOL };
+  const PALETAS = { "accion-de-gracias": OTONO, navidad: NAVIDAD };
+{% endif %}
   /* Pone o quita la fiesta del momento: la marca en <html>, lo que cae detrás del campo y, en navidad,
      los focos. Si cambia de fiesta, cambia todo. Regresa la clave de la que quedó puesta. */
   function aplicarFiesta() {
+{% if recta_final %}
+    // El atardecer no entra ni sale: la página ya viene así. Aquí solo se acomoda el sol.
+    ponerElSol();
+    return "recta-final";
+{% else %}
     const f = fiestaActual(), raiz = document.documentElement, cancha = document.querySelector(".cancha");
     const puesta = document.querySelector(".cancha .fiesta");
     if (puesta && (!f || puesta.dataset.clave !== f.clave)) {
@@ -2229,14 +2254,16 @@ try {
     const luces = document.querySelector(".fiesta-luces");
     if (luces && luces.dataset.equipo !== equipoDeLuces()) luces.replaceWith(lucesDeNavidad());
     return f.clave;
+{% endif %}
   }
   function listonDeFiesta(f, texto, chico) {
     const liston = crear(chico ? "span" : "p", "liston-fiesta " + f.clave + (chico ? " chico" : ""));
-    liston.innerHTML = f.clave === "navidad" ? ARBOL : PAVO;
+    liston.innerHTML = FIGURAS[f.clave];
     liston.firstChild.setAttribute("aria-hidden", "true");
     liston.appendChild(crear("span", null, texto));
     return liston;
   }
+{% if not recta_final %}
   // En Semana, los horarios de esa semana se leen como un menú; lo del fin de semana es recalentado.
   const PLATOS = ["Recalentado", "Recalentado", null, "Entrada", "Plato fuerte", "Postre", "Recalentado"];
   function platoDeFiesta(p) {
@@ -2315,10 +2342,15 @@ try {
     });
     ctx.restore();
   }
+{% endif %}
   // El sello de la boleta en una semana de fiesta: aro, letras, anillo, figura y adornos alrededor.
   const SELLOS = {
+{% if recta_final %}
+    "recta-final": { aro: "#FF8A4C", letra: "#FFC94D", anillo: "RECTA FINAL", figura: SOL, adornos: rayosEnLienzo },
+{% else %}
     "accion-de-gracias": { aro: "#F2A541", letra: "#F6C85F", anillo: "ACCIÓN DE GRACIAS", figura: PAVO, adornos: hojasEnLienzo },
     navidad: { aro: "#D7263D", letra: "#ffd60a", anillo: "FELICES FIESTAS", figura: ARBOL, adornos: coposEnLienzo },
+{% endif %}
   };
   async function imagenDeSvg(svg, lado) {
     const conTamano = svg.replace("<svg ", '<svg width="' + lado + '" height="' + lado + '" ');
@@ -2364,7 +2396,7 @@ try {
     guardar("angabave.confeti." + s.n, "1");
     const fiesta = fiestaDeSemana(s.n);   // quien gana una semana de fiesta, con sus colores
     const otono = !!fiesta && fiesta.clave === "accion-de-gracias";
-    const paleta = fiesta ? (otono ? OTONO : NAVIDAD) : null;
+    const paleta = fiesta ? PALETAS[fiesta.clave] : null;
     const lluvia = crear("div", "confetis");
     lluvia.setAttribute("aria-hidden", "true");
     for (let i = 0; i < (gane ? 70 : 40); i++) {
@@ -3051,6 +3083,9 @@ try {
     return caja;
   }
 
+  /* Los colores de las imágenes para mandar: los mismos que trae la página. */
+  const TINTA = {% if recta_final %}{ fondo: "#120A15", sombra: "18,10,21", pasto: "#3A3414", oro: "#FFC94D", tarjeta: "#21142A", raya: "#3A2640", gris: "#CDB9BB", borde: "#432E4A" }{% else %}{ fondo: "#060a08", sombra: "6,10,8", pasto: "#0b3a24", oro: "#ffd60a", tarjeta: "#101613", raya: "#1e2622", gris: "#a7b1ab", borde: "#26302b" }{% endif %};
+
   /* La marca y la palabra en la imagen de picks: las mismas rutas y colores de
      quiniela/marca.py, para que la imagen y el portal no se desalineen. */
   function marcaEnLienzo(ctx, x, y, lado) {
@@ -3148,6 +3183,9 @@ try {
     ctx.beginPath();
     ctx.rect(0, 0, ancho, alto);
     ctx.clip();
+{% if recta_final %}
+    cieloEnLienzo(ctx, ancho);
+{% endif %}
     imagenes.forEach((img) => ctx.drawImage(img, (ancho - w) / 2, 0, w, h));
     ctx.restore();
     return true;
@@ -3165,20 +3203,20 @@ try {
       try { hayCampo = await campoEnLienzo(ctx, ANCHO, CAMPO, enZona, escala); } catch (e) { hayCampo = false; }
     }
     if (!hayCampo) {
-      ctx.fillStyle = "#0b3a24";
+      ctx.fillStyle = TINTA.pasto;
       ctx.fillRect(0, 0, ANCHO, CAMPO);
       ctx.fillStyle = "rgba(243,246,244,.16)";
       for (let y = 40; y < CAMPO; y += 92) ctx.fillRect(0, y, ANCHO, 2);
     }
     let sombra = ctx.createLinearGradient(0, 0, 0, 140);
-    sombra.addColorStop(0, "rgba(6,10,8,.8)");
-    sombra.addColorStop(1, "rgba(6,10,8,0)");
+    sombra.addColorStop(0, "rgba(" + TINTA.sombra + ",.8)");
+    sombra.addColorStop(1, "rgba(" + TINTA.sombra + ",0)");
     ctx.fillStyle = sombra;
     ctx.fillRect(0, 0, ANCHO, 140);
     sombra = ctx.createLinearGradient(0, CAMPO - 230, 0, CAMPO);
-    sombra.addColorStop(0, "rgba(6,10,8,0)");
-    sombra.addColorStop(.55, "rgba(6,10,8,.7)");
-    sombra.addColorStop(1, "rgba(6,10,8,.94)");
+    sombra.addColorStop(0, "rgba(" + TINTA.sombra + ",0)");
+    sombra.addColorStop(.55, "rgba(" + TINTA.sombra + ",.7)");
+    sombra.addColorStop(1, "rgba(" + TINTA.sombra + ",.94)");
     ctx.fillStyle = sombra;
     ctx.fillRect(0, CAMPO - 230, ANCHO, 230);
 
@@ -3204,18 +3242,18 @@ try {
       ctx.save();
       ctx.translate(sx, sy);
       ctx.rotate(-0.2);
-      ctx.fillStyle = "rgba(6,10,8,.55)";
+      ctx.fillStyle = "rgba(" + TINTA.sombra + ",.55)";
       ctx.beginPath();
       ctx.arc(0, 0, radio, 0, Math.PI * 2);
       ctx.fill();
-      ctx.strokeStyle = deFiesta ? deFiesta.aro : "#ffd60a";
+      ctx.strokeStyle = deFiesta ? deFiesta.aro : TINTA.oro;
       ctx.lineWidth = 4;
       ctx.stroke();
       ctx.lineWidth = 1.5;
       ctx.beginPath();
       ctx.arc(0, 0, radio - 13, 0, Math.PI * 2);
       ctx.stroke();
-      ctx.fillStyle = deFiesta ? deFiesta.letra : "#ffd60a";
+      ctx.fillStyle = deFiesta ? deFiesta.letra : TINTA.oro;
       ctx.textAlign = "center";
       ctx.font = cuerpo(800, 13);
       espaciado(0);
@@ -3237,7 +3275,7 @@ try {
       ctx.textAlign = "left";
     }
 
-    ctx.fillStyle = "#ffd60a";
+    ctx.fillStyle = TINTA.oro;
     ctx.font = rotulo(30);
     espaciado(4);
     ctx.fillText(etiqueta, MARGEN, CAMPO - 126);
@@ -3249,7 +3287,7 @@ try {
     ctx.fillStyle = "#f3f6f4";
     ctx.fillText(titular, MARGEN, CAMPO - 38);
     // La línea amarilla de primera y diez es la frontera, como en el portal.
-    ctx.fillStyle = "#ffd60a";
+    ctx.fillStyle = TINTA.oro;
     ctx.fillRect(0, CAMPO - 4, ANCHO, 8);
   }
 
@@ -3306,7 +3344,7 @@ try {
       };
       const espaciado = (px) => { if ("letterSpacing" in ctx) ctx.letterSpacing = px + "px"; };
 
-      ctx.fillStyle = "#060a08";
+      ctx.fillStyle = TINTA.fondo;
       ctx.fillRect(0, 0, ANCHO, alto);
 
       await encabezadoEnLienzo(ctx, { ANCHO, CAMPO, MARGEN, escala, conCampo, enZona, etiqueta: "MIS PICKS", titular, semana: s.n, cuerpo, rotulo });
@@ -3333,7 +3371,7 @@ try {
           ctx.fill();
           ctx.restore();
         } else {
-          ctx.strokeStyle = "#26302b";
+          ctx.strokeStyle = TINTA.borde;
           ctx.lineWidth = 2;
           ctx.stroke();
         }
@@ -3367,23 +3405,23 @@ try {
 
       let y = CAMPO + 24;
       grupos.forEach((g) => {
-        ctx.fillStyle = "#ffd60a";
+        ctx.fillStyle = TINTA.oro;
         ctx.font = rotulo(26);
         espaciado(3);
         ctx.fillText(g.dia, MARGEN, y + 42);
         const anchoDia = ctx.measureText(g.dia).width;
         espaciado(0);
-        ctx.fillStyle = "#1e2622";
+        ctx.fillStyle = TINTA.raya;
         ctx.fillRect(MARGEN + anchoDia + 18, y + 33, ANCHO - MARGEN * 2 - anchoDia - 18, 2);
         y += ALTO_DIA;
         g.picks.forEach((pk, i) => {
           const x = MARGEN + (i % columnas) * (anchoTarjeta + SEP);
           const yt = y + Math.floor(i / columnas) * (ALTO_TARJETA + SEP);
           const p = pk.p;
-          ctx.fillStyle = "#101613";
+          ctx.fillStyle = TINTA.tarjeta;
           caja(x, yt, anchoTarjeta, ALTO_TARJETA, 22);
           ctx.fill();
-          ctx.fillStyle = "#a7b1ab";
+          ctx.fillStyle = TINTA.gris;
           ctx.font = cuerpo(600, 18);
           espaciado(1);
           ctx.fillText(horaDe(p) || "POR CONFIRMAR", x + 18, yt + 30);
@@ -3402,13 +3440,13 @@ try {
       });
 
       const yp = alto - PIE;
-      ctx.fillStyle = "#1e2622";
+      ctx.fillStyle = TINTA.raya;
       ctx.fillRect(MARGEN, yp + 20, ANCHO - MARGEN * 2, 2);
-      ctx.fillStyle = "#ffd60a";
+      ctx.fillStyle = TINTA.oro;
       ctx.font = rotulo(40);
       ctx.fillText(claves.length === 1 ? "1 PICK" : claves.length + " PICKS", MARGEN, yp + 80);
       marcaEnLienzo(ctx, ANCHO - MARGEN - 44, yp + 46, 44);
-      ctx.fillStyle = "#a7b1ab";
+      ctx.fillStyle = TINTA.gris;
       ctx.font = cuerpo(500, 20);
       ctx.fillText("Hecha el " + sello + "  ·  Para " + D.correo, MARGEN, yp + 120);
       ctx.textAlign = "right";
@@ -3949,6 +3987,12 @@ try {
     }
     const ganado = dineroCobrado(idx);
     if (ganado) caja.appendChild(crear("p", "nota-perfil", "Ha ganado " + ganado + " en semanas."));
+    if (TEMPORADA && TEMPORADA.gente[idx]) {
+      const ver = crear("button", "enlace a-su-temporada", idx === jugador ? "Ver tu temporada" : "Ver su temporada");
+      ver.type = "button";
+      ver.addEventListener("click", () => abrirTemporada(idx));
+      caja.appendChild(ver);
+    }
     caja.appendChild(crear("div", "frontera"));
 
     // Con tu nombre elegido: el duelo arriba. En otra ficha, contra ti; en la tuya, contra
@@ -4289,6 +4333,7 @@ try {
     selSoy.value = i === null ? "" : String(i);
     cajaSoy.classList.toggle("puesto", i !== null);
     perfilAbierto = null;
+    temporadaDe = null;
     pintarIdentidad();
     repintar();
   }
@@ -4563,6 +4608,12 @@ try {
       cierre = (fase === "cerrada" || fase === "picks") && !apuraPicks ? cierreDeSemana(previa, jugador, nombre) : null;
     } catch (e) { console.error(e); }
     raiz.appendChild(saludo(fase, s, vivos, hoy, picks, terminados.length, sinPartidos, { desenlaces, cierre }));
+{% if recta_final %}
+    // El tablero va arriba, menos con partidos corriendo: ahí manda lo que se está jugando.
+    let tablero = null;
+    try { tablero = TEMPORADA ? tableroDeFocos(jugador) : null; } catch (e) { console.error(e); }
+    if (tablero && fase !== "vivo") raiz.appendChild(tablero);
+{% endif %}
     if (desenlaces) raiz.appendChild(tarjetaPasaSi(desenlaces));
     if (novedades) raiz.appendChild(tarjetaNovedades());
     const rejilla = crear("div", "hoy-rejilla");
@@ -4601,6 +4652,9 @@ try {
     }));
     if (!principal.firstChild) principal.remove();
     if (!principal.isConnected || !lateral.firstChild) rejilla.classList.add("sola");
+{% if recta_final %}
+    if (tablero && fase === "vivo") raiz.appendChild(tablero);
+{% endif %}
   }
 
   /* Lo que cambió mientras no estabas: al abrir ya sabes cómo te fue. */
@@ -5095,7 +5149,7 @@ try {
       const ctx = lienzo.getContext("2d");
       ctx.scale(escala, escala);
       const espaciado = (px) => { if ("letterSpacing" in ctx) ctx.letterSpacing = px + "px"; };
-      ctx.fillStyle = "#060a08";
+      ctx.fillStyle = TINTA.fondo;
       ctx.fillRect(0, 0, ANCHO, alto);
       await encabezadoEnLienzo(ctx, { ANCHO, CAMPO, MARGEN, escala, conCampo, enZona, etiqueta: "SEMANA " + s.n, titular, semana: null, cuerpo, rotulo });
 
@@ -5108,7 +5162,7 @@ try {
       const cifra = String(semana.ok);
       ctx.fillText(cifra, MARGEN, CAMPO + 250);
       const despues = MARGEN + ctx.measureText(cifra).width;
-      ctx.fillStyle = "#a7b1ab";
+      ctx.fillStyle = TINTA.gris;
       ctx.font = rotulo(88);
       ctx.fillText(" de " + s.total, despues, CAMPO + 250);
 
@@ -5131,7 +5185,7 @@ try {
       let y = TIRA + 175;
       filas.forEach((f) => {
         if (f.n) {
-          ctx.fillStyle = "#ffd60a";
+          ctx.fillStyle = TINTA.oro;
           ctx.font = rotulo(92);
           ctx.fillText(f.n, MARGEN, y);
           const x = MARGEN + ctx.measureText(f.n).width;
@@ -5144,7 +5198,7 @@ try {
           ctx.fillText(f.frase, MARGEN, y);
           if (f.monto) {
             ctx.textAlign = "right";
-            ctx.fillStyle = "#ffd60a";
+            ctx.fillStyle = TINTA.oro;
             ctx.font = rotulo(72);
             ctx.fillText(f.monto, ANCHO - MARGEN, y);
             ctx.textAlign = "left";
@@ -5154,10 +5208,10 @@ try {
       });
 
       const yp = alto - PIE;
-      ctx.fillStyle = "#1e2622";
+      ctx.fillStyle = TINTA.raya;
       ctx.fillRect(MARGEN, yp + 20, ANCHO - MARGEN * 2, 2);
       marcaEnLienzo(ctx, ANCHO - MARGEN - 44, yp + 46, 44);
-      ctx.fillStyle = "#a7b1ab";
+      ctx.fillStyle = TINTA.gris;
       ctx.font = cuerpo(500, 24);
       ctx.fillText("Quiniela NFL " + D.anio + "  ·  " + fecha, MARGEN, yp + 90);
       ctx.fillText(direccion, MARGEN, yp + 122);
@@ -6263,7 +6317,10 @@ try {
     const vista = document.querySelector(".vista:not(.oculto)");
     const linea = vista && vista.querySelector(".saludo,.frontera,.cabeza-semana .avance-semana");
     estilo.setProperty("--ancla", encabezado.offsetHeight + "px");
-    estilo.setProperty("--alto-campo", (linea ? Math.round(linea.getBoundingClientRect().bottom + window.scrollY) : 0) + "px");
+    // Con offsetTop: al entrar, la cabeza viene subiendo 12 px y esos no cuentan.
+    let y = linea ? linea.offsetHeight : 0;
+    for (let n = linea; n; n = n.offsetParent) y += n.offsetTop;
+    estilo.setProperty("--alto-campo", Math.round(y) + "px");
   }
 
   /* Lo que queda pegado arriba al bajar: en el teléfono, solo tu avance. */
@@ -6300,6 +6357,8 @@ try {
     }));
   }
 
+{% include "temporada.js.j2" %}
+
   /* ═══ navegación ═══ */
   /* La pastilla que marca la sección elegida, en las dos barras. */
   navs.forEach((n) => n.insertBefore(crear("span", "indicador"), n.firstChild));
@@ -6319,7 +6378,7 @@ try {
   /* Cambiar de sección desliza la vista hacia donde vas: a la derecha si la
      sección está más adelante en la barra (o la semana es posterior), a la
      izquierda si está antes. Sin soporte del navegador, entra como siempre. */
-  const ORDEN_VISTAS = ["hoy", "picks", "semana", "general", "jugadores", "premios"];
+  const ORDEN_VISTAS = ["hoy", "picks", "semana", "general", "jugadores", "temporada", "premios"];
   function rumboHacia(destino) {
     const de = typeof vistaActual === "number" ? "semana" : vistaActual;
     const a = destino === "semana" || typeof destino === "number" ? "semana" : destino;
@@ -6344,11 +6403,13 @@ try {
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   function estadoActual() {
     return { vista: vistaActual, pestana, elegida: pestanaElegida,
-      perfil: perfilAbierto === null ? null : D.participantes[perfilAbierto] };
+      perfil: perfilAbierto === null ? null : D.participantes[perfilAbierto],
+      temporada: temporadaDe === null ? null : D.participantes[temporadaDe] };
   }
   function direccionDe(vista) {
     if (typeof vista === "number") return "#s" + vista + (pestanaElegida ? "/" + pestana : "");
     if (vista === "jugadores" && perfilAbierto !== null) return "#jugador/" + encodeURIComponent(D.participantes[perfilAbierto]);
+    if (vista === "temporada" && temporadaDe !== null) return "#temporada/" + encodeURIComponent(D.participantes[temporadaDe]);
     return "#" + (vista === "jugadores" ? "general" : vista);
   }
   function leerDireccion() {
@@ -6374,6 +6435,12 @@ try {
       try { quien = decodeURIComponent(ficha[1]); } catch (e) { quien = null; }
       if (quien && D.participantes.includes(quien)) return { vista: "jugadores", perfil: quien };
     }
+    const suya = TEMPORADA && hash.match(/^#temporada(?:\/(.+))?$/);
+    if (suya) {
+      let quien = null;
+      try { quien = suya[1] ? decodeURIComponent(suya[1]) : null; } catch (e) { quien = null; }
+      return { vista: "temporada", temporada: quien && D.participantes.includes(quien) ? quien : null };
+    }
     if (["#hoy", "#picks", "#premios", "#general"].includes(hash)) return { vista: hash.slice(1) };
     return null;
   }
@@ -6386,6 +6453,7 @@ try {
   function tituloDeLaVista() {
     if (typeof vistaActual === "number") return "Semana " + vistaActual;
     if (vistaActual === "jugadores") return perfilAbierto !== null ? nombre(perfilAbierto) : "General";
+    if (vistaActual === "temporada") return temporadaDe !== null ? "La temporada de " + nombre(temporadaDe) : jugador === null ? "La temporada" : "Tu temporada";
     return { hoy: "Hoy", picks: "Picks", general: "General", premios: "Premios" }[vistaActual] || "Hoy";
   }
   function anunciarVista(conFoco) {
@@ -6427,6 +6495,10 @@ try {
         const i = estado.perfil ? D.participantes.indexOf(estado.perfil) : -1;
         perfilAbierto = i >= 0 ? i : null;
       }
+      if (estado.temporada !== undefined) {
+        const i = estado.temporada ? D.participantes.indexOf(estado.temporada) : -1;
+        temporadaDe = i >= 0 ? i : null;
+      }
       if (estado.pestana) pestana = estado.pestana;
       if (estado.elegida !== undefined || estado.pestana) pestanaElegida = !!estado.elegida;
       ir(estado.vista, false, true);
@@ -6465,6 +6537,7 @@ try {
       if (!porSemana.has(vista)) vista = "hoy";
       else semanaElegida = vista;
     }
+    if (vista === "temporada" && !TEMPORADA) vista = "general";
     vistaActual = vista;
     const cual = typeof vista === "number" ? "semana" : (vistas[vista] ? vista : "hoy");
     Object.entries(vistas).forEach(([k, nodo]) => nodo.classList.toggle("oculto", k !== cual));
@@ -6475,6 +6548,7 @@ try {
       else if (cual === "picks") pintarPicks();
       else if (cual === "premios") pintarPremios();
       else if (cual === "jugadores") pintarJugadores();
+      else if (cual === "temporada") pintarTemporada();
       else marcarFilasPropias();
     } catch (e) { console.error(e); try { avisoFlotante("Algo no se pudo mostrar. Recarga la página."); } catch (e2) { /* sin aviso */ }; }
     try { pintarMiBarra(); } catch (e) { console.error(e); }
@@ -6499,8 +6573,8 @@ try {
       observarRevela(nodo);
     }
 
-    // Las fichas viven dentro de General: la barra marca General.
-    const enBarra = cual === "jugadores" ? "general" : cual;
+    // Las fichas y las temporadas viven dentro de General: la barra marca General.
+    const enBarra = cual === "jugadores" || cual === "temporada" ? "general" : cual;
     navs.forEach((n) => n.querySelectorAll("button").forEach((b) => {
       if (b.dataset.vista === enBarra) b.setAttribute("aria-current", "page");
       else b.removeAttribute("aria-current");
@@ -6576,6 +6650,7 @@ try {
     actual.replaceWith(titular("h1", frase));
   }
 
+{% if not recta_final %}
   /* ═══ la general en navidad: un regalo por persona ═══
      Columnas por aciertos, como la de puntos. La zona de premio es una zona de anotación con su línea
      de gol; arriba cuelga una serie y prenden los focos de quien cobra (oro, plata o bronce, por lugar);
@@ -6585,7 +6660,6 @@ try {
   // Ancho y alto de cada envoltura con columnas de 17.6 px; con otro ancho todo se escala parejo.
   const ENVOLTURAS = { oro: [15.8, 17.6], plata: [15.4, 16.6], bronce: [15, 15.8], fino: [14.2, 14.6],
     sencillo: [14.2, 14.2], carton: [14.6, 13.4], bolsa: [14.2, 15.4], carbon: [14.4, 11.6] };
-  const MEDALLA_DE_LUGAR = { 1: "oro", 2: "plata", 3: "bronce" };
 
   /* Dónde va cada cosa. Pura (sin DOM): la usa el dibujo y la revisan las pruebas, que exigen que nada
      se encime. gente: [{ p, total, pos, ini, yo, cobra }]; entrada: con cuántos aciertos se cobra. */
@@ -6897,7 +6971,10 @@ try {
     return s + "</svg>";
   }
 
-  /* El campo: una columna por número de aciertos y un punto por participante. En navidad, un regalo. */
+{% endif %}
+  const MEDALLA_DE_LUGAR = { 1: "oro", 2: "plata", 3: "bronce" };
+  /* El campo: una columna por número de aciertos y un punto por participante. En navidad, un regalo;
+     con la temporada ya andada, la carrera completa (temporada.js.j2). */
   function pintarCampoGeneral() {
     const vista = vistas.general;
     const previo = vista.querySelector(".campo-gral");
@@ -6905,6 +6982,15 @@ try {
     vista.classList.remove("campo-gral-activo");
     const P = D.premios;
     if (!D.podio_listo || !D.general.length || !P.hoy.length) return;
+    const fiesta = fiestaActual();
+    const regalos = !!fiesta && fiesta.clave === "navidad";
+    if (TEMPORADA && !regalos) {
+      try {
+        vista.insertBefore(bloqueDeCarrera(), vista.querySelector(".podio,.aviso"));
+        vista.classList.add("campo-gral-activo");
+        return;
+      } catch (e) { console.error(e); }   // sin carrera, los puntos de siempre
+    }
 
     const cobran = new Set();
     P.hoy.forEach((g) => g.p.forEach((i) => cobran.add(i)));
@@ -6919,8 +7005,6 @@ try {
     const f = jugador === null ? null : generalPorIdx.get(jugador);
 
     const caja = crear("section", "campo-gral");
-    const fiesta = fiestaActual();
-    const regalos = !!fiesta && fiesta.clave === "navidad";
     caja.appendChild(crear("p", "campo-gral-nota", regalos
       ? "Cada regalo es uno de los " + D.general.length + " · entre más abajo, peor envuelto"
       : "Cada punto es uno de los " + D.general.length));
@@ -7003,14 +7087,15 @@ try {
   navs.forEach((n) => n.addEventListener("click", (e) => {
     const b = e.target.closest("button");
     if (!b) return;
-    const aqui = typeof vistaActual === "number" ? "semana" : vistaActual === "jugadores" ? "general" : vistaActual;
+    const aDentro = vistaActual === "jugadores" || vistaActual === "temporada";
+    const aqui = typeof vistaActual === "number" ? "semana" : aDentro ? "general" : vistaActual;
     // "Semana" en la barra siempre lleva a la que se está jugando.
     if (b.dataset.vista === "semana") {
       pestanaElegida = false;
       if (porSemana.has(D.activa)) semanaElegida = D.activa;
     }
     // Tocar la sección en la que ya estás te regresa arriba.
-    const misma = b.dataset.vista === aqui && vistaActual !== "jugadores" && (aqui !== "semana" || vistaActual === semanaElegida);
+    const misma = b.dataset.vista === aqui && !aDentro && (aqui !== "semana" || vistaActual === semanaElegida);
     if (misma) { window.scrollTo({ top: 0, behavior: suave ? "auto" : "smooth" }); return; }
     navegar(b.dataset.vista);
   }));
@@ -7050,7 +7135,7 @@ try {
     const resto = q.toString();
     history.replaceState(history.state, "", location.pathname + (resto ? "?" + resto : "") + location.hash);
   }
-  const valida = (v) => v === "hoy" || v === "picks" || v === "general" || v === "premios" || v === "jugadores" ||
+  const valida = (v) => v === "hoy" || v === "picks" || v === "general" || v === "premios" || v === "jugadores" || v === "temporada" ||
     porSemana.has(Number(v));
 
   const inicio = direccion ? direccion.vista
@@ -7065,6 +7150,8 @@ try {
   if (perfilInicial && D.participantes.includes(perfilInicial)) {
     perfilAbierto = D.participantes.indexOf(perfilInicial);
   }
+  const temporadaInicial = direccion ? direccion.temporada : guardado && guardado.vista === "temporada" ? guardado.temporada : null;
+  if (temporadaInicial && D.participantes.includes(temporadaInicial)) temporadaDe = D.participantes.indexOf(temporadaInicial);
 
   ir(inicio, false);
   // Ya hay vista: se destapa aquí mismo, para que la altura guardada encuentre su página.
