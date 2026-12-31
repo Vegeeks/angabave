@@ -1,0 +1,181 @@
+{
+  "semana": 18,
+  "partidos": [
+    {
+      "visitante": "Jets",
+      "local": "Bills",
+      "marcador_visitante": 0,
+      "marcador_local": 0,
+      "ganador": null,
+      "finalizado": false,
+      "estado": "Scheduled",
+      "inicio": "2027-01-10T05:00:00+00:00",
+      "hora_definida": false
+    },
+    {
+      "visitante": "Browns",
+      "local": "Bengals",
+      "marcador_visitante": 0,
+      "marcador_local": 0,
+      "ganador": null,
+      "finalizado": false,
+      "estado": "Scheduled",
+      "inicio": "2027-01-10T05:00:00+00:00",
+      "hora_definida": false
+    },
+    {
+      "visitante": "Chargers",
+      "local": "Broncos",
+      "marcador_visitante": 0,
+      "marcador_local": 0,
+      "ganador": null,
+      "finalizado": false,
+      "estado": "Scheduled",
+      "inicio": "2027-01-10T05:00:00+00:00",
+      "hora_definida": false
+    },
+    {
+      "visitante": "Lions",
+      "local": "Packers",
+      "marcador_visitante": 0,
+      "marcador_local": 0,
+      "ganador": null,
+      "finalizado": false,
+      "estado": "Scheduled",
+      "inicio": "2027-01-10T05:00:00+00:00",
+      "hora_definida": false
+    },
+    {
+      "visitante": "Jaguars",
+      "local": "Colts",
+      "marcador_visitante": 0,
+      "marcador_local": 0,
+      "ganador": null,
+      "finalizado": false,
+      "estado": "Scheduled",
+      "inicio": "2027-01-10T05:00:00+00:00",
+      "hora_definida": false
+    },
+    {
+      "visitante": "Raiders",
+      "local": "Chiefs",
+      "marcador_visitante": 0,
+      "marcador_local": 0,
+      "ganador": null,
+      "finalizado": false,
+      "estado": "Scheduled",
+      "inicio": "2027-01-10T05:00:00+00:00",
+      "hora_definida": false
+    },
+    {
+      "visitante": "Seahawks",
+      "local": "Rams",
+      "marcador_visitante": 0,
+      "marcador_local": 0,
+      "ganador": null,
+      "finalizado": false,
+      "estado": "Scheduled",
+      "inicio": "2027-01-10T05:00:00+00:00",
+      "hora_definida": false
+    },
+    {
+      "visitante": "Bears",
+      "local": "Vikings",
+      "marcador_visitante": 0,
+      "marcador_local": 0,
+      "ganador": null,
+      "finalizado": false,
+      "estado": "Scheduled",
+      "inicio": "2027-01-10T05:00:00+00:00",
+      "hora_definida": false
+    },
+    {
+      "visitante": "Dolphins",
+      "local": "Patriots",
+      "marcador_visitante": 0,
+      "marcador_local": 0,
+      "ganador": null,
+      "finalizado": false,
+      "estado": "Scheduled",
+      "inicio": "2027-01-10T05:00:00+00:00",
+      "hora_definida": false
+    },
+    {
+      "visitante": "Buccaneers",
+      "local": "Saints",
+      "marcador_visitante": 0,
+      "marcador_local": 0,
+      "ganador": null,
+      "finalizado": false,
+      "estado": "Scheduled",
+      "inicio": "2027-01-10T05:00:00+00:00",
+      "hora_definida": false
+    },
+    {
+      "visitante": "Eagles",
+      "local": "Giants",
+      "marcador_visitante": 0,
+      "marcador_local": 0,
+      "ganador": null,
+      "finalizado": false,
+      "estado": "Scheduled",
+      "inicio": "2027-01-10T05:00:00+00:00",
+      "hora_definida": false
+    },
+    {
+      "visitante": "49ers",
+      "local": "Cardinals",
+      "marcador_visitante": 0,
+      "marcador_local": 0,
+      "ganador": null,
+      "finalizado": false,
+      "estado": "Scheduled",
+      "inicio": "2027-01-10T05:00:00+00:00",
+      "hora_definida": false
+    },
+    {
+      "visitante": "Cowboys",
+      "local": "Washington",
+      "marcador_visitante": 0,
+      "marcador_local": 0,
+      "ganador": null,
+      "finalizado": false,
+      "estado": "Scheduled",
+      "inicio": "2027-01-10T05:00:00+00:00",
+      "hora_definida": false
+    },
+    {
+      "visitante": "Falcons",
+      "local": "Panthers",
+      "marcador_visitante": 0,
+      "marcador_local": 0,
+      "ganador": null,
+      "finalizado": false,
+      "estado": "Scheduled",
+      "inicio": "2027-01-10T05:00:00+00:00",
+      "hora_definida": false
+    },
+    {
+      "visitante": "Steelers",
+      "local": "Ravens",
+      "marcador_visitante": 0,
+      "marcador_local": 0,
+      "ganador": null,
+      "finalizado": false,
+      "estado": "Scheduled",
+      "inicio": "2027-01-10T05:00:00+00:00",
+      "hora_definida": false
+    },
+    {
+      "visitante": "Titans",
+      "local": "Texans",
+      "marcador_visitante": 0,
+      "marcador_local": 0,
+      "ganador": null,
+      "finalizado": false,
+      "estado": "Scheduled",
+      "inicio": "2027-01-10T05:00:00+00:00",
+      "hora_definida": false
+    }
+  ]
+}
