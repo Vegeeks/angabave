@@ -337,7 +337,9 @@
   },
   "17": {
     "archivo": "Semana_17.xlsx",
-    "sellado": "2026-12-31T22:27:04+00:00",
-    "partidos": {}
+    "sellado": "2027-01-01T01:16:07+00:00",
+    "partidos": {
+      "Ravens@Bengals": "15024449cf7c2b67de2f82831b76ff4532301d6074aa41c8abeb263e2239eee2"
+    }
   }
 }
