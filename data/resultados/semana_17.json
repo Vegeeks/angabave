@@ -4,11 +4,11 @@
     {
       "visitante": "Ravens",
       "local": "Bengals",
-      "marcador_visitante": 0,
-      "marcador_local": 0,
-      "ganador": null,
-      "finalizado": false,
-      "estado": "Scheduled",
+      "marcador_visitante": 30,
+      "marcador_local": 37,
+      "ganador": "Bengals",
+      "finalizado": true,
+      "estado": "Final",
       "inicio": "2027-01-01T01:15:00+00:00",
       "hora_definida": true
     },
